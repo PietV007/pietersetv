@@ -5,35 +5,37 @@
 <meta name="robots" content="noindex">
 <title>Noda Tech TV</title>
 <style>
-html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#050b08}
-#stage{position:absolute;left:0;top:0;width:1280px;height:720px;background:#050b08;color:#bfd8c6;font:19px/1.3 Consolas,"Courier New",monospace;-webkit-transform-origin:0 0;transform-origin:0 0}
-#top{height:66px;border-bottom:1px solid #2f6b46;background:#08130d;position:relative}
-#brand{position:absolute;left:26px;top:17px;color:#ff9a2e;font-size:28px;font-weight:bold}
-#clock{position:absolute;right:26px;top:21px;color:#6fd391;font-size:23px}
-#nav{position:absolute;left:215px;right:250px;top:21px;text-align:center;font-size:14px;white-space:nowrap}
-#nav span{display:inline-block;border:1px solid #2f6b46;padding:4px 6px;margin:0 2px}
-#nav span.on{border-color:#ff9a2e;color:#ff9a2e;background:#23170a}
-#body{position:absolute;left:26px;right:26px;top:84px;bottom:66px;overflow:hidden}
-#who{position:absolute;left:0;right:0;bottom:0;height:45px;line-height:20px;padding-top:4px;font-size:15px;border-top:1px solid #2f6b46;background:#08130d;padding-left:26px;padding-right:26px;overflow:hidden}
-#who span{margin-right:22px;display:inline-block}
-h3{margin:0 0 14px;color:#6fd391;font-size:26px;text-transform:uppercase;letter-spacing:3px}
-h3 b{color:#ff9a2e}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;-webkit-transform-origin:0 0;transform-origin:0 0;overflow:hidden}
+#top{height:60px;position:relative}
+#brand{position:absolute;left:26px;top:13px;font-size:29px;font-weight:bold}
+#clock{position:absolute;right:26px;top:15px;font-size:26px}
+#nav{position:absolute;left:250px;right:330px;top:15px;text-align:center;font-size:16px;white-space:nowrap}
+#nav span{display:inline-block;padding:4px 8px;margin:0 2px}
+#body{position:absolute;left:26px;right:26px;top:70px;bottom:46px;overflow:hidden}
+#who{position:absolute;left:0;right:0;bottom:0;height:40px;line-height:38px;font-size:20px;padding:0 26px;overflow:hidden;white-space:nowrap}
+#who span{margin-right:26px;display:inline-block}
+h3{margin:0 0 14px;font-size:34px;text-transform:uppercase;letter-spacing:3px}
 table{border-collapse:collapse;width:100%;table-layout:fixed}
-td,th{border:1px solid #214a32;padding:9px 12px;text-align:left;vertical-align:top;overflow:hidden;white-space:nowrap}
-th{color:#6fd391;font-weight:normal}
-.cal td,.cal th{padding:1px 0;text-align:center;font-size:15px;line-height:20px}
-.cal+p{margin:8px 0 0}.cal th{line-height:17px}
-.tight td,.tight th{padding:0 12px;font-size:15px;line-height:19px}
-.cal .n{width:130px;text-align:left;padding-left:10px}
-.today{background:#23170a}.L{background:#1d5a86;color:#fff}.O{background:#8a560c;color:#fff}.B{background:#8c2f62;color:#fff}
-.card{background:#0a1710;border:1px solid #214a32;border-left:5px solid #ff9a2e;padding:16px 20px;margin-bottom:16px}
-.half{float:left;width:49%}.right{float:right}
-.big{color:#ff9a2e;font-size:96px;line-height:1.1;font-weight:bold}
-.q{font-size:44px;line-height:1.35}
-#bar{height:34px;margin-bottom:16px;white-space:nowrap;font-size:0}#bar i{display:inline-block;height:34px}
-iframe{width:100%;height:500px;border:1px solid #214a32;background:#fff}
+td,th{padding:11px 14px;text-align:left;vertical-align:top;overflow:hidden;white-space:nowrap;font-size:26px}
+th{font-weight:normal}
+.cal td,.cal th{font-size:inherit;padding:0;text-align:center;line-height:1.2;vertical-align:middle}.cal+p{font-size:22px;margin:10px 0 0}
+.cal .n{width:170px;text-align:left;padding-left:10px}
+.tight td,.tight th{padding:0 14px;font-size:21px;line-height:30px}
+.card{padding:20px 26px;margin-bottom:16px;font-size:28px}
+.right{float:right}
+.big{font-size:104px;line-height:1.1;font-weight:bold}
+.q{font-size:60px;line-height:1.25}
+#bar{height:44px;margin-bottom:16px;white-space:nowrap;font-size:0}#bar i{display:inline-block;height:44px}
+iframe{width:100%;height:500px;border:0;background:#fff}
 #blank{display:none;position:absolute;left:0;top:0;width:100%;height:100%;background:#000}
+.ov{position:absolute;left:0;top:0;width:1228px;height:604px}
+.ov .t{position:absolute;overflow:hidden;box-sizing:border-box}
+.ov small{display:block;font-size:17px;letter-spacing:2px;text-transform:uppercase}
+.dot{display:inline-block;width:14px;height:14px;border-radius:7px;margin-right:10px}
+.pill{display:inline-block;border-radius:20px;padding:5px 14px;margin:0 6px 7px 0;font-size:22px}
 </style>
+<style id="theme"></style>
 </head>
 <body>
 <div id="stage">
@@ -43,6 +45,141 @@ iframe{width:100%;height:500px;border:1px solid #214a32;background:#fff}
 </div>
 <div id="blank"></div>
 <script src="data.js"></script>
+<script>var D=DATA;</script>
+<script>
+/* Shared by the TV page and the Admin previews. Needs a global D (the data). */
+var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function two(n){return (n<10?"0":"")+n}
+function md(d){return two(d.getMonth()+1)+"-"+two(d.getDate())}
+function iso(d){return d.getFullYear()+"-"+md(d)}
+function nextMeeting(now){
+ var best=null,i,a,m,p,d;
+ for(a=0;a<8&&!best;a++){
+  for(i=0;i<D.meetings.length;i++){
+   m=D.meetings[i];p=m.time.split(":");
+   d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+a,+p[0],+p[1]);
+   if(d.getDay()===m.day&&d>now&&(!best||d<best.at))best={at:d,name:m.name,time:m.time};
+  }
+ }
+ return best;
+}
+var THEMES={
+ mission:{bg:"#070b0d",panel:"#0e1518",line:"#22343a",fg:"#d9e6e2",dim:"#8aa19b",acc:"#ffb454",good:"#5ee6b8",bad:"#ff7a6b",font:'Consolas,"Courier New",monospace',rad:"6px",bord:"1px"},
+ observatory:{bg:"#0a1713",panel:"#102620",line:"#1f4a3d",fg:"#eef4ee",dim:"#9bb8ac",acc:"#ffb454",good:"#5ee6b8",bad:"#ff8d7a",font:'"Segoe UI",Arial,sans-serif',rad:"22px",bord:"1px"},
+ blueprint:{bg:"#05080d",panel:"#08111c",line:"#3d8bd9",fg:"#e6f0ff",dim:"#8fb4e0",acc:"#ffc247",good:"#7fd1ff",bad:"#ff8d7a",font:'Consolas,"Courier New",monospace',rad:"0",bord:"1px"},
+ orrery:{bg:"#070b17",panel:"#101830",line:"#8a6c3a",fg:"#efe4c8",dim:"#c9a35b",acc:"#ffd27a",good:"#9be3c4",bad:"#ff8d7a",font:'Georgia,"Times New Roman",serif',rad:"6px",bord:"1px"}
+};
+var T=null,order=["today","calendar","powerbi","mendix","deployments","sprint","quote"],TABNAMES=["Overview","Calendar","Power BI","Mendix","Releases","Sprint","Quote"];
+function mix(a,b,f){var x=[1,3,5],o="#",i,p,q,v;for(i=0;i<3;i++){p=parseInt(a.substr(x[i],2),16);q=parseInt(b.substr(x[i],2),16);v=Math.round(p*f+q*(1-f));o+=(v<16?"0":"")+v.toString(16)}return o}
+function makeTheme(layout,P){
+ var b=THEMES[layout]||THEMES.mission,t={bg:b.bg,panel:b.panel,line:b.line,fg:b.fg,dim:b.dim,acc:b.acc,good:b.good,bad:b.bad,font:b.font,rad:b.rad,bord:b.bord},k,L=["bg","panel","line","fg","dim","acc","good","bad"];
+ if(P)for(k=0;k<L.length;k++)if(/^#[0-9a-fA-F]{6}$/.test(P[L[k]]||""))t[L[k]]=P[L[k]];
+ t.today=mix(t.acc,t.bg,.22);t.soft=mix(t.good,t.bg,.18);return t;
+}
+function setTheme(layout,P){T=makeTheme(layout,P);return T}
+function themeCSS(){
+ return "#stage{background:"+T.bg+";color:"+T.fg+";font:24px/1.3 "+T.font+"}#top{background:"+T.panel+";border-bottom:"+T.bord+" solid "+T.line+"}#brand{color:"+T.acc+"}#clock{color:"+T.good+"}"+
+ "#nav span{border:1px solid "+T.line+";color:"+T.dim+";border-radius:"+(T.rad==="0"?"0":"14px")+"}#nav span.on{border-color:"+T.acc+";color:"+T.acc+"}#who{background:"+T.panel+";border-top:"+T.bord+" solid "+T.line+"}"+
+ "h3{color:"+T.good+"}h3 b{color:"+T.acc+"}td,th{border:1px solid "+T.line+"}th{color:"+T.good+"}.today{background:"+T.today+"}.L{background:#1d5a86;color:#fff}.O{background:#8a560c;color:#fff}.B{background:#8c2f62;color:#fff}.H{background:#4d5b57;color:#fff}"+
+ ".card{background:"+T.panel+";border:1px solid "+T.line+";border-left:6px solid "+T.acc+";border-radius:"+T.rad+"}.big{color:"+T.acc+"}.ov .t{background:"+T.panel+";border:"+T.bord+" solid "+T.line+";border-radius:"+T.rad+"}.ov small{color:"+T.dim+"}"+
+ ".ov .a{color:"+T.acc+"}.ov .g{color:"+T.good+"}.ov .r{color:"+T.bad+"}.ov .d{color:"+T.dim+"}";
+}
+function stats(){var r=D.sprint.people||[],t=[0,0,0],i,j;for(i=0;i<r.length;i++)for(j=0;j<3;j++)t[j]+=+r[i][j+1]||0;if(D.sprint.total){t=[+D.sprint.total.done||0,+D.sprint.total.prog||0,+D.sprint.total.todo||0]}var sum=t[0]+t[1]+t[2];return {done:t[0],prog:t[1],todo:t[2],sum:sum,pct:sum?Math.round(100*t[0]/sum):0}}
+function faults(l){var n=0,i;l=l||[];for(i=0;i<l.length;i++)if(l[i][1]&&!/^(ok|nominal)$/i.test(l[i][1]))n++;return n}
+function dayEvents(d){
+ var out=[],k,l,i=iso(d),m=md(d);
+ for(k=0;k<D.leave.length;k++){l=D.leave[k];if(i>=l.from&&i<=l.to)out.push([l.type==="Leave"?"L":"O",l.name])}
+ for(k=0;k<D.birthdays.length;k++)if(D.birthdays[k].date===m)out.push(["B",D.birthdays[k].name]);
+ for(k=0;k<(D.holidays||[]).length;k++)if(D.holidays[k].date===i)out.push(["H",D.holidays[k].name]);
+ return out;
+}
+function nextEvt(){var now=new Date(),n=nextMeeting(now);if(!n)return {name:"",d:0,h:0,m:0,s:0};var sec=Math.max(0,Math.floor((n.at-now)/1000));return {name:n.name,d:Math.floor(sec/86400),h:Math.floor(sec%86400/3600),m:Math.floor(sec%3600/60),s:sec%60}}
+function cdText(e,secs){return (e.d?e.d+"d ":"")+e.h+"h "+two(e.m)+"m"+(secs?" "+two(e.s)+"s":"")}
+function stCol(s){return s==="In office"?T.good:s==="Remote"?T.fg:s==="Away"?T.acc:T.dim}
+function stShort(s){return s==="In office"?"IN":s.toUpperCase()}
+function monthDays(n){var now=new Date(),a=[],i;for(i=0;i<n;i++)a.push(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i));return a}
+function evShort(d){var e=dayEvents(d);return e.length>1?e[0][1]+" +"+(e.length-1):e.length?e[0][1]:""}
+function evLabel(d){var e=dayEvents(d),a=[],i;for(i=0;i<e.length;i++)a.push(e[i][1]);return a.join(", ")}
+function peoplePills(){var h="",i,p;for(i=0;i<D.people.length;i++){p=D.people[i];h+='<span class="pill" style="background:'+stCol(p.status)+'22;color:'+stCol(p.status)+'">'+esc(p.name)+"</span>"}return h}
+function faultRows(l){var h="",i;for(i=0;i<l.length;i++){var bad=l[i][1]&&!/^(ok|nominal)$/i.test(l[i][1]);h+='<div style="font-size:20px;line-height:30px;white-space:nowrap;overflow:hidden"><span class="dot" style="background:'+(bad?T.bad:T.good)+'"></span>'+esc(l[i][0])+'<span class="right '+(bad?"r":"g")+'">'+esc(l[i][1]||"OK")+"</span></div>"}return h||'<span class="d">Nothing to report</span>'}
+function pos(x,y,w,h,inner,extra){return '<div class="t" style="left:'+x+"px;top:"+y+"px;width:"+w+"px;height:"+h+"px;"+(extra||"")+'">'+inner+"</div>"}
+function quoteText(){return "&ldquo;"+esc(D.quote.text)+"&rdquo;"}
+function bdayTile(){var now=new Date(),i,x=null,best=999,d;for(i=0;i<D.birthdays.length;i++){var p=D.birthdays[i].date.split("-"),t=new Date(now.getFullYear(),+p[0]-1,+p[1]);if(t<new Date(now.getFullYear(),now.getMonth(),now.getDate()))t=new Date(now.getFullYear()+1,+p[0]-1,+p[1]);d=Math.round((t-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);if(d<best){best=d;x=D.birthdays[i]}}return x?{name:x.name,days:best,date:x.date}:null}
+var OV={
+mission:function(){
+ var s=stats(),e=nextEvt(),pe=D.powerbiErrors||[],me=D.mendixErrors||[],i,p="",days=monthDays(28),cal="",r,H=D.sprint.history||[],pts="",mx=Math.max(s.sum,1);
+ var arr=H.length?H:[0,Math.round(s.done*.2),Math.round(s.done*.45),Math.round(s.done*.7),s.done];
+ for(i=0;i<arr.length;i++)pts+=(10+i*(360/(arr.length-1)))+","+(120-110*arr[i]/mx)+" ";
+ for(i=0;i<D.people.length;i++)p+='<div style="font-size:22px;line-height:34px;white-space:nowrap"><span class="dot" style="background:'+stCol(D.people[i].status)+'"></span>'+esc(D.people[i].name.toUpperCase())+'<span class="right" style="color:'+stCol(D.people[i].status)+'">'+stShort(D.people[i].status)+"</span></div>";
+ for(i=0;i<days.length;i++){var ev=dayEvents(days[i]),sh=days[i].getDay()%6===0;cal+='<div style="float:left;width:14.28%;height:36px;box-sizing:border-box;border:1px solid '+T.line+";padding:1px 5px;font-size:14px;line-height:15px;overflow:hidden;background:"+(i===0?T.today:ev.length?T.soft:"transparent")+";opacity:"+(sh?.5:1)+'"><b style="font-size:16px">'+days[i].getDate()+'</b> <span class="a">'+esc(evLabel(days[i]))+"</span></div>"}
+ return '<div class="ov">'+
+ pos(0,0,400,350,'<small class="a">Sprint 24 <span class="right d">Burn-up</span></small><div style="font-size:80px;line-height:1.1;font-weight:bold" class="a">'+s.done+'<span class="d" style="font-size:42px"> / '+s.sum+'</span></div><svg width="380" height="130" viewBox="0 0 380 130"><polyline points="'+pts+'" fill="none" stroke="'+T.acc+'" stroke-width="4"/></svg><div style="font-size:26px;line-height:38px">IN PROGRESS<span class="right">'+s.prog+'</span><br>NOT STARTED<span class="right">'+s.todo+"</span></div>","padding:20px 24px")+
+ pos(414,0,400,350,'<small class="a">Power BI <span class="right r">'+faults(pe)+' fault</span></small>'+faultRows(pe)+'<small class="a" style="margin-top:14px">Mendix <span class="right r">'+faults(me)+' fault</span></small>'+faultRows(me),"padding:20px 24px")+
+ pos(828,0,400,350,'<small class="a">Crew <span class="right d">'+D.people.length+" listed</span></small>"+p,"padding:20px 24px")+
+ pos(0,362,400,192,'<small class="a">Next event <span class="right d">T-minus</span></small><div class="a" style="font-size:52px;font-weight:bold;line-height:1.2">'+(e.d?e.d+":":"")+two(e.h)+":"+two(e.m)+":"+two(e.s)+'</div><div style="font-size:24px">'+esc(e.name.toUpperCase())+"</div>","padding:20px 24px")+
+ pos(414,362,814,192,'<small class="a">28-day window</small>'+cal,"padding:14px 18px")+
+ pos(0,562,1228,42,'<div class="a" style="font-size:22px;line-height:40px;white-space:nowrap;overflow:hidden;padding-left:18px">&#9658; QUOTE OF THE WEEK: '+esc(D.quote.text.toUpperCase())+" &mdash; "+esc(D.quote.by.toUpperCase())+"</div>")+"</div>";
+},
+observatory:function(){
+ var s=stats(),e=nextEvt(),pe=faults(D.powerbiErrors),me=faults(D.mendixErrors),i,days=monthDays(10),dt="",dots="",C=2*Math.PI;
+ function arc(r,f,col){var L=C*r;return '<circle cx="190" cy="190" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="22" stroke-linecap="round" stroke-dasharray="'+(L*f).toFixed(1)+" "+L.toFixed(1)+'" transform="rotate(-90 190 190)"/>'}
+ var tot=s.sum||1;
+ for(i=0;i<days.length;i++){var ev=evLabel(days[i]);dt+='<div style="float:left;width:114px;height:96px;margin-right:8px;box-sizing:border-box;border-radius:16px;padding:8px 10px;background:'+(i===0?T.acc:T.soft)+";color:"+(i===0?"#2a1304":T.fg)+';overflow:hidden"><b style="font-size:26px">'+days[i].getDate()+'</b><div style="font-size:16px;line-height:18px">'+esc(ev)+"</div></div>"}
+ var sz=D.people.length>10?34:46;for(i=0;i<D.people.length;i++)dots+='<span style="display:inline-block;width:'+sz+'px;height:'+sz+'px;line-height:'+(sz-4)+'px;border-radius:'+(sz/2)+'px;border:3px solid '+stCol(D.people[i].status)+';text-align:center;font-size:'+(sz<40?18:22)+'px;margin:0 6px 4px 0">'+esc(D.people[i].name.charAt(0))+"</span>";
+ return '<div class="ov">'+
+ '<svg style="position:absolute;left:0;top:0" width="380" height="380" viewBox="0 0 380 380">'+arc(170,s.done/tot,T.good)+arc(140,s.prog/tot,T.acc)+arc(110,s.todo/tot,"#7c8a96")+'<text x="190" y="214" text-anchor="middle" font-size="110" font-weight="bold" fill="'+T.fg+'">'+s.done+'</text><text x="190" y="252" text-anchor="middle" font-size="21" fill="'+T.dim+'">of '+s.sum+" tasks done</text></svg>"+
+ '<div style="position:absolute;left:400px;top:50px;font-size:54px;line-height:1.1" class="g"><b>'+s.done+'</b><div style="font-size:22px" class="d">DONE</div><b class="a">'+s.prog+'</b><div style="font-size:22px" class="d">IN PROGRESS</div><b class="d">'+s.todo+'</b><div style="font-size:22px" class="d">NOT STARTED</div></div>'+
+ pos(580,0,648,110,'<small>Next: '+esc(e.name)+'</small><div class="a" style="font-size:62px;font-weight:bold;line-height:1.1">'+cdText(e,true)+"</div>","padding:12px 24px")+
+ pos(580,122,316,112,'<small>Power BI</small><span class="r" style="font-size:58px;font-weight:bold">'+pe+'</span> <span class="d" style="font-size:24px">errors</span>',"padding:12px 24px")+
+ pos(912,122,316,112,'<small>Mendix</small><span class="r" style="font-size:58px;font-weight:bold">'+me+'</span> <span class="d" style="font-size:24px">error'+(me===1?"":"s")+'</span>',"padding:12px 24px")+
+ pos(580,246,648,104,'<small>In the office</small>'+dots,"padding:10px 24px")+
+ pos(580,362,648,126,'<div style="font-size:30px;line-height:1.25;font-weight:bold">'+quoteText()+'</div><div class="d" style="font-size:20px">'+esc(D.quote.by)+", quote of the week</div>","padding:12px 24px")+
+ '<div style="position:absolute;left:0;top:500px;width:1228px">'+dt+"</div></div>";
+},
+blueprint:function(){
+ var s=stats(),e=nextEvt(),pe=faults(D.powerbiErrors),me=faults(D.mendixErrors),now=new Date(),mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)),i,j,h='<table style="table-layout:fixed;width:100%"><tr>',inn=0,names=[];
+ var wd=["MON","TUE","WED","THU","FRI"];for(i=0;i<5;i++)h+='<th style="font-size:18px;padding:3px;text-align:center">'+wd[i]+"</th>";h+="</tr>";
+ for(j=0;j<4;j++){h+="<tr>";for(i=0;i<5;i++){var d=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+j*7+i),isT=iso(d)===iso(now);h+='<td style="height:92px;padding:4px 8px;font-size:18px;line-height:21px;white-space:normal;'+(isT?"background:"+T.today:"")+'"><b style="font-size:24px">'+d.getDate()+'</b><div class="a" style="font-size:17px;line-height:20px">'+esc(evLabel(d)).replace(/, /g,"<br>")+"</div></td>"}h+="</tr>"}
+ h+="</table>";
+ for(i=0;i<D.people.length;i++)if(D.people[i].status==="In office"||D.people[i].status==="Remote"){inn++;names.push(D.people[i].name)}
+ return '<div class="ov">'+
+ '<div style="position:absolute;left:0;top:0;width:810px">'+h+"</div>"+
+ '<div style="position:absolute;left:840px;top:0;width:388px"><h3 style="font-size:28px;margin-bottom:8px"><b>B &middot;</b> Sprint 24</h3><div id="bar" style="height:30px;margin-bottom:8px"><i style="height:30px;background:#7fd1ff;width:'+(100*s.done/(s.sum||1))+'%"></i><i style="height:30px;background:#ffc247;width:'+(100*s.prog/(s.sum||1))+'%"></i><i style="height:30px;background:#3d6fa6;width:'+(100*s.todo/(s.sum||1))+'%"></i></div>'+
+ '<div style="font-size:26px;line-height:36px">Done<span class="right">'+s.done+'</span><br>In progress<span class="right">'+s.prog+'</span><br>Not started<span class="right">'+s.todo+'</span></div>'+
+ '<h3 style="font-size:28px;margin:14px 0 6px"><b>C &middot;</b> Systems</h3><div style="font-size:26px;line-height:36px">Power BI<span class="right r">'+pe+' failing</span><br>Mendix<span class="right r">'+me+' error'+(me===1?"":"s")+"</span></div></div>"+
+ pos(0,510,400,94,'<small>Next event</small><div class="a" style="font-size:28px;font-weight:bold;line-height:1.15">'+esc(e.name.toUpperCase())+'</div><div style="font-size:21px" class="d">T+ '+cdText(e)+"</div>","padding:8px 16px;border-width:2px")+
+ pos(414,510,396,94,'<small>In office '+inn+" / "+D.people.length+'</small><div style="font-size:22px;line-height:1.3">'+esc(names.join(" "))+"</div>","padding:8px 16px;border-width:2px")+
+ pos(840,490,388,114,'<div style="font-size:19px;line-height:28px;white-space:nowrap">PROJECT<span class="right a">NODA TV</span><br>SHEET<span class="right">1 OF '+order.length+'</span><br>UPDATED<span class="right">'+esc(D.updated||"")+"</span></div>","padding:8px 16px;border-width:2px")+"</div>";
+}
+
+,
+orrery:function(){
+ var s=stats(),e=nextEvt(),pe=D.powerbiErrors||[],me=D.mendixErrors||[],i,rings="",pl="",R=[[140,66],[205,98],[272,130]],days=monthDays(28),n=0,alm="",cx=400,cy=290;
+ for(i=0;i<R.length;i++)rings+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+R[i][0]+'" ry="'+R[i][1]+'" fill="none" stroke="'+T.line+'" stroke-width="2" stroke-dasharray="4 7"/>';
+ for(i=0;i<D.people.length;i++){var r=R[i%3],a=(i*137.5+20)*Math.PI/180,x=cx+r[0]*Math.cos(a),y=cy+r[1]*Math.sin(a),col=stCol(D.people[i].status);
+  pl+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="22" fill="'+col+'" stroke="'+T.bg+'" stroke-width="3"/><text x="'+x.toFixed(1)+'" y="'+(y+7).toFixed(1)+'" text-anchor="middle" font-size="21" font-weight="bold" fill="'+T.bg+'">'+esc(D.people[i].name.charAt(0))+'</text><text x="'+x.toFixed(1)+'" y="'+(y+42).toFixed(1)+'" text-anchor="middle" font-size="18" fill="'+T.dim+'">'+esc(D.people[i].name)+'</text>'}
+ for(i=0;i<days.length&&n<5;i++){var ev=dayEvents(days[i]);if(ev.length){n++;alm+='<div style="font-size:22px;line-height:34px;white-space:nowrap;overflow:hidden;border-bottom:1px dotted '+T.line+'">'+DAYS[days[i].getDay()]+" "+days[i].getDate()+'<span style="float:right;max-width:270px;overflow:hidden;text-overflow:ellipsis" class="a">'+esc(evShort(days[i]))+"</span></div>"}}
+ return '<div class="ov"><svg style="position:absolute;left:0;top:0" width="800" height="604" viewBox="0 0 800 604"><defs><radialGradient id="sunG"><stop offset="0" stop-color="#ffe3a0"/><stop offset="1" stop-color="#ff9a3d"/></radialGradient></defs>'+
+ '<text x="22" y="36" font-size="30" font-weight="bold" fill="'+T.fg+'">Noda Tech</text><text x="22" y="62" font-size="20" font-style="italic" fill="'+T.dim+'">Orrery of the week</text>'+rings+
+ '<path d="M60 560 Q 300 520 540 462" stroke="'+T.acc+'" stroke-width="9" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="546" cy="460" r="13" fill="'+T.acc+'"/><text x="66" y="592" font-size="22" font-style="italic" fill="'+T.acc+'">'+esc(e.name)+", comet due in "+cdText(e)+'</text>'+
+ '<circle cx="'+cx+'" cy="'+cy+'" r="74" fill="url(#sunG)"/><text x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle" font-size="48" font-weight="bold" fill="#2a1304">'+s.pct+'%</text><text x="'+cx+'" y="'+(cy+32)+'" text-anchor="middle" font-size="18" fill="#2a1304">'+s.done+' of '+s.sum+'</text>'+pl+'</svg>'+
+ pos(814,0,414,128,'<small>Systems</small><div style="font-size:24px;line-height:38px">Power BI<span class="right r">'+faults(pe)+' failing</span><br>Mendix<span class="right r">'+faults(me)+' error'+(faults(me)===1?"":"s")+'</span></div>',"padding:12px 20px")+
+ pos(814,140,414,170,'<small>Quote of the week</small><div style="font-size:26px;line-height:1.2;font-style:italic">'+quoteText()+'</div><div class="d" style="font-size:20px;margin-top:4px">'+esc(D.quote.by)+"</div>","padding:12px 20px")+
+ pos(814,322,414,282,'<small>The almanac</small>'+alm,"padding:12px 20px")+"</div>";
+}
+};
+
+function stageHTML(layout){
+ var now=new Date(),nav="",i,w="",st,col={"In office":T.good,"Remote":T.fg,"Away":T.acc,"Out":T.dim},names;
+ for(i=0;i<order.length;i++)nav+='<span class="'+(i===0?"on":"")+'">'+TABNAMES[["today","calendar","powerbi","mendix","deployments","sprint","quote"].indexOf(order[i])]+"</span>";
+ for(st in col){names=[];for(i=0;i<D.people.length;i++)if(D.people[i].status===st)names.push(esc(D.people[i].name));if(names.length)w+='<span style="color:'+col[st]+'">'+st.toUpperCase()+": "+names.join(", ")+"</span>"}
+ return '<div id="top"><div id="brand">&gt; Noda Tech_</div><div id="nav">'+nav+'</div><div id="clock">'+DAYS[now.getDay()]+" "+now.getDate()+" "+MON[now.getMonth()]+" "+two(now.getHours())+":"+two(now.getMinutes())+'</div></div><div id="body">'+OV[layout]()+'</div><div id="who">'+w+"</div>";
+}
+
+var TVSTATIC="\n#stage{position:absolute;left:0;top:0;width:1280px;height:720px;-webkit-transform-origin:0 0;transform-origin:0 0;overflow:hidden}\n#top{height:60px;position:relative}\n#brand{position:absolute;left:26px;top:13px;font-size:29px;font-weight:bold}\n#clock{position:absolute;right:26px;top:15px;font-size:26px}\n#nav{position:absolute;left:250px;right:330px;top:15px;text-align:center;font-size:16px;white-space:nowrap}\n#nav span{display:inline-block;padding:4px 8px;margin:0 2px}\n#body{position:absolute;left:26px;right:26px;top:70px;bottom:46px;overflow:hidden}\n#who{position:absolute;left:0;right:0;bottom:0;height:40px;line-height:38px;font-size:20px;padding:0 26px;overflow:hidden;white-space:nowrap}\n#who span{margin-right:26px;display:inline-block}\nh3{margin:0 0 14px;font-size:34px;text-transform:uppercase;letter-spacing:3px}\ntable{border-collapse:collapse;width:100%;table-layout:fixed}\ntd,th{padding:11px 14px;text-align:left;vertical-align:top;overflow:hidden;white-space:nowrap;font-size:26px}\nth{font-weight:normal}\n.cal td,.cal th{padding:0;text-align:center;line-height:1.2;vertical-align:middle}.cal+p{font-size:22px;margin:10px 0 0}\n.cal .n{width:170px;text-align:left;padding-left:10px}\n.tight td,.tight th{padding:0 14px;font-size:21px;line-height:30px}\n.card{padding:20px 26px;margin-bottom:16px;font-size:28px}\n.right{float:right}\n.big{font-size:104px;line-height:1.1;font-weight:bold}\n.q{font-size:60px;line-height:1.25}\n#bar{height:44px;margin-bottom:16px;white-space:nowrap;font-size:0}#bar i{display:inline-block;height:44px}\niframe{width:100%;height:500px;border:0;background:#fff}\n.ov{position:absolute;left:0;top:0;width:1228px;height:604px}\n.ov .t{position:absolute;overflow:hidden;box-sizing:border-box}\n.ov small{display:block;font-size:17px;letter-spacing:2px;text-transform:uppercase}\n.dot{display:inline-block;width:14px;height:14px;border-radius:7px;margin-right:10px}\n.pill{display:inline-block;border-radius:20px;padding:5px 14px;margin:0 6px 7px 0;font-size:22px}\n";
+
+</script>
 <script src="common.js"></script>
 <script>
 (function(){
@@ -72,40 +209,35 @@ function nextMeeting(now){
  }
  return best;
 }
+var QL=(location.search.match(/layout=(\w+)/)||[])[1],LAYOUT=THEMES[QL]?QL:THEMES[D.layout]?D.layout:"mission";setTheme(LAYOUT,D.palette);
+function applyTheme(){var c=themeCSS();$("theme").innerHTML=c;$("theme").styleSheet&&($("theme").styleSheet.cssText=c)}
 var VIEWS={
-today:["Today",function(){
- var now=new Date(),n=nextMeeting(now),h=title("Today at Noda"),i,mins;
- if(n){mins=Math.ceil((n.at-now)/60000);
-  h+=card("Next: "+esc(n.name)+", "+DAYS[n.at.getDay()]+" "+n.time+'<div class="big">'+(mins>=1440?Math.floor(mins/1440)+"d ":"")+Math.floor(mins%1440/60)+"h "+two(mins%60)+"m</div>")}
- for(i=0;i<D.birthdays.length;i++)if(D.birthdays[i].date===md(now))h+=card('<span class="q">Happy birthday, '+esc(D.birthdays[i].name)+"!</span>");
- for(i=0;i<D.notices.length;i++)h+=card(esc(D.notices[i]));
- return h;
-}],
+today:["Overview",function(){return OV[LAYOUT]()}],
 calendar:["Calendar",function(){
  var now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)),days=[],i,j,k,d,c,l,t;
  for(i=0;i<28;i++){d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);if(d.getDay()%6)days.push(d)}
- var h=title("Team calendar: 4 weeks")+'<table class="cal"><tr><th class="n"></th>';
+ var n=D.people.length||1,rh=Math.max(22,Math.min(58,Math.floor(470/n))),fs=rh>40?24:rh>30?20:16,h=title("Team calendar: 4 weeks")+'<table class="cal" style="font-size:'+fs+'px"><tr><th class="n" style="font-size:'+fs+'px"></th>';
  for(i=0;i<days.length;i++)h+='<th class="'+(iso(days[i])===iso(now)?"today":"")+'">'+DAYS[days[i].getDay()].charAt(0)+"<br>"+days[i].getDate()+"</th>";
  h+="</tr>";
  for(j=0;j<D.people.length;j++){
-  h+='<tr><td class="n">'+esc(D.people[j].name)+"</td>";
+  h+='<tr style="height:'+rh+'px"><td class="n" style="font-size:'+fs+'px">'+esc(D.people[j].name)+"</td>";
   for(i=0;i<days.length;i++){
    c=iso(days[i])===iso(now)?"today":"";t="";
    for(k=0;k<D.leave.length;k++){l=D.leave[k];if(l.name===D.people[j].name&&iso(days[i])>=l.from&&iso(days[i])<=l.to){c=l.type==="Leave"?"L":"O";t=l.type.charAt(0)}}
    for(k=0;k<D.birthdays.length;k++)if(D.birthdays[k].name===D.people[j].name&&D.birthdays[k].date===md(days[i])){c="B";t="B"}
+   for(k=0;k<(D.holidays||[]).length;k++)if(D.holidays[k].date===iso(days[i])){c="H";t="H"}
    h+='<td class="'+c+'">'+t+"</td>";
   }
   h+="</tr>";
  }
- return h+'</table><p><span class="L">&nbsp;L&nbsp;</span> Leave &nbsp; <span class="O">&nbsp;O&nbsp;</span> Out of office &nbsp; <span class="B">&nbsp;B&nbsp;</span> Birthday</p>';
+ return h+'</table><p><span class="L">&nbsp;L&nbsp;</span> Leave &nbsp; <span class="O">&nbsp;O&nbsp;</span> Out of office &nbsp; <span class="B">&nbsp;B&nbsp;</span> Birthday &nbsp; <span class="H">&nbsp;H&nbsp;</span> Public holiday</p>';
 }],
 powerbi:["Power BI",function(){return frame("Power BI errors",D.powerbiUrl)}],
 mendix:["Mendix",function(){return frame("Mendix errors",D.mendixUrl)}],
 deployments:["Releases",function(){return title("Live this week")+table(["App","Client","When"],D.live)+"<br>"+title("Coming up")+table(["App","Client","Window"],D.coming)}],
 sprint:["Sprint",function(){
- var rows=D.sprint.people,t=[0,0,0],i,j;
- for(i=0;i<rows.length;i++)for(j=0;j<3;j++)t[j]+=+rows[i][j+1]||0;
- var sum=t[0]+t[1]+t[2],all=sum||1;
+ var rows=D.sprint.people||[],st=stats(),t=[st.done,st.prog,st.todo],i,j;
+ var sum=st.sum,all=sum||1;
  return title("Sprint: "+t[0]+" of "+sum+" done")+'<div id="bar"><i style="background:#2f9e55;width:'+(100*t[0]/all)+'%"></i><i style="background:#ff9a2e;width:'+(100*t[1]/all)+'%"></i><i style="background:#5b6b62;width:'+(100*t[2]/all)+'%"></i></div>'+
  table(["Person","Done","In progress","Not started"],rows.concat([["TEAM",t[0],t[1],t[2]]]));
 }],
@@ -113,7 +245,7 @@ quote:["Quote",function(){return title("Quote of the week")+card('<div class="q"
 };
 function frame(t,url){return title(t)+(/^https?:\/\//.test(url)?'<iframe src="'+esc(url)+'"></iframe>':card("Not connected yet. Add the dashboard link in data.js."))}
 
-var order=activeTabs(D,VIEWS),at=0,pinned=order.indexOf(location.hash.slice(1));
+order=activeTabs(D,VIEWS);var at=0,pinned=order.indexOf(location.hash.slice(1));
 function show(){
  var h="",i;
  for(i=0;i<order.length;i++)h+='<span class="'+(i===at?"on":"")+'">'+VIEWS[order[i]][0]+"</span>";
@@ -143,13 +275,13 @@ function fit(){
  var s=Math.min(window.innerWidth/1280,window.innerHeight/720),v="translate("+(window.innerWidth-1280*s)/2+"px,"+(window.innerHeight-720*s)/2+"px) scale("+s+")";
  $("stage").style.webkitTransform=v;$("stage").style.transform=v;
 }
-var w="",i,j,names,col={"In office":"#6fd391","Remote":"#6db8ff","Away":"#ff9a2e","Out":"#7c8a81"};
+var w="",i,j,names,col={"In office":T.good,"Remote":T.fg,"Away":T.acc,"Out":T.dim};
 for(var st in col){
  names=[];for(i=0;i<D.people.length;i++)if(D.people[i].status===st)names.push(esc(D.people[i].name));
  if(names.length)w+='<span style="color:'+col[st]+'">'+st.toUpperCase()+": "+names.join(", ")+"</span>";
 }
-$("who").innerHTML=w+(D.testData?'<span class="right">TEST DATA</span>':"");
-fit();window.onresize=fit;tick();rotate();
+$("who").innerHTML=w+(D.testData?'<span class="right">TEST DATA</span>':"")+(D.notices&&D.notices.length?'<span class="right" style="color:'+T.acc+'">'+esc(D.notices[0])+"</span>":"");
+applyTheme();fit();window.onresize=fit;tick();rotate();
 setInterval(function(){tick();rotate()},1000);
 setTimeout(function(){location.reload()},15*60*1000);
 })();
