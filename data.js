@@ -7,7 +7,7 @@ var DATA = {
   blankOutsideHours: false,   /* set true on the real TV */
   officeStart: "07:30", officeEnd: "17:30",
   tabs: [ {id:"today",on:true}, {id:"calendar",on:true}, {id:"powerbi",on:true}, {id:"mendix",on:true},
-          {id:"deployments",on:true}, {id:"sprint",on:true}, {id:"quote",on:true}, {id:"mentors",on:true} ],
+          {id:"deployments",on:true}, {id:"sprint",on:true}, {id:"quote",on:true} ],
   powerbiUrl: "", mendixUrl: "",
   people: [ {name:"Alex",status:"In office"}, {name:"Sam",status:"Remote"}, {name:"Priya",status:"In office"},
             {name:"Jordan",status:"Away"}, {name:"Lee",status:"In office"}, {name:"Kim",status:"Out"} ],
@@ -21,6 +21,5 @@ var DATA = {
   coming: [ ["Sample app C","Client C","Mon 18:00"] ],
   sprint: { people:[["Alex",4,2,1],["Sam",3,1,1],["Priya",3,2,0],["Jordan",2,1,2],["Lee",2,1,1]] },
   quote: { text:"A sample quote goes here until this week's supplier adds one.", by:"Alex" },
-  quoteHistory: [],
-  mentors: [ {supervisor:"Sam",interns:["Intern one","Intern two"]}, {supervisor:"Priya",interns:["Intern three"]} ]
+  quoteHistory: []
 };

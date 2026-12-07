@@ -109,12 +109,7 @@ sprint:["Sprint",function(){
  return title("Sprint: "+t[0]+" of "+sum+" done")+'<div id="bar"><i style="background:#2f9e55;width:'+(100*t[0]/all)+'%"></i><i style="background:#ff9a2e;width:'+(100*t[1]/all)+'%"></i><i style="background:#5b6b62;width:'+(100*t[2]/all)+'%"></i></div>'+
  table(["Person","Done","In progress","Not started"],rows.concat([["TEAM",t[0],t[1],t[2]]]));
 }],
-quote:["Quote",function(){return title("Quote of the week")+card('<div class="q">&ldquo;'+esc(D.quote.text)+"&rdquo;</div><p>Supplied by "+esc(D.quote.by)+"</p>")}],
-mentors:["Mentors",function(){
- var h=title("Supervisors and interns"),i;
- for(i=0;i<D.mentors.length;i++)h+=card('<span style="color:#ff9a2e;font-size:30px">'+esc(D.mentors[i].supervisor)+"</span><br>"+esc(D.mentors[i].interns.join(", ")));
- return h;
-}]
+quote:["Quote",function(){return title("Quote of the week")+card('<div class="q">&ldquo;'+esc(D.quote.text)+"&rdquo;</div><p>Supplied by "+esc(D.quote.by)+"</p>")}]
 };
 function frame(t,url){return title(t)+(/^https?:\/\//.test(url)?'<iframe src="'+esc(url)+'"></iframe>':card("Not connected yet. Add the dashboard link in data.js."))}
 
@@ -125,9 +120,17 @@ function show(){
  $("nav").innerHTML=h;
  $("body").innerHTML=order.length?VIEWS[order[at]][1]():card("All tabs are hidden.");
 }
-var shown="";
+var shown="",manual=-1,manualUntil=0;
+/* Remote: left and right arrows change tab; rotation resumes after 30 seconds */
+document.onkeydown=function(e){
+ e=e||window.event;var k=e.keyCode,step=k===39?1:k===37?-1:0;
+ if(!step||!order.length)return;
+ manual=((manualUntil>Date.now()?manual:at)+step+order.length)%order.length;
+ manualUntil=Date.now()+30000;shown="";rotate();
+ if(e.preventDefault)e.preventDefault();return false;
+};
 function rotate(){
- var i=pinned>=0?pinned:currentTab(D,order,new Date()),key=i+"/"+new Date().getMinutes();
+ var i=manualUntil>Date.now()?manual:pinned>=0?pinned:currentTab(D,order,new Date()),key=i+"/"+new Date().getMinutes();
  if(key!==shown){shown=key;at=i;show()}
 }
 function tick(){
