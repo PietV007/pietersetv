@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Noda Tech TV</title>
+<style>
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#050b08}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;background:#050b08;color:#bfd8c6;font:19px/1.3 Consolas,"Courier New",monospace;-webkit-transform-origin:0 0;transform-origin:0 0}
+#top{height:66px;border-bottom:1px solid #2f6b46;background:#08130d;position:relative}
+#brand{position:absolute;left:26px;top:17px;color:#ff9a2e;font-size:28px;font-weight:bold}
+#clock{position:absolute;right:26px;top:21px;color:#6fd391;font-size:23px}
+#nav{position:absolute;left:215px;right:250px;top:21px;text-align:center;font-size:14px;white-space:nowrap}
+#nav span{display:inline-block;border:1px solid #2f6b46;padding:4px 6px;margin:0 2px}
+#nav span.on{border-color:#ff9a2e;color:#ff9a2e;background:#23170a}
+#body{position:absolute;left:26px;right:26px;top:84px;bottom:66px;overflow:hidden}
+#who{position:absolute;left:0;right:0;bottom:0;height:45px;line-height:20px;padding-top:4px;font-size:15px;border-top:1px solid #2f6b46;background:#08130d;padding-left:26px;padding-right:26px;overflow:hidden}
+#who span{margin-right:22px;display:inline-block}
+h3{margin:0 0 14px;color:#6fd391;font-size:26px;text-transform:uppercase;letter-spacing:3px}
+h3 b{color:#ff9a2e}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+td,th{border:1px solid #214a32;padding:9px 12px;text-align:left;vertical-align:top;overflow:hidden;white-space:nowrap}
+th{color:#6fd391;font-weight:normal}
+.cal td,.cal th{padding:1px 0;text-align:center;font-size:15px;line-height:20px}
+.cal+p{margin:8px 0 0}.cal th{line-height:17px}
+.tight td,.tight th{padding:0 12px;font-size:15px;line-height:19px}
+.cal .n{width:130px;text-align:left;padding-left:10px}
+.today{background:#23170a}.L{background:#1d5a86;color:#fff}.O{background:#8a560c;color:#fff}.B{background:#8c2f62;color:#fff}
+.card{background:#0a1710;border:1px solid #214a32;border-left:5px solid #ff9a2e;padding:16px 20px;margin-bottom:16px}
+.half{float:left;width:49%}.right{float:right}
+.big{color:#ff9a2e;font-size:96px;line-height:1.1;font-weight:bold}
+.q{font-size:44px;line-height:1.35}
+#bar{height:34px;margin-bottom:16px;white-space:nowrap;font-size:0}#bar i{display:inline-block;height:34px}
+iframe{width:100%;height:500px;border:1px solid #214a32;background:#fff}
+#blank{display:none;position:absolute;left:0;top:0;width:100%;height:100%;background:#000}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="top"><div id="brand">&gt; Noda Tech_</div><div id="nav"></div><div id="clock"></div></div>
+ <div id="body"></div>
+ <div id="who"></div>
+</div>
+<div id="blank"></div>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+(function(){
+var D=DATA, DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function two(n){return (n<10?"0":"")+n}
+function md(d){return two(d.getMonth()+1)+"-"+two(d.getDate())}
+function iso(d){return d.getFullYear()+"-"+md(d)}
+function title(t){return "<h3><b>//</b> "+t+"</h3>"}
+function card(h){return '<div class="card">'+h+"</div>"}
+function table(head,rows){
+ var h=(rows.length>9?'<table class="tight"><tr>':"<table><tr>"),i,j;
+ for(i=0;i<head.length;i++)h+="<th>"+head[i]+"</th>";
+ h+="</tr>";
+ for(i=0;i<rows.length;i++){h+="<tr>";for(j=0;j<rows[i].length;j++)h+="<td>"+esc(rows[i][j])+"</td>";h+="</tr>"}
+ return h+"</table>";
+}
+function nextMeeting(now){
+ var best=null,i,a,m,p,d;
+ for(a=0;a<8&&!best;a++){
+  for(i=0;i<D.meetings.length;i++){
+   m=D.meetings[i];p=m.time.split(":");
+   d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+a,+p[0],+p[1]);
+   if(d.getDay()===m.day&&d>now&&(!best||d<best.at))best={at:d,name:m.name,time:m.time};
+  }
+ }
+ return best;
+}
+var VIEWS={
+today:["Today",function(){
+ var now=new Date(),n=nextMeeting(now),h=title("Today at Noda"),i,mins;
+ if(n){mins=Math.ceil((n.at-now)/60000);
+  h+=card("Next: "+esc(n.name)+", "+DAYS[n.at.getDay()]+" "+n.time+'<div class="big">'+(mins>=1440?Math.floor(mins/1440)+"d ":"")+Math.floor(mins%1440/60)+"h "+two(mins%60)+"m</div>")}
+ for(i=0;i<D.birthdays.length;i++)if(D.birthdays[i].date===md(now))h+=card('<span class="q">Happy birthday, '+esc(D.birthdays[i].name)+"!</span>");
+ for(i=0;i<D.notices.length;i++)h+=card(esc(D.notices[i]));
+ return h;
+}],
+calendar:["Calendar",function(){
+ var now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)),days=[],i,j,k,d,c,l,t;
+ for(i=0;i<28;i++){d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);if(d.getDay()%6)days.push(d)}
+ var h=title("Team calendar: 4 weeks")+'<table class="cal"><tr><th class="n"></th>';
+ for(i=0;i<days.length;i++)h+='<th class="'+(iso(days[i])===iso(now)?"today":"")+'">'+DAYS[days[i].getDay()].charAt(0)+"<br>"+days[i].getDate()+"</th>";
+ h+="</tr>";
+ for(j=0;j<D.people.length;j++){
+  h+='<tr><td class="n">'+esc(D.people[j].name)+"</td>";
+  for(i=0;i<days.length;i++){
+   c=iso(days[i])===iso(now)?"today":"";t="";
+   for(k=0;k<D.leave.length;k++){l=D.leave[k];if(l.name===D.people[j].name&&iso(days[i])>=l.from&&iso(days[i])<=l.to){c=l.type==="Leave"?"L":"O";t=l.type.charAt(0)}}
+   for(k=0;k<D.birthdays.length;k++)if(D.birthdays[k].name===D.people[j].name&&D.birthdays[k].date===md(days[i])){c="B";t="B"}
+   h+='<td class="'+c+'">'+t+"</td>";
+  }
+  h+="</tr>";
+ }
+ return h+'</table><p><span class="L">&nbsp;L&nbsp;</span> Leave &nbsp; <span class="O">&nbsp;O&nbsp;</span> Out of office &nbsp; <span class="B">&nbsp;B&nbsp;</span> Birthday</p>';
+}],
+powerbi:["Power BI",function(){return frame("Power BI errors",D.powerbiUrl)}],
+mendix:["Mendix",function(){return frame("Mendix errors",D.mendixUrl)}],
+deployments:["Releases",function(){return title("Live this week")+table(["App","Client","When"],D.live)+"<br>"+title("Coming up")+table(["App","Client","Window"],D.coming)}],
+sprint:["Sprint",function(){
+ var rows=D.sprint.people,t=[0,0,0],i,j;
+ for(i=0;i<rows.length;i++)for(j=0;j<3;j++)t[j]+=+rows[i][j+1]||0;
+ var sum=t[0]+t[1]+t[2],all=sum||1;
+ return title("Sprint: "+t[0]+" of "+sum+" done")+'<div id="bar"><i style="background:#2f9e55;width:'+(100*t[0]/all)+'%"></i><i style="background:#ff9a2e;width:'+(100*t[1]/all)+'%"></i><i style="background:#5b6b62;width:'+(100*t[2]/all)+'%"></i></div>'+
+ table(["Person","Done","In progress","Not started"],rows.concat([["TEAM",t[0],t[1],t[2]]]));
+}],
+quote:["Quote",function(){return title("Quote of the week")+card('<div class="q">&ldquo;'+esc(D.quote.text)+"&rdquo;</div><p>Supplied by "+esc(D.quote.by)+"</p>")}],
+mentors:["Mentors",function(){
+ var h=title("Supervisors and interns"),i;
+ for(i=0;i<D.mentors.length;i++)h+=card('<span style="color:#ff9a2e;font-size:30px">'+esc(D.mentors[i].supervisor)+"</span><br>"+esc(D.mentors[i].interns.join(", ")));
+ return h;
+}]
+};
+function frame(t,url){return title(t)+(/^https?:\/\//.test(url)?'<iframe src="'+esc(url)+'"></iframe>':card("Not connected yet. Add the dashboard link in data.js."))}
+
+var order=activeTabs(D,VIEWS),at=0,pinned=order.indexOf(location.hash.slice(1));
+function show(){
+ var h="",i;
+ for(i=0;i<order.length;i++)h+='<span class="'+(i===at?"on":"")+'">'+VIEWS[order[i]][0]+"</span>";
+ $("nav").innerHTML=h;
+ $("body").innerHTML=order.length?VIEWS[order[at]][1]():card("All tabs are hidden.");
+}
+var shown="";
+function rotate(){
+ var i=pinned>=0?pinned:currentTab(D,order,new Date()),key=i+"/"+new Date().getMinutes();
+ if(key!==shown){shown=key;at=i;show()}
+}
+function tick(){
+ var n=new Date(),t=two(n.getHours())+":"+two(n.getMinutes());
+ $("clock").innerHTML=DAYS[n.getDay()]+" "+n.getDate()+" "+MON[n.getMonth()]+" "+t;
+ var open=n.getDay()%6&&t>=D.officeStart&&t<D.officeEnd;
+ $("blank").style.display=D.blankOutsideHours&&!open?"block":"none";
+}
+function fit(){
+ var s=Math.min(window.innerWidth/1280,window.innerHeight/720),v="translate("+(window.innerWidth-1280*s)/2+"px,"+(window.innerHeight-720*s)/2+"px) scale("+s+")";
+ $("stage").style.webkitTransform=v;$("stage").style.transform=v;
+}
+var w="",i,j,names,col={"In office":"#6fd391","Remote":"#6db8ff","Away":"#ff9a2e","Out":"#7c8a81"};
+for(var st in col){
+ names=[];for(i=0;i<D.people.length;i++)if(D.people[i].status===st)names.push(esc(D.people[i].name));
+ if(names.length)w+='<span style="color:'+col[st]+'">'+st.toUpperCase()+": "+names.join(", ")+"</span>";
+}
+$("who").innerHTML=w+(D.testData?'<span class="right">TEST DATA</span>':"");
+fit();window.onresize=fit;tick();rotate();
+setInterval(function(){tick();rotate()},1000);
+setTimeout(function(){location.reload()},15*60*1000);
+})();
+</script>
+</body>
+</html>

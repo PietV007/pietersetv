@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Noda TV widget</title>
+<style>body{margin:0;padding:12px;background:#050b08;color:#bfd8c6;font:14px Consolas,monospace}b{color:#ff9a2e;font-size:20px}a{display:inline-block;border:1px solid #ff9a2e;color:#ff9a2e;padding:5px 10px;margin:8px 6px 0 0;text-decoration:none}</style></head>
+<body><div>On the TV now</div><b id="tab"></b><div id="upd"></div><div id="links"></div>
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+(function(){
+function go(){var o=activeTabs(DATA,TAB_NAMES);document.getElementById("tab").innerHTML=o.length?TAB_NAMES[o[currentTab(DATA,o,new Date())]]:"All tabs hidden";}
+document.getElementById("upd").appendChild(document.createTextNode("Data updated "+DATA.updated));
+if(/^https:\/\//.test(DATA.adminUrl)){var n=["Open admin","Hide/show tab"],i,a;for(i=0;i<2;i++){a=document.createElement("a");a.href=DATA.adminUrl+(i?"#tabs":"");a.target="_blank";a.innerHTML=n[i];document.getElementById("links").appendChild(a)}}
+go();setInterval(go,1000);setTimeout(function(){location.reload()},15*60*1000);
+})();
+</script></body></html>
