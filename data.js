@@ -1,13 +1,13 @@
 /* Written by the hourly update */
 var DATA = {
  "testData": true,
- "themeMode": "keep",
- "updated": "2026-12-08 10:12",
+ "themeMode": "auto",
+ "updated": "2026-12-08 15:13",
  "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
  "officeStart": "07:30",
- "officeEnd": "17:30",
+ "officeEnd": "17:00",
  "tabs": [
   {
    "id": "today",
@@ -240,7 +240,7 @@ var DATA = {
   "by": "pieter"
  },
  "quoteHistory": [],
- "layout": "mission",
+ "layout": "blueprint",
  "holidays": [
   {
    "date": "2026-12-09",
@@ -258,13 +258,13 @@ var DATA = {
  "powerbiErrors": [],
  "mendixErrors": [],
  "palette": {
-  "bg": "#14090d",
-  "panel": "#231017",
-  "line": "#5a2236",
-  "fg": "#fbeaee",
-  "dim": "#c898a6",
-  "acc": "#ffb14a",
-  "good": "#b8e35a",
-  "bad": "#ff5d73"
+  "bg": "#1a0a0b",
+  "panel": "#2c1113",
+  "line": "#602429",
+  "fg": "#f3e7e8",
+  "dim": "#c28e93",
+  "acc": "#e44451",
+  "good": "#eb8e96",
+  "bad": "#ffe3df"
  }
 };
