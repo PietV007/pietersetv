@@ -27,7 +27,7 @@ th{font-weight:normal}
 .big{font-size:104px;line-height:1.1;font-weight:bold}
 .q{font-size:60px;line-height:1.25}
 #bar{height:44px;margin-bottom:16px;white-space:nowrap;font-size:0}#bar i{display:inline-block;height:44px}
-iframe{width:100%;height:500px;border:0;background:#fff}
+iframe{width:100%;height:540px;border:0;background:#fff}
 #blank{display:none;position:absolute;left:0;top:0;width:100%;height:100%;background:#000}
 .ov{position:absolute;left:0;top:0;width:1228px;height:604px}
 .ov .t{position:absolute;overflow:hidden;box-sizing:border-box}
@@ -102,6 +102,8 @@ MONOHUES.forEach(function(m){var h=m[1],s=m[2],lo=Math.min(s,45),red=m[0]==="Cri
 });
 PALETTES=PALETTES.concat(MONO);
 
+function tabShown(id){var k,t=D.tabs||[];if(!t.length)return true;for(k=0;k<t.length;k++)if(t[k].id===id)return t[k].on!==false;return false}
+function hasMx(){return !!(D.mendixUrl||(D.mendixErrors&&D.mendixErrors.length))}
 var LAYOUT_ORDER=["mission","observatory","orrery","blueprint"];
 function dayNumber(d){return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
 function autoPool(){var a=[],i;for(i=0;i<PALETTES.length;i++)if(PALETTES[i][0]!=="Daylight Cream")a.push(i);return a}
@@ -149,7 +151,7 @@ mission:function(){
  for(i=0;i<days.length;i++){var ev=dayEvents(days[i]),sh=days[i].getDay()%6===0;cal+='<div style="float:left;width:14.28%;height:36px;box-sizing:border-box;border:1px solid '+T.line+";padding:1px 5px;font-size:14px;line-height:15px;overflow:hidden;background:"+(i===0?T.today:ev.length?T.soft:"transparent")+";opacity:"+(sh?.5:1)+'"><b style="font-size:16px">'+days[i].getDate()+'</b> <span class="a">'+esc(evLabel(days[i]))+"</span></div>"}
  return '<div class="ov">'+
  pos(0,0,400,350,'<small class="a">Sprint 24 <span class="right d">Burn-up</span></small><div style="font-size:80px;line-height:1.1;font-weight:bold" class="a">'+s.done+'<span class="d" style="font-size:42px"> / '+s.sum+'</span></div><svg width="380" height="130" viewBox="0 0 380 130"><polyline points="'+pts+'" fill="none" stroke="'+T.acc+'" stroke-width="4"/></svg><div style="font-size:26px;line-height:38px">IN PROGRESS<span class="right">'+s.prog+'</span><br>NOT STARTED<span class="right">'+s.todo+"</span></div>","padding:20px 24px")+
- pos(414,0,400,350,'<small class="a">Power BI <span class="right r">'+faults(pe)+' fault</span></small>'+faultRows(pe)+'<small class="a" style="margin-top:14px">Mendix <span class="right r">'+faults(me)+' fault</span></small>'+faultRows(me),"padding:20px 24px")+
+ pos(414,0,400,350,'<small class="a">Power BI <span class="right r">'+faults(pe)+' fault</span></small>'+faultRows(pe)+(hasMx()?'<small class="a" style="margin-top:14px">Mendix <span class="right r">'+faults(me)+' fault</span></small>'+faultRows(me):""),"padding:20px 24px")+
  pos(828,0,400,350,'<small class="a">Crew <span class="right d">'+D.people.length+" listed</span></small>"+p,"padding:20px 24px")+
  pos(0,362,400,192,'<small class="a">Next event <span class="right d">T-minus</span></small><div class="a" style="font-size:52px;font-weight:bold;line-height:1.2">'+(e.d?e.d+":":"")+two(e.h)+":"+two(e.m)+":"+two(e.s)+'</div><div style="font-size:24px">'+esc(e.name.toUpperCase())+"</div>","padding:20px 24px")+
  pos(414,362,814,192,'<small class="a">28-day window</small>'+cal,"padding:14px 18px")+
@@ -165,8 +167,8 @@ observatory:function(){
  '<svg style="position:absolute;left:0;top:0" width="380" height="380" viewBox="0 0 380 380">'+arc(170,s.done/tot,T.good)+arc(140,s.prog/tot,T.acc)+arc(110,s.todo/tot,"#7c8a96")+'<text x="190" y="214" text-anchor="middle" font-size="110" font-weight="bold" fill="'+T.fg+'">'+s.done+'</text><text x="190" y="252" text-anchor="middle" font-size="21" fill="'+T.dim+'">of '+s.sum+" tasks done</text></svg>"+
  '<div style="position:absolute;left:400px;top:50px;font-size:54px;line-height:1.1" class="g"><b>'+s.done+'</b><div style="font-size:22px" class="d">DONE</div><b class="a">'+s.prog+'</b><div style="font-size:22px" class="d">IN PROGRESS</div><b class="d">'+s.todo+'</b><div style="font-size:22px" class="d">NOT STARTED</div></div>'+
  pos(580,0,648,110,'<small>Next: '+esc(e.name)+'</small><div class="a" style="font-size:62px;font-weight:bold;line-height:1.1">'+cdText(e,true)+"</div>","padding:12px 24px")+
- pos(580,122,316,112,'<small>Power BI</small><span class="r" style="font-size:58px;font-weight:bold">'+pe+'</span> <span class="d" style="font-size:24px">errors</span>',"padding:12px 24px")+
- pos(912,122,316,112,'<small>Mendix</small><span class="r" style="font-size:58px;font-weight:bold">'+me+'</span> <span class="d" style="font-size:24px">error'+(me===1?"":"s")+'</span>',"padding:12px 24px")+
+ pos(580,122,hasMx()?316:648,112,'<small>Power BI</small><span class="r" style="font-size:58px;font-weight:bold">'+pe+'</span> <span class="d" style="font-size:24px">errors</span>',"padding:12px 24px")+
+ (hasMx()?pos(912,122,316,112,'<small>Mendix</small><span class="r" style="font-size:58px;font-weight:bold">'+me+'</span> <span class="d" style="font-size:24px">error'+(me===1?"":"s")+'</span>',"padding:12px 24px"):"")+
  pos(580,246,648,104,'<small>In the office</small>'+dots,"padding:10px 24px")+
  pos(580,362,648,126,'<div style="font-size:30px;line-height:1.25;font-weight:bold">'+quoteText()+'</div><div class="d" style="font-size:20px">'+esc(D.quote.by)+", quote of the week</div>","padding:12px 24px")+
  '<div style="position:absolute;left:0;top:500px;width:1228px">'+dt+"</div></div>";
@@ -181,7 +183,7 @@ blueprint:function(){
  '<div style="position:absolute;left:0;top:0;width:810px">'+h+"</div>"+
  '<div style="position:absolute;left:840px;top:0;width:388px"><h3 style="font-size:28px;margin-bottom:8px"><b>B &middot;</b> Sprint 24</h3><div id="bar" style="height:30px;margin-bottom:8px"><i style="height:30px;background:#7fd1ff;width:'+(100*s.done/(s.sum||1))+'%"></i><i style="height:30px;background:#ffc247;width:'+(100*s.prog/(s.sum||1))+'%"></i><i style="height:30px;background:#3d6fa6;width:'+(100*s.todo/(s.sum||1))+'%"></i></div>'+
  '<div style="font-size:26px;line-height:36px">Done<span class="right">'+s.done+'</span><br>In progress<span class="right">'+s.prog+'</span><br>Not started<span class="right">'+s.todo+'</span></div>'+
- '<h3 style="font-size:28px;margin:14px 0 6px"><b>C &middot;</b> Systems</h3><div style="font-size:26px;line-height:36px">Power BI<span class="right r">'+pe+' failing</span><br>Mendix<span class="right r">'+me+' error'+(me===1?"":"s")+"</span></div></div>"+
+ '<h3 style="font-size:28px;margin:14px 0 6px"><b>C &middot;</b> Systems</h3><div style="font-size:26px;line-height:36px">Power BI<span class="right r">'+pe+' failing</span>'+(hasMx()?'<br>Mendix<span class="right r">'+me+' error'+(me===1?"":"s")+"</span>":"")+"</div></div>"+
  pos(0,510,400,94,'<small>Next event</small><div class="a" style="font-size:28px;font-weight:bold;line-height:1.15">'+esc(e.name.toUpperCase())+'</div><div style="font-size:21px" class="d">T+ '+cdText(e)+"</div>","padding:8px 16px;border-width:2px")+
  pos(414,510,396,94,'<small>In office '+inn+" / "+D.people.length+'</small><div style="font-size:22px;line-height:1.3">'+esc(names.join(" "))+"</div>","padding:8px 16px;border-width:2px")+
  pos(840,490,388,114,'<div style="font-size:19px;line-height:28px;white-space:nowrap">PROJECT<span class="right a">NODA TV</span><br>SHEET<span class="right">1 OF '+order.length+'</span><br>UPDATED<span class="right">'+esc(D.updated||"")+"</span></div>","padding:8px 16px;border-width:2px")+"</div>";
@@ -198,7 +200,7 @@ orrery:function(){
  '<text x="22" y="36" font-size="30" font-weight="bold" fill="'+T.fg+'">Noda Tech</text><text x="22" y="62" font-size="20" font-style="italic" fill="'+T.dim+'">Orrery of the week</text>'+rings+
  '<path d="M60 560 Q 300 520 540 462" stroke="'+T.acc+'" stroke-width="9" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="546" cy="460" r="13" fill="'+T.acc+'"/><text x="66" y="592" font-size="22" font-style="italic" fill="'+T.acc+'">'+esc(e.name)+", comet due in "+cdText(e)+'</text>'+
  '<circle cx="'+cx+'" cy="'+cy+'" r="74" fill="url(#sunG)"/><text x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle" font-size="48" font-weight="bold" fill="#2a1304">'+s.pct+'%</text><text x="'+cx+'" y="'+(cy+32)+'" text-anchor="middle" font-size="18" fill="#2a1304">'+s.done+' of '+s.sum+'</text>'+pl+'</svg>'+
- pos(814,0,414,128,'<small>Systems</small><div style="font-size:24px;line-height:38px">Power BI<span class="right r">'+faults(pe)+' failing</span><br>Mendix<span class="right r">'+faults(me)+' error'+(faults(me)===1?"":"s")+'</span></div>',"padding:12px 20px")+
+ pos(814,0,414,128,'<small>Systems</small><div style="font-size:24px;line-height:38px">Power BI<span class="right r">'+faults(pe)+' failing</span>'+(hasMx()?'<br>Mendix<span class="right r">'+faults(me)+' error'+(faults(me)===1?"":"s")+'</span>':"")+'</div>',"padding:12px 20px")+
  pos(814,140,414,170,'<small>Quote of the week</small><div style="font-size:26px;line-height:1.2;font-style:italic">'+quoteText()+'</div><div class="d" style="font-size:20px;margin-top:4px">'+esc(D.quote.by)+"</div>","padding:12px 20px")+
  pos(814,322,414,282,'<small>The almanac</small>'+alm,"padding:12px 20px")+"</div>";
 }
@@ -206,7 +208,7 @@ orrery:function(){
 
 function stageHTML(layout){
  var now=new Date(),nav="",i,w="",st,col={"In office":T.good,"Remote":T.fg,"Away":T.acc,"Out":T.dim},names;
- for(i=0;i<order.length;i++)nav+='<span class="'+(i===0?"on":"")+'">'+TABNAMES[["today","calendar","powerbi","mendix","deployments","sprint","quote"].indexOf(order[i])]+"</span>";
+ for(i=0;i<order.length;i++)if(tabShown(order[i]))nav+='<span class="'+(i===0?"on":"")+'">'+TABNAMES[["today","calendar","powerbi","mendix","deployments","sprint","quote"].indexOf(order[i])]+"</span>";
  for(st in col){names=[];for(i=0;i<D.people.length;i++)if(D.people[i].status===st)names.push(esc(D.people[i].name));if(names.length)w+='<span style="color:'+col[st]+'">'+st.toUpperCase()+": "+names.join(", ")+"</span>"}
  return '<div id="top"><div id="brand">&gt; Noda Tech_</div><div id="nav">'+nav+'</div><div id="clock">'+DAYS[now.getDay()]+" "+now.getDate()+" "+MON[now.getMonth()]+" "+two(now.getHours())+":"+two(now.getMinutes())+'</div></div><div id="body">'+OV[layout]()+'</div><div id="who">'+w+"</div>";
 }

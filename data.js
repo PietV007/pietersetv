@@ -1,7 +1,8 @@
-/* TEST DATA label stays on until real data is complete. Includes staff names, birthdays and leave (approved 7 Dec). */
+/* Written from Admin on 8 Dec (staff names, birthdays and leave approved 7 Dec) */
 var DATA = {
  "testData": true,
- "updated": "2026-12-07 16:30",
+ "themeMode": "keep",
+ "updated": "2026-12-08 08:45",
  "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
@@ -19,10 +20,6 @@ var DATA = {
   {
    "id": "powerbi",
    "on": true
-  },
-  {
-   "id": "mendix",
-   "on": false
   },
   {
    "id": "deployments",
@@ -130,7 +127,9 @@ var DATA = {
    "name": "Fruit Ninjas check-in"
   }
  ],
- "notices": [],
+ "notices": [
+  "test notice"
+ ],
  "birthdays": [
   {
    "date": "01-03",
@@ -241,7 +240,7 @@ var DATA = {
   "by": "Alex"
  },
  "quoteHistory": [],
- "layout": "mission",
+ "layout": "observatory",
  "holidays": [
   {
    "date": "2026-12-09",
@@ -273,27 +272,15 @@ var DATA = {
    "09:02"
   ]
  ],
- "mendixErrors": [
-  [
-   "Order app",
-   "Sync error",
-   "08:31"
-  ],
-  [
-   "Intake app",
-   "OK",
-   ""
-  ]
- ],
+ "mendixErrors": [],
  "palette": {
-  "bg": "#0a1a19",
-  "panel": "#112c2a",
-  "line": "#24605b",
-  "fg": "#e7f3f2",
-  "dim": "#8ec2be",
-  "acc": "#49dfd2",
-  "good": "#8eebe3",
-  "bad": "#ff6f60"
- },
- "themeMode": "auto"
+  "bg": "#f4efe2",
+  "panel": "#ffffff",
+  "line": "#d8cfb8",
+  "fg": "#25302b",
+  "dim": "#5f6f66",
+  "acc": "#d9650f",
+  "good": "#2a8a4a",
+  "bad": "#c9382c"
+ }
 };
