@@ -2,7 +2,7 @@
 var DATA = {
  "testData": true,
  "themeMode": "keep",
- "updated": "2026-12-08 08:45",
+ "updated": "2026-12-08 08:55",
  "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
@@ -255,23 +255,7 @@ var DATA = {
    "name": "Christmas Day"
   }
  ],
- "powerbiErrors": [
-  [
-   "Sales refresh",
-   "Failed",
-   "06:10"
-  ],
-  [
-   "Stock model",
-   "Timeout",
-   "07:45"
-  ],
-  [
-   "Finance report",
-   "Gateway",
-   "09:02"
-  ]
- ],
+ "powerbiErrors": [],
  "mendixErrors": [],
  "palette": {
   "bg": "#f4efe2",
