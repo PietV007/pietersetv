@@ -34,6 +34,14 @@ iframe{width:100%;height:540px;border:0;background:#fff}
 .ov small{display:block;font-size:17px;letter-spacing:2px;text-transform:uppercase}
 .dot{display:inline-block;width:14px;height:14px;border-radius:7px;margin-right:10px}
 .pill{display:inline-block;border-radius:20px;padding:5px 14px;margin:0 6px 7px 0;font-size:22px}
+#whoLabel{position:absolute;left:26px;top:0}
+#whoSide{position:absolute;right:26px;top:0}#whoSide span{margin:0 0 0 26px}
+#whoWin{position:absolute;top:0;height:40px;overflow:hidden;white-space:nowrap}
+#whoRun{display:inline-block;white-space:nowrap}
+#who #whoRun .copy{display:inline-block;margin:0}
+#whoRun.move{-webkit-animation:tick 20s linear infinite;animation:tick 20s linear infinite}
+@-webkit-keyframes tick{from{-webkit-transform:translateX(0)}to{-webkit-transform:translateX(-50%)}}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 </style>
 <style id="theme"></style>
 </head>
@@ -207,10 +215,23 @@ orrery:function(){
 }
 };
 
+/* Who is out today: a whole-team day, leave covering today, or Admin status Away/Out. Remote counts as working. */
+function outToday(date){
+ var day=iso(date),a=[],seen={},k,l,p,h=D.holidays||[];
+ for(k=0;k<h.length;k++)if(h[k].date===day)return [["Everyone",h[k].name]];
+ for(k=0;k<D.leave.length;k++){l=D.leave[k];if(l.name&&day>=l.from&&day<=l.to&&!seen[l.name]){seen[l.name]=1;a.push([l.name,l.type==="Leave"?"Leave":"Out of office"])}}
+ for(k=0;k<D.people.length;k++){p=D.people[k];if((p.status==="Out"||p.status==="Away")&&!seen[p.name]){seen[p.name]=1;a.push([p.name,p.status])}}
+ return a;
+}
+function outHTML(date){
+ var a=outToday(date),h="",i;
+ for(i=0;i<a.length;i++)h+="<span>"+esc(a[i][0])+" ("+esc(a[i][1])+")</span>";
+ return h||"<span>Nobody, everyone is in</span>";
+}
 function stageHTML(layout){
- var now=new Date(),nav="",i,w="",st,col={"In office":T.good,"Remote":T.fg,"Away":T.acc,"Out":T.dim},names;
+ var now=new Date(),nav="",i,w;
  for(i=0;i<order.length;i++)if(tabShown(order[i]))nav+='<span class="'+(i===0?"on":"")+'">'+TABNAMES[["today","calendar","powerbi","mendix","deployments","sprint","quote"].indexOf(order[i])]+"</span>";
- for(st in col){names=[];for(i=0;i<D.people.length;i++)if(D.people[i].status===st)names.push(esc(D.people[i].name));if(names.length)w+='<span style="color:'+col[st]+'">'+st.toUpperCase()+": "+names.join(", ")+"</span>"}
+ w='<span style="color:'+T.acc+'">OUT OF OFFICE:</span>'+outHTML(now);
  return '<div id="top"><div id="brand">&gt; Noda Tech_</div><div id="nav">'+nav+'</div><div id="clock">'+DAYS[now.getDay()]+" "+now.getDate()+" "+MON[now.getMonth()]+" "+two(now.getHours())+":"+two(now.getMinutes())+'</div></div><div id="body">'+OV[layout]()+'</div><div id="who">'+w+"</div>";
 }
 
@@ -312,13 +333,21 @@ function fit(){
  var s=Math.min(window.innerWidth/1280,window.innerHeight/720),v="translate("+(window.innerWidth-1280*s)/2+"px,"+(window.innerHeight-720*s)/2+"px) scale("+s+")";
  $("stage").style.webkitTransform=v;$("stage").style.transform=v;
 }
-var w="",i,j,names,col={"In office":T.good,"Remote":T.fg,"Away":T.acc,"Out":T.dim};
-for(var st in col){
- names=[];for(i=0;i<D.people.length;i++)if(D.people[i].status===st)names.push(esc(D.people[i].name));
- if(names.length)w+='<span style="color:'+col[st]+'">'+st.toUpperCase()+": "+names.join(", ")+"</span>";
+/* Bottom banner: who is out today. It scrolls only when the names do not fit. */
+function banner(){
+ var side=(D.notices&&D.notices.length?'<span style="color:'+T.acc+'">'+esc(D.notices[0])+"</span>":"")+(D.testData?"<span>TEST DATA</span>":""),names=outHTML(new Date());
+ $("who").innerHTML='<span id="whoLabel" style="color:'+T.acc+'">OUT OF OFFICE:</span><div id="whoWin"><div id="whoRun"><span class="copy">'+names+'</span></div></div><div id="whoSide">'+side+"</div>";
+ var win=$("whoWin"),run=$("whoRun"),left=26+$("whoLabel").offsetWidth+20,right=26+(side?$("whoSide").offsetWidth+26:0);
+ win.style.left=left+"px";win.style.width=(1280-left-right)+"px";
+ var copy=run.firstChild,wide=copy.offsetWidth;
+ /* the last name's 26px margin may hang over the edge without counting as overflow */
+ if(wide-26>win.offsetWidth){
+  run.innerHTML='<span class="copy">'+names+'</span><span class="copy">'+names+"</span>";
+  var secs=Math.round(run.firstChild.offsetWidth/80)+"s";
+  run.className="move";run.style.webkitAnimationDuration=secs;run.style.animationDuration=secs;
+ }
 }
-$("who").innerHTML=w+(D.testData?'<span class="right">TEST DATA</span>':"")+(D.notices&&D.notices.length?'<span class="right" style="color:'+T.acc+'">'+esc(D.notices[0])+"</span>":"");
-applyTheme();fit();window.onresize=fit;tick();rotate();
+applyTheme();banner();fit();window.onresize=fit;tick();rotate();
 setInterval(function(){tick();rotate()},1000);
 setTimeout(function(){location.reload()},15*60*1000);
 (function(){var first=null;function chk(){try{var x=new XMLHttpRequest();x.open("GET","data.js?v="+new Date().getTime(),true);x.onreadystatechange=function(){if(x.readyState!==4)return;if(x.status===200&&x.responseText){if(first===null)first=x.responseText;else if(x.responseText!==first)location.reload()}};x.send(null)}catch(e){}}chk();setInterval(chk,2*60*1000)})();
