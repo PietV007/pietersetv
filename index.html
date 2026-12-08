@@ -42,6 +42,11 @@ iframe{width:100%;height:540px;border:0;background:#fff}
 #whoRun.move{-webkit-animation:tick 20s linear infinite;animation:tick 20s linear infinite}
 @-webkit-keyframes tick{from{-webkit-transform:translateX(0)}to{-webkit-transform:translateX(-50%)}}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mk{position:relative;width:1228px;height:540px}
+.mkL,.mkR{position:absolute;top:0;width:600px;height:540px;overflow:hidden}.mkL{left:0}.mkR{left:628px}
+#mkW{width:500px;height:450px;-webkit-transform-origin:0 0;transform-origin:0 0;-webkit-transform:scale(1.2);transform:scale(1.2)}
+.mkL iframe{height:100%;background:transparent}
+.mkR iframe{width:800px;height:720px;-webkit-transform-origin:0 0;transform-origin:0 0;-webkit-transform:scale(.75);transform:scale(.75)}
 </style>
 <style id="theme"></style>
 </head>
@@ -78,7 +83,9 @@ var THEMES={
  blueprint:{bg:"#05080d",panel:"#08111c",line:"#3d8bd9",fg:"#e6f0ff",dim:"#8fb4e0",acc:"#ffc247",good:"#7fd1ff",bad:"#ff8d7a",font:'Consolas,"Courier New",monospace',rad:"0",bord:"1px"},
  orrery:{bg:"#070b17",panel:"#101830",line:"#8a6c3a",fg:"#efe4c8",dim:"#c9a35b",acc:"#ffd27a",good:"#9be3c4",bad:"#ff8d7a",font:'Georgia,"Times New Roman",serif',rad:"6px",bord:"1px"}
 };
-var T=null,order=["today","calendar","powerbi","mendix","deployments","sprint","quote"],TABNAMES=["Overview","Calendar","Power BI","Mendix","Releases","Sprint","Quote"];
+var T=null,order=["today","calendar","powerbi","mendix","deployments","sprint","quote","markets"],TABNAMES=["Overview","Calendar","Power BI","Mendix","Releases","Sprint","Quote","Markets"];
+/* Used until Admin saves its own list. symbol = TradingView code, EXCHANGE:TICKER */
+var MARKETS_DEFAULT={items:[{label:"Bitcoin",group:"Crypto",symbol:"BITSTAMP:BTCUSD"},{label:"Gold",group:"Metal",symbol:"OANDA:XAUUSD"},{label:"NVIDIA",group:"Tech",symbol:"NASDAQ:NVDA"},{label:"Build-A-Bear",group:"Ironic",symbol:"NYSE:BBW"},{label:"Silver",group:"Material",symbol:"OANDA:XAGUSD"}],diamondUrl:"https://rapaport.com/diamond-price-index/",diamondPrice:"",diamondDate:""};
 function mix(a,b,f){var x=[1,3,5],o="#",i,p,q,v;for(i=0;i<3;i++){p=parseInt(a.substr(x[i],2),16);q=parseInt(b.substr(x[i],2),16);v=Math.round(p*f+q*(1-f));o+=(v<16?"0":"")+v.toString(16)}return o}
 function makeTheme(layout,P){
  var b=THEMES[layout]||THEMES.mission,t={bg:b.bg,panel:b.panel,line:b.line,fg:b.fg,dim:b.dim,acc:b.acc,good:b.good,bad:b.bad,font:b.font,rad:b.rad,bord:b.bord},k,L=["bg","panel","line","fg","dim","acc","good","bad"];
@@ -230,7 +237,7 @@ function outHTML(date){
 }
 function stageHTML(layout){
  var now=new Date(),nav="",i,w;
- for(i=0;i<order.length;i++)if(tabShown(order[i]))nav+='<span class="'+(i===0?"on":"")+'">'+TABNAMES[["today","calendar","powerbi","mendix","deployments","sprint","quote"].indexOf(order[i])]+"</span>";
+ for(i=0;i<order.length;i++)if(tabShown(order[i]))nav+='<span class="'+(i===0?"on":"")+'">'+TABNAMES[["today","calendar","powerbi","mendix","deployments","sprint","quote","markets"].indexOf(order[i])]+"</span>";
  w='<span style="color:'+T.acc+'">OUT OF OFFICE:</span>'+outHTML(now);
  return '<div id="top"><div id="brand">&gt; Noda Tech_</div><div id="nav">'+nav+'</div><div id="clock">'+DAYS[now.getDay()]+" "+now.getDate()+" "+MON[now.getMonth()]+" "+two(now.getHours())+":"+two(now.getMinutes())+'</div></div><div id="body">'+OV[layout]()+'</div><div id="who">'+w+"</div>";
 }
@@ -299,16 +306,39 @@ sprint:["Sprint",function(){
  return title("Sprint: "+t[0]+" of "+sum+" done")+'<div id="bar"><i style="background:#2f9e55;width:'+(100*t[0]/all)+'%"></i><i style="background:#ff9a2e;width:'+(100*t[1]/all)+'%"></i><i style="background:#5b6b62;width:'+(100*t[2]/all)+'%"></i></div>'+
  table(["Person","Done","In progress","Not started"],rows.concat([["TEAM",t[0],t[1],t[2]]]));
 }],
-quote:["Quote",function(){return title("Quote of the week")+card('<div class="q">&ldquo;'+esc(D.quote.text)+"&rdquo;</div><p>Supplied by "+esc(D.quote.by)+"</p>")}]
+quote:["Quote",function(){return title("Quote of the week")+card('<div class="q">&ldquo;'+esc(D.quote.text)+"&rdquo;</div><p>Supplied by "+esc(D.quote.by)+"</p>")}],
+markets:["Markets",function(){
+ var m=D.markets||MARKETS_DEFAULT,right;
+ if(m.diamondPrice)right=card('Diamonds<div class="big">'+esc(m.diamondPrice)+"</div>"+(m.diamondDate?"As at "+esc(m.diamondDate):""));
+ else if(/^https:\/\//.test(m.diamondUrl||""))right='<iframe src="'+esc(m.diamondUrl)+'" scrolling="no"></iframe>';
+ else right=card("Diamonds: no source set in Admin.");
+ return title("Markets")+'<div class="mk"><div class="mkL"><div id="mkW" class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div><div class="mkR">'+right+"</div></div>";
+}]
 };
+/* TradingView's free quotes widget. Scripts added through innerHTML do not run, so it is added here. */
+function mountMarkets(){
+ var m=D.markets||MARKETS_DEFAULT,list=[],i,x,box=$("mkW"),sc;
+ if(!box)return;
+ for(i=0;i<(m.items||[]).length;i++){x=m.items[i];if(x.symbol)list.push({name:x.symbol,displayName:x.label+(x.group?" ("+x.group+")":"")})}
+ sc=document.createElement("script");
+ sc.src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js";sc.async=true;
+ sc.text=JSON.stringify({width:500,height:450,symbolsGroups:[{name:"Prices",symbols:list}],showSymbolLogo:true,colorTheme:parseInt(T.bg.substr(1,2),16)>128?"light":"dark",isTransparent:false,locale:"en"});
+ box.appendChild(sc);
+}
 function frame(t,url){return title(t)+(/^https?:\/\//.test(url)?'<iframe src="'+esc(url)+'"></iframe>':card("Not connected yet. Add the dashboard link in data.js."))}
 
-order=activeTabs(D,VIEWS);var at=0,pinned=order.indexOf(location.hash.slice(1));
+order=activeTabs(D,VIEWS);
+/* page#tabname shows that tab only, even while it is switched off in Admin */
+var HV=location.hash.slice(1);if(VIEWS.hasOwnProperty(HV)&&order.indexOf(HV)<0)order.push(HV);
+var at=0,pinned=order.indexOf(HV),onScreen="";
 function show(){
  var h="",i;
  for(i=0;i<order.length;i++)h+='<span class="'+(i===at?"on":"")+'">'+VIEWS[order[i]][0]+"</span>";
  $("nav").innerHTML=h;
+ /* leave the price widgets alone while they stay on screen, so they do not reload every minute */
+ if(order[at]==="markets"&&onScreen==="markets")return;
  $("body").innerHTML=order.length?VIEWS[order[at]][1]():card("All tabs are hidden.");
+ onScreen=order[at];if(onScreen==="markets")mountMarkets();
 }
 var shown="",manual=-1,manualUntil=0;
 /* Remote: left and right arrows change tab; rotation resumes after 30 seconds */
@@ -327,7 +357,7 @@ function tick(){
  var n=new Date(),t=two(n.getHours())+":"+two(n.getMinutes());
  $("clock").innerHTML=DAYS[n.getDay()]+" "+n.getDate()+" "+MON[n.getMonth()]+" "+t;
  var open=n.getDay()%6&&t>=D.officeStart&&t<D.officeEnd;
- $("blank").style.display=D.blankOutsideHours&&!open?"block":"none";
+ $("blank").style.display=D.blankOutsideHours&&!open&&!/[?&]preview\b/.test(location.search)?"block":"none";
 }
 function fit(){
  var s=Math.min(window.innerWidth/1280,window.innerHeight/720),v="translate("+(window.innerWidth-1280*s)/2+"px,"+(window.innerHeight-720*s)/2+"px) scale("+s+")";
