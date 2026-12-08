@@ -1,10 +1,10 @@
-/* TEST DATA. Safe to publish: no names, birthdays or leave. */
+/* TEST DATA label stays on until real data is complete. Includes staff names, birthdays and leave (approved 7 Dec). */
 var DATA = {
  "testData": true,
- "updated": "2026-12-07 12:00",
+ "updated": "2026-12-07 16:30",
  "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
- "blankOutsideHours": false,
+ "blankOutsideHours": true,
  "officeStart": "07:30",
  "officeEnd": "17:30",
  "tabs": [
@@ -22,7 +22,7 @@ var DATA = {
   },
   {
    "id": "mendix",
-   "on": true
+   "on": false
   },
   {
    "id": "deployments",
@@ -37,32 +37,80 @@ var DATA = {
    "on": true
   }
  ],
- "powerbiUrl": "",
+ "powerbiUrl": "https://pbi-monitor.nodatech.co.za/tv",
  "mendixUrl": "",
  "people": [
   {
-   "name": "Alex",
+   "name": "Morné Bester",
    "status": "In office"
   },
   {
-   "name": "Sam",
-   "status": "Remote"
-  },
-  {
-   "name": "Priya",
+   "name": "Julian Schubel",
    "status": "In office"
   },
   {
-   "name": "Jordan",
-   "status": "Away"
-  },
-  {
-   "name": "Lee",
+   "name": "Johann Bouwer",
    "status": "In office"
   },
   {
-   "name": "Kim",
-   "status": "Out"
+   "name": "Pieter Viljoen",
+   "status": "In office"
+  },
+  {
+   "name": "Johan de Wet",
+   "status": "In office"
+  },
+  {
+   "name": "Ilze Williams",
+   "status": "In office"
+  },
+  {
+   "name": "Ebard Joubert",
+   "status": "In office"
+  },
+  {
+   "name": "Ignus Potgieter",
+   "status": "In office"
+  },
+  {
+   "name": "Francois Theron",
+   "status": "In office"
+  },
+  {
+   "name": "Franco du Plessis",
+   "status": "In office"
+  },
+  {
+   "name": "Monique Honey",
+   "status": "In office"
+  },
+  {
+   "name": "Izandrè Ras",
+   "status": "In office"
+  },
+  {
+   "name": "Jacques Louw",
+   "status": "In office"
+  },
+  {
+   "name": "Conroux Burger",
+   "status": "In office"
+  },
+  {
+   "name": "Johan Bothma",
+   "status": "In office"
+  },
+  {
+   "name": "Handri vd Merwe",
+   "status": "In office"
+  },
+  {
+   "name": "Jandré Marais",
+   "status": "In office"
+  },
+  {
+   "name": "Wikus",
+   "status": "In office"
   }
  ],
  "meetings": [
@@ -82,11 +130,85 @@ var DATA = {
    "name": "Fruit Ninjas check-in"
   }
  ],
- "notices": [
-  "Visitor expected: sample visitor, Sample Co"
+ "notices": [],
+ "birthdays": [
+  {
+   "date": "01-03",
+   "name": "Morné Bester"
+  },
+  {
+   "date": "01-10",
+   "name": "Ignus Potgieter"
+  },
+  {
+   "date": "01-18",
+   "name": "Francois Theron"
+  },
+  {
+   "date": "02-11",
+   "name": "Handri vd Merwe"
+  },
+  {
+   "date": "03-16",
+   "name": "Johann Bouwer"
+  },
+  {
+   "date": "03-17",
+   "name": "Jandré Marais"
+  },
+  {
+   "date": "03-20",
+   "name": "Johan de Wet"
+  },
+  {
+   "date": "06-01",
+   "name": "Monique Honey"
+  },
+  {
+   "date": "06-13",
+   "name": "Pieter Viljoen"
+  },
+  {
+   "date": "06-15",
+   "name": "Ilze Williams"
+  },
+  {
+   "date": "07-12",
+   "name": "Ebard Joubert"
+  },
+  {
+   "date": "09-16",
+   "name": "Franco du Plessis"
+  },
+  {
+   "date": "11-18",
+   "name": "Jacques Louw"
+  },
+  {
+   "date": "11-20",
+   "name": "Conroux Burger"
+  },
+  {
+   "date": "12-09",
+   "name": "Julian Schubel"
+  },
+  {
+   "date": "12-09",
+   "name": "Johan Bothma"
+  },
+  {
+   "date": "12-27",
+   "name": "Izandrè Ras"
+  }
  ],
- "birthdays": [],
- "leave": [],
+ "leave": [
+  {
+   "name": "Monique Honey",
+   "from": "2026-12-11",
+   "to": "2026-12-11",
+   "type": "Leave"
+  }
+ ],
  "live": [
   [
    "Sample app A",
@@ -121,6 +243,10 @@ var DATA = {
  "quoteHistory": [],
  "layout": "mission",
  "holidays": [
+  {
+   "date": "2026-12-09",
+   "name": "Jaareind (year-end day)"
+  },
   {
    "date": "2026-12-16",
    "name": "Day of Reconciliation"
@@ -168,5 +294,6 @@ var DATA = {
   "acc": "#49dfd2",
   "good": "#8eebe3",
   "bad": "#ff6f60"
- }
+ },
+ "themeMode": "auto"
 };
