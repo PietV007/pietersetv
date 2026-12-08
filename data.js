@@ -1,8 +1,8 @@
-/* Written from Admin on 8 Dec (staff names, birthdays and leave approved 7 Dec) */
+/* Written by the hourly update */
 var DATA = {
  "testData": true,
  "themeMode": "keep",
- "updated": "2026-12-08 08:55",
+ "updated": "2026-12-08 09:13",
  "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
@@ -23,7 +23,7 @@ var DATA = {
   },
   {
    "id": "deployments",
-   "on": true
+   "on": false
   },
   {
    "id": "sprint",
@@ -231,16 +231,16 @@ var DATA = {
   "people": [],
   "total": {
    "done": 4,
-   "prog": 11,
-   "todo": 14
+   "prog": 10,
+   "todo": 15
   }
  },
  "quote": {
-  "text": "A sample quote goes here until this week's supplier adds one.",
-  "by": "Alex"
+  "text": "your life isn't miserable, your perspective is <3",
+  "by": "pieter"
  },
  "quoteHistory": [],
- "layout": "observatory",
+ "layout": "blueprint",
  "holidays": [
   {
    "date": "2026-12-09",
@@ -258,13 +258,13 @@ var DATA = {
  "powerbiErrors": [],
  "mendixErrors": [],
  "palette": {
-  "bg": "#f4efe2",
-  "panel": "#ffffff",
-  "line": "#d8cfb8",
-  "fg": "#25302b",
-  "dim": "#5f6f66",
-  "acc": "#d9650f",
-  "good": "#2a8a4a",
-  "bad": "#c9382c"
+  "bg": "#06100b",
+  "panel": "#0c1c14",
+  "line": "#1f4a36",
+  "fg": "#e3f2e8",
+  "dim": "#86b39a",
+  "acc": "#5ee6b8",
+  "good": "#9be37a",
+  "bad": "#ff8d7a"
  }
 };
