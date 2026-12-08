@@ -2,7 +2,7 @@
 var DATA = {
  "testData": true,
  "themeMode": "keep",
- "updated": "2026-12-08 09:43",
+ "updated": "2026-12-08 10:12",
  "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
@@ -55,7 +55,7 @@ var DATA = {
   },
   {
    "name": "Johan de Wet",
-   "status": "In office"
+   "status": "Remote"
   },
   {
    "name": "Ilze Williams",
@@ -240,7 +240,7 @@ var DATA = {
   "by": "pieter"
  },
  "quoteHistory": [],
- "layout": "blueprint",
+ "layout": "mission",
  "holidays": [
   {
    "date": "2026-12-09",
@@ -258,13 +258,13 @@ var DATA = {
  "powerbiErrors": [],
  "mendixErrors": [],
  "palette": {
-  "bg": "#06100b",
-  "panel": "#0c1c14",
-  "line": "#1f4a36",
-  "fg": "#e3f2e8",
-  "dim": "#86b39a",
-  "acc": "#5ee6b8",
-  "good": "#9be37a",
-  "bad": "#ff8d7a"
+  "bg": "#14090d",
+  "panel": "#231017",
+  "line": "#5a2236",
+  "fg": "#fbeaee",
+  "dim": "#c898a6",
+  "acc": "#ffb14a",
+  "good": "#b8e35a",
+  "bad": "#ff5d73"
  }
 };
