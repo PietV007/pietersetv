@@ -44,7 +44,7 @@ iframe{width:100%;height:540px;border:0;background:#fff}
  <div id="who"></div>
 </div>
 <div id="blank"></div>
-<script src="data.js"></script>
+<script>document.write('<script src="data.js?v='+new Date().getTime()+'"><\/script>')</script>
 <script>var D=DATA;</script>
 <script>
 /* Shared by the TV page and the Admin previews. Needs a global D (the data). */
@@ -217,7 +217,7 @@ function stageHTML(layout){
 var TVSTATIC="\n#stage{position:absolute;left:0;top:0;width:1280px;height:720px;-webkit-transform-origin:0 0;transform-origin:0 0;overflow:hidden}\n#top{height:60px;position:relative}\n#brand{position:absolute;left:26px;top:13px;font-size:29px;font-weight:bold}\n#clock{position:absolute;right:26px;top:15px;font-size:26px}\n#nav{position:absolute;left:250px;right:330px;top:15px;text-align:center;font-size:16px;white-space:nowrap}\n#nav span{display:inline-block;padding:4px 8px;margin:0 2px}\n#body{position:absolute;left:26px;right:26px;top:70px;bottom:46px;overflow:hidden}\n#who{position:absolute;left:0;right:0;bottom:0;height:40px;line-height:38px;font-size:20px;padding:0 26px;overflow:hidden;white-space:nowrap}\n#who span{margin-right:26px;display:inline-block}\nh3{margin:0 0 14px;font-size:34px;text-transform:uppercase;letter-spacing:3px}\ntable{border-collapse:collapse;width:100%;table-layout:fixed}\ntd,th{padding:11px 14px;text-align:left;vertical-align:top;overflow:hidden;white-space:nowrap;font-size:26px}\nth{font-weight:normal}\n.cal td,.cal th{padding:0;text-align:center;line-height:1.2;vertical-align:middle}.cal+p{font-size:22px;margin:10px 0 0}\n.cal .n{width:170px;text-align:left;padding-left:10px}\n.tight td,.tight th{padding:0 14px;font-size:21px;line-height:30px}\n.card{padding:20px 26px;margin-bottom:16px;font-size:28px}\n.right{float:right}\n.big{font-size:104px;line-height:1.1;font-weight:bold}\n.q{font-size:60px;line-height:1.25}\n#bar{height:44px;margin-bottom:16px;white-space:nowrap;font-size:0}#bar i{display:inline-block;height:44px}\niframe{width:100%;height:500px;border:0;background:#fff}\n.ov{position:absolute;left:0;top:0;width:1228px;height:604px}\n.ov .t{position:absolute;overflow:hidden;box-sizing:border-box}\n.ov small{display:block;font-size:17px;letter-spacing:2px;text-transform:uppercase}\n.dot{display:inline-block;width:14px;height:14px;border-radius:7px;margin-right:10px}\n.pill{display:inline-block;border-radius:20px;padding:5px 14px;margin:0 6px 7px 0;font-size:22px}\n";
 
 </script>
-<script src="common.js"></script>
+<script>document.write('<script src="common.js?v='+new Date().getTime()+'"><\/script>')</script>
 <script>
 (function(){
 var D=DATA, DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -321,6 +321,7 @@ $("who").innerHTML=w+(D.testData?'<span class="right">TEST DATA</span>':"")+(D.n
 applyTheme();fit();window.onresize=fit;tick();rotate();
 setInterval(function(){tick();rotate()},1000);
 setTimeout(function(){location.reload()},15*60*1000);
+(function(){var first=null;function chk(){try{var x=new XMLHttpRequest();x.open("GET","data.js?v="+new Date().getTime(),true);x.onreadystatechange=function(){if(x.readyState!==4)return;if(x.status===200&&x.responseText){if(first===null)first=x.responseText;else if(x.responseText!==first)location.reload()}};x.send(null)}catch(e){}}chk();setInterval(chk,2*60*1000)})();
 })();
 </script>
 </body>
