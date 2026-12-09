@@ -1,8 +1,8 @@
 /* Written by the hourly update */
 var DATA = {
- "testData": true,
+ "testData": false,
  "themeMode": "auto",
- "updated": "2026-12-08 15:13",
+ "updated": "2026-12-09 15:12",
  "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
@@ -31,6 +31,10 @@ var DATA = {
   },
   {
    "id": "quote",
+   "on": true
+  },
+  {
+   "id": "markets",
    "on": true
   }
  ],
@@ -127,9 +131,7 @@ var DATA = {
    "name": "Fruit Ninjas check-in"
   }
  ],
- "notices": [
-  "test notice"
- ],
+ "notices": [],
  "birthdays": [
   {
    "date": "01-03",
@@ -236,11 +238,11 @@ var DATA = {
   }
  },
  "quote": {
-  "text": "your life isn't miserable, your perspective is <3",
-  "by": "pieter"
+  "text": "May the force be with you.",
+  "by": "Franco"
  },
  "quoteHistory": [],
- "layout": "blueprint",
+ "layout": "mission",
  "holidays": [
   {
    "date": "2026-12-09",
@@ -266,5 +268,37 @@ var DATA = {
   "acc": "#e44451",
   "good": "#eb8e96",
   "bad": "#ffe3df"
+ },
+ "markets": {
+  "items": [
+   {
+    "label": "Bitcoin",
+    "group": "Crypto",
+    "symbol": "BITSTAMP:BTCUSD"
+   },
+   {
+    "label": "Gold",
+    "group": "Metal",
+    "symbol": "OANDA:XAUUSD"
+   },
+   {
+    "label": "NVIDIA",
+    "group": "Tech",
+    "symbol": "NASDAQ:NVDA"
+   },
+   {
+    "label": "Build-A-Bear",
+    "group": "Ironic",
+    "symbol": "NYSE:BBW"
+   },
+   {
+    "label": "Silver",
+    "group": "Material",
+    "symbol": "OANDA:XAGUSD"
+   }
+  ],
+  "diamondUrl": "https://rapaport.com/diamond-price-index/",
+  "diamondPrice": "",
+  "diamondDate": ""
  }
 };
