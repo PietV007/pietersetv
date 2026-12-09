@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noda TV control panel</title>
+<!--
+ NODA OFFICE TV: CONTROL PANEL (one file, for Pieter's app)
+ Paste this whole file into the Electron > HTML > Power App dashboard, or host it as embed.html next to index.html.
+ It gives Pieter: a live look at the TV, one-click buttons for the TV page and the Admin page, and the user guide.
+ It reads data.js from the TV site (read only). It never changes anything itself. Edit content on the Admin page.
+ Last updated 9 Dec 2026.
+-->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#050b08;color:#bfd8c6;font:15px/1.5 Consolas,"Courier New",monospace}
+a{color:#ff9a2e}
+h1,h2,h3{margin:0;color:#ff9a2e;font-weight:bold}
+h1{font-size:22px}h2{font-size:19px;margin:26px 0 8px;border-top:1px solid #1d3a2b;padding-top:14px}h3{font-size:16px;margin:16px 0 6px;color:#e9c27a}
+p{margin:6px 0}
+code{background:#0b1a13;border:1px solid #1d3a2b;padding:0 4px;color:#e9f3ec}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:2px solid #ff9a2e;background:#07110c}
+.pill{display:inline-block;border:1px solid #1d3a2b;padding:2px 8px;margin-left:6px;font-size:13px}
+.ok{color:#6fe39a;border-color:#2c6b46}.warn{color:#ffd166;border-color:#8a6d1c}.bad{color:#ff7a6b;border-color:#8a2c22}
+nav{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid #1d3a2b;background:#07110c}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:#bfd8c6;font:inherit;padding:10px 16px;cursor:pointer}
+nav button.on{color:#ff9a2e;border-bottom-color:#ff9a2e}
+nav button:hover{color:#fff}
+main{padding:16px;max-width:1100px;margin:0 auto}
+.sec{display:none}.sec.on{display:block}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.btn{display:inline-block;border:2px solid #ff9a2e;color:#ff9a2e;padding:10px 16px;text-decoration:none;font-weight:bold;background:#0b1a13}
+.btn:hover{background:#ff9a2e;color:#050b08}
+.btn.alt{border-color:#6fe39a;color:#6fe39a}.btn.alt:hover{background:#6fe39a;color:#050b08}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.card{border:1px solid #1d3a2b;background:#07110c;padding:10px 12px}
+.card small{display:block;color:#7fa18b}
+.card b{font-size:20px;color:#fff}
+.tv{position:relative;width:100%;max-width:960px;background:#000;border:2px solid #1d3a2b;overflow:hidden}
+.tv iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0;-webkit-transform-origin:0 0}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{text-align:left;vertical-align:top;border:1px solid #1d3a2b;padding:6px 8px}
+th{background:#0b1a13;color:#e9c27a}
+ol,ul{margin:6px 0;padding-left:22px}li{margin:3px 0}
+.note{border-left:4px solid #ff9a2e;background:#07110c;padding:8px 12px;margin:10px 0}
+.chk label{display:block;padding:4px 0;cursor:pointer}
+.chk input{margin-right:8px;accent-color:#ff9a2e}
+.chk input:checked+span{color:#6a8a76;text-decoration:line-through}
+.muted{color:#7fa18b}
+footer{padding:16px;color:#7fa18b;border-top:1px solid #1d3a2b;text-align:center;font-size:13px}
+@media print{body{background:#fff;color:#000}header,nav,.btns,.tv{display:none}.sec{display:block!important}h1,h2,h3,a{color:#000}}
+</style></head>
+<body>
+<header>
+ <div><h1>Noda Office TV: control panel</h1><span class="muted" id="sub">Loading…</span></div>
+ <div><span class="pill" id="pLive">…</span><span class="pill" id="pHours">…</span><span class="pill" id="pFresh">…</span><span class="pill warn" id="pTest" style="display:none">TEST DATA label on</span></div>
+</header>
+<nav id="nav">
+ <button class="on" data-s="live">Control panel</button>
+ <button data-s="start">Quick start</button>
+ <button data-s="daily">Everyday use</button>
+ <button data-s="look">Look and tabs</button>
+ <button data-s="tvsetup">TV setup</button>
+ <button data-s="fix">If something is wrong</button>
+ <button data-s="about">How it works</button>
+</nav>
+<main>
+
+<!-- ===================== CONTROL PANEL ===================== -->
+<section class="sec on" id="s-live">
+ <h2 style="border:0;margin-top:4px">Open the TV and the Admin page</h2>
+ <div class="btns">
+  <a class="btn" id="bTv" href="https://pietv007.github.io/pietersetv/" target="_blank" rel="noopener">Open the TV page</a>
+  <a class="btn alt" id="bAdmin" href="https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj" target="_blank" rel="noopener">Open the Admin page</a>
+  <a class="btn alt" id="bTabs" href="https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj#tabs" target="_blank" rel="noopener">Hide or show a tab</a>
+  <a class="btn alt" href="https://github.com/PietV007/pietersetv/blob/main/data.js" target="_blank" rel="noopener">data.js on GitHub</a>
+ </div>
+ <p class="muted">The Admin page opens in a new browser tab and asks you to sign in to Claude. It cannot be shown inside this panel. Make all changes there.</p>
+
+ <div class="grid">
+  <div class="card"><small>On the TV now</small><b id="nowTab">…</b></div>
+  <div class="card"><small>Next tab in</small><b id="nextIn">…</b></div>
+  <div class="card"><small>Data last changed</small><b id="upd">…</b></div>
+  <div class="card"><small>Tabs in rotation</small><b id="tabsOn">…</b></div>
+  <div class="card"><small>Look</small><b id="lookNow">…</b></div>
+  <div class="card"><small>Office hours (screen black outside)</small><b id="hrs">…</b></div>
+ </div>
+
+ <h2>Live view of the TV</h2>
+ <div class="tv" id="tvBox"><iframe id="tvFrame" title="TV preview" scrolling="no"></iframe></div>
+ <p class="muted">This is the real TV page. Outside office hours it shows a black screen on purpose. If the picture stays empty, your app may block pages inside pages: use “Open the TV page” instead.</p>
+</section>
+
+<!-- ===================== QUICK START ===================== -->
+<section class="sec" id="s-start">
+ <h2 style="border:0;margin-top:4px">Quick start (5 minutes)</h2>
+ <ol>
+  <li>Press <b>Open the Admin page</b> on the Control panel tab and sign in to Claude.</li>
+  <li>Change something small, for example untick one tab under <b>Tabs</b>. It saves as soon as you leave the field.</li>
+  <li>Wait for the next update (see the table under “How it works”) or publish by hand (Everyday use, last section).</li>
+  <li>Open the TV page. The change shows within about 3 minutes of being published.</li>
+ </ol>
+ <div class="note"><b>Rule:</b> nothing private or about clients goes on the TV without you checking it first. Birthdays, leave and client names on the Power BI page all count.</div>
+ <h3>What the TV shows</h3>
+ <table>
+  <tr><th>Tab</th><th>What it shows</th><th>Where the content comes from</th></tr>
+  <tr><td>Overview</td><td>Clock, who is out today, meeting countdown, birthdays today, notices, sprint counts</td><td>Admin page and ClickUp</td></tr>
+  <tr><td>Calendar</td><td>4-week rolling calendar: birthdays, leave, public holidays</td><td>Admin page (birthdays, leave, holidays)</td></tr>
+  <tr><td>Power BI</td><td>The Power BI error monitor</td><td>pbi-monitor.nodatech.co.za/tv (opens with no login)</td></tr>
+  <tr><td>Sprint</td><td>Sprint progress: done, in progress, not started, with numbers and a meter</td><td>ClickUp sprint page, read by the hourly update</td></tr>
+  <tr><td>Quote</td><td>Quote of the week, with a check against reused quotes</td><td>Admin page</td></tr>
+  <tr><td>Markets</td><td>Bitcoin, gold, a tech stock, an “ironic” stock, silver, plus a diamond price</td><td>TradingView and Rapaport public pages. Switched off until agreed</td></tr>
+  <tr><td>Releases</td><td>Live this week and scheduled releases</td><td>Typed in Admin. Switched off until a source exists</td></tr>
+  <tr><td>Bottom banner</td><td>Who is out today. Scrolls only when the names do not fit</td><td>Leave, status and whole-team days</td></tr>
+ </table>
+</section>
+
+<!-- ===================== EVERYDAY ===================== -->
+<section class="sec" id="s-daily">
+ <h2 style="border:0;margin-top:4px">Everyday use: change things on the Admin page</h2>
+ <table>
+  <tr><th>To do this</th><th>Do this on the Admin page</th></tr>
+  <tr><td>Show, hide or reorder a tab</td><td>Under <b>Tabs</b>, tick or untick it, or press Up or Down</td></tr>
+  <tr><td>Change how long a tab stays</td><td>Type the seconds next to the tab (5 or more)</td></tr>
+  <tr><td>Set who is remote</td><td>Under <b>Team and who is in</b>, pick the status. In office and Remote are not listed in the banner. Only Out and Away are</td></tr>
+  <tr><td>Add leave</td><td>Under <b>Leave</b>, press Add. Spell the name exactly as in Team. Future leave in the ClickUp Sprint capacity table is also copied in by the hourly update</td></tr>
+  <tr><td>Add a whole-team day off</td><td>Under <b>Public holidays</b>. Everyone shows as out that day</td></tr>
+  <tr><td>Add many birthdays</td><td>Paste lines as <code>month,day,name</code> and press Import birthdays. No years</td></tr>
+  <tr><td>Add a visitor or presenter</td><td>Type one line under <b>Notices</b></td></tr>
+  <tr><td>Set the quote</td><td>Type quote and supplier, press <b>Check and use quote</b>. A reused quote is refused unless you press Override</td></tr>
+  <tr><td>Change the Power BI page</td><td>Paste the new address in the Power BI link field</td></tr>
+  <tr><td>Change the markets list</td><td>Under <b>Market prices</b>: names, TradingView codes (EXCHANGE:TICKER), diamond page link, optional typed diamond price. Tick <b>Markets</b> under Tabs to show it</td></tr>
+  <tr><td>Change office hours</td><td>Set start and end under the black-screen setting. Outside those hours the TV page goes black</td></tr>
+  <tr><td>Change the sprint numbers by hand</td><td>Under <b>Sprint totals</b>. Normally the hourly update fills these from ClickUp</td></tr>
+ </table>
+
+ <h3>When do changes reach the TV?</h3>
+ <p>An hourly task copies the Admin page to GitHub, weekdays at 12 minutes past each hour from 07:12 to 17:12. The TV page checks for new data every 2 minutes and reloads itself when it changed. So a change normally shows within an hour and a few minutes.</p>
+
+ <h3>Publish a change right now (by hand)</h3>
+ <ol>
+  <li>On the Admin page press <b>Copy data.js text</b>.</li>
+  <li>Open <a href="https://github.com/PietV007/pietersetv/blob/main/data.js" target="_blank" rel="noopener">data.js on GitHub</a>, press the pencil, select everything and paste.</li>
+  <li>Press Commit. GitHub Pages republishes in about a minute and the TV follows within about 2 minutes.</li>
+ </ol>
+ <div class="note">The hourly task overwrites data.js with the Admin page, so always enter real data on the Admin page, never only in the file.</div>
+
+ <h3>The TV remote</h3>
+ <p>Left or Right goes to the previous or next tab. Automatic rotation resumes 30 seconds after the last press. Not yet tested on the TV's own remote.</p>
+</section>
+
+<!-- ===================== LOOK AND TABS ===================== -->
+<section class="sec" id="s-look">
+ <h2 style="border:0;margin-top:4px">Look, layout and colours</h2>
+ <p>Four layouts: <b>Mission Control, Observatory, Orrery, Blueprint</b>. There are 24 colour palettes. Under <b>Look</b> on the Admin page:</p>
+ <ul>
+  <li><b>Auto</b> (default): the TV changes layout every day and uses a different palette every day. Nothing to do.</li>
+  <li><b>Keep my choice</b>: the TV always uses the layout and palette you picked. Clicking a layout or palette switches to Keep for you.</li>
+  <li>To preview a layout on your own screen, add <code>?layout=orrery</code> (or missioncontrol, observatory, blueprint) to the TV page address.</li>
+ </ul>
+ <p>If the look changes every day and you do not want that, press Keep my choice.</p>
+
+ <h3>Tabs that are switched off</h3>
+ <p>Markets and Releases are built but off. To see an off tab on your own screen, add <code>?preview#markets</code> (or <code>#deployments</code>) to the TV page address. Tick the tab under Tabs on the Admin page to put it on the TV.</p>
+ <div class="note">Markets uses public embeds from TradingView and Rapaport. Before switching it on, check that both load on the TV, and that Pieter agrees to the page, since it is an addition to the original scope.</div>
+
+ <h3>Not in this version</h3>
+ <ul>
+  <li><b>Mendix tab:</b> removed because the Mendix error dashboard does not exist yet. It can be added back when one is built.</li>
+  <li><b>Pomodoro timer and Supervisor/intern page:</b> dropped on 7 Dec. A shared TV cannot run one person's timer, and the supervisor page is parked.</li>
+  <li><b>In or remote from ClickUp:</b> ClickUp holds no in-office or remote record, so Remote is set by hand. Out comes from leave.</li>
+  <li><b>Power BI failure counts on the Overview:</b> needs a data address from the owner of the monitor page.</li>
+  <li><b>Automatic who’s in from Teams:</b> needs IT approval.</li>
+ </ul>
+</section>
+
+<!-- ===================== TV SETUP ===================== -->
+<section class="sec" id="s-tvsetup">
+ <h2 style="border:0;margin-top:4px">Setting up the TV itself</h2>
+ <p>The office TV is a Hisense with VIDAA. Its browser cannot open Claude pages, so the TV page lives on GitHub Pages (github.io). Netlify is blocked on the office network.</p>
+ <div class="chk" id="chk">
+  <label><input type="checkbox" data-k="1"><span>Open <code>https://pietv007.github.io/pietersetv/</code> in the TV browser and bookmark it.</span></label>
+  <label><input type="checkbox" data-k="2"><span>Make that bookmark the page the TV opens on start, if the TV allows it. Full screen.</span></label>
+  <label><input type="checkbox" data-k="3"><span>Turn off the TV’s sleep timer, auto power off and screen saver.</span></label>
+  <label><input type="checkbox" data-k="4"><span>Set the TV’s own on/off timer to office hours on weekdays (shown on the Control panel). The TV page also goes black outside those hours.</span></label>
+  <label><input type="checkbox" data-k="5"><span>Check the next morning that the TV is still on the page.</span></label>
+  <label><input type="checkbox" data-k="6"><span>Check each tab loads on the TV, especially Power BI and Markets.</span></label>
+  <label><input type="checkbox" data-k="7"><span>Remove the test notice and untick Show the TEST DATA label on the Admin page once the data is real.</span></label>
+  <label><input type="checkbox" data-k="8"><span>Confirm the Power BI page showing client names is fine on the TV.</span></label>
+  <label><input type="checkbox" data-k="9"><span>Share the Admin page with Pieter as an Editor if it is not on his own account.</span></label>
+ </div>
+ <p class="muted">Ticks are saved in this browser only.</p>
+</section>
+
+<!-- ===================== TROUBLESHOOTING ===================== -->
+<section class="sec" id="s-fix">
+ <h2 style="border:0;margin-top:4px">If something is wrong</h2>
+ <table>
+  <tr><th>Problem</th><th>What to try</th></tr>
+  <tr><td>TV page is blank</td><td>Check that data.js was pasted whole, from the first line to the last semicolon. Or reload the page</td></tr>
+  <tr><td>Changes do not show</td><td>The “Data last changed” card only moves when something changed, so an old time is normal. If you changed something on the Admin page over 2 hours ago and it is not on the TV, the hourly task may have stopped: look for a recent commit on GitHub, or use the by-hand publish steps under Everyday use</td></tr>
+  <tr><td>Screen is black</td><td>It is outside office hours. Add <code>?preview</code> to the page address to test</td></tr>
+  <tr><td>Power BI tab is empty or asks for a login</td><td>The monitor page may refuse to load inside another page. Open pbi-monitor.nodatech.co.za/tv in a normal browser to check. Needs a different approach</td></tr>
+  <tr><td>Everyone shows as out</td><td>Today is a whole-team day in Public holidays. Untick or remove it if wrong</td></tr>
+  <tr><td>Someone shows as out but is in</td><td>Check Leave on the Admin page, and the Sprint capacity table in ClickUp, which feeds it</td></tr>
+  <tr><td>Names are cut off on the crew list (Mission Control)</td><td>Known: that layout shows only about the first 9 of 18 names. Use another layout under Look</td></tr>
+  <tr><td>Markets are empty</td><td>The TradingView or Rapaport page may not load inside the page or on the TV. Untick Markets. Not yet tested on the TV</td></tr>
+  <tr><td>The layout and colours change every day</td><td>Auto is on. Press Keep my choice under Look</td></tr>
+  <tr><td>Control panel says the data is not loaded</td><td>Your app may block outside scripts. Open the TV page directly. The panel still opens the Admin page</td></tr>
+ </table>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="sec" id="s-about">
+ <h2 style="border:0;margin-top:4px">How it works</h2>
+ <table>
+  <tr><th>Part</th><th>What it does</th></tr>
+  <tr><td>TV page (index.html)</td><td>Plain page for old browsers. Rotates the tabs and shows the clock, who is out, countdown and so on</td></tr>
+  <tr><td>Data file (data.js)</td><td>Holds everything the TV shows. Written by the hourly update</td></tr>
+  <tr><td>Admin page</td><td>A Claude page where you edit content, tabs, layout and colours</td></tr>
+  <tr><td>This panel (embed.html)</td><td>Shows the TV state and opens the TV and Admin. Changes nothing</td></tr>
+  <tr><td>Hourly update</td><td>A scheduled task on Pieter’s Claude account, weekdays 07:12 to 17:12. Reads the Admin page and the ClickUp sprint page (read only), writes data.js only when something changed</td></tr>
+  <tr><td>GitHub repository</td><td>PietV007/pietersetv (public, on Pieter’s personal account). Anyone with the page address can read data.js. Can move to a Noda account later</td></tr>
+ </table>
+ <div class="note"><b>Dependency:</b> the hourly update needs Pieter’s Claude, ClickUp and GitHub connections. If one drops, the TV keeps the last data and stops updating. Use the by-hand publish steps meanwhile.</div>
+ <h3>Putting this panel in your app</h3>
+ <p>Paste the whole of this file into the HTML control of the Power App, or host it as <code>embed.html</code> in the repository and point the app at <code>https://pietv007.github.io/pietersetv/embed.html</code>. It needs internet access to pietv007.github.io.</p>
+</section>
+
+</main>
+<footer>Noda Tech · Office TV · control panel and guide, 9 Dec 2026 · Kept simple on purpose: Pieter can run it without help.</footer>
+
+<script>
+var BASE="https://pietv007.github.io/pietersetv/";
+/* Load the TV's data file (a plain script tag works across sites). */
+(function(){
+ var s=document.createElement("script");s.src=BASE+"data.js?t="+(new Date().getTime());
+ s.onload=start;s.onerror=function(){start(true)};document.head.appendChild(s);
+})();
+
+function $(i){return document.getElementById(i)}
+function set(i,t){var e=$(i);if(e)e.innerHTML=t}
+function pill(i,t,c){var e=$(i);e.className="pill "+(c||"");e.innerHTML=t}
+function two(n){return(n<10?"0":"")+n}
+
+/* Tab names/order are the same as the TV page */
+var NAMES={today:"Overview",calendar:"Calendar",powerbi:"Power BI",mendix:"Mendix",deployments:"Releases",sprint:"Sprint",quote:"Quote",markets:"Markets"};
+var LAYOUTS=["Mission Control","Observatory","Orrery","Blueprint"];
+
+function tabSecs(D,id){var i;for(i=0;i<D.tabs.length;i++)if(D.tabs[i].id===id&&+D.tabs[i].secs>=5)return+D.tabs[i].secs;return+D.secondsPerTab>=5?+D.secondsPerTab:30}
+function active(D){var a=[],i;for(i=0;i<D.tabs.length;i++)if(D.tabs[i].on&&NAMES[D.tabs[i].id])a.push(D.tabs[i].id);return a}
+function parseUpd(s){var m=/(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/.exec(s||"");return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]):null}
+function mins(t){var p=String(t||"").split(":");return(+p[0])*60+(+p[1]||0)}
+
+function tick(){
+ if(typeof DATA==="undefined")return;
+ var D=DATA,now=new Date(),o=active(D),i,total=0,t,cur=0,left=0;
+ for(i=0;i<o.length;i++)total+=tabSecs(D,o[i]);
+ if(!o.length){set("nowTab","All tabs hidden");set("nextIn","–")}
+ else{
+  t=(now.getHours()*3600+now.getMinutes()*60+now.getSeconds())%total;
+  for(i=0;i<o.length;i++){var s=tabSecs(D,o[i]);if(t<s){cur=i;left=s-t;break}t-=s}
+  set("nowTab",NAMES[o[cur]]);set("nextIn",left+" s");
+ }
+ var nm=now.getHours()*60+now.getMinutes(),wd=now.getDay(),open=wd>0&&wd<6&&nm>=mins(D.officeStart)&&nm<mins(D.officeEnd);
+ if(D.blankOutsideHours===false)open=true;
+ pill("pLive",open?"TV showing":"TV black (outside hours)",open?"ok":"warn");
+ var u=parseUpd(D.updated);
+ if(u){var age=Math.round((now-u)/60000);pill("pFresh","last change "+(age<60?age+" min":age<2880?Math.round(age/60)+" h":Math.round(age/1440)+" days")+" ago","")}
+}
+
+function start(failed){
+ if(failed===true||typeof DATA==="undefined"){
+  set("sub","Data not loaded. The buttons still work.");pill("pLive","data not loaded","warn");pill("pHours","–");pill("pFresh","–");
+  set("nowTab","–");set("nextIn","–");set("upd","–");set("tabsOn","–");set("lookNow","–");set("hrs","–");
+ }else{
+  var D=DATA,o=active(D),names=[],i;
+  for(i=0;i<o.length;i++)names.push(NAMES[o[i]]);
+  set("sub","Control panel and guide");
+  set("upd",D.updated||"–");
+  set("tabsOn",o.length+" of "+D.tabs.length+"<small>"+names.join(", ")+"</small>");
+  set("lookNow",D.themeMode==="keep"?"Keep: "+(D.layout||""):"Auto (changes daily)");
+  set("hrs",(D.officeStart||"?")+" to "+(D.officeEnd||"?"));
+  pill("pHours",(D.officeStart||"?")+"–"+(D.officeEnd||"?"),"");
+  if(D.testData)$("pTest").style.display="inline-block";
+  if(/^https:\/\//.test(D.adminUrl)){$("bAdmin").href=D.adminUrl;$("bTabs").href=D.adminUrl+"#tabs"}
+  tick();setInterval(tick,1000);
+ }
+ /* TV preview, scaled to the box */
+ var box=$("tvBox"),fr=$("tvFrame");
+ function fit(){var w=box.clientWidth,k=w/1280;box.style.height=Math.round(720*k)+"px";fr.style.transform=fr.style.webkitTransform="scale("+k+")"}
+ fit();window.onresize=fit;fr.src=BASE;
+ setInterval(function(){if(!document.hidden&&$("s-live").className.indexOf("on")>-1)fr.src=BASE},30*60*1000);
+}
+
+/* Section tabs */
+(function(){
+ var nav=$("nav"),b=nav.getElementsByTagName("button"),i;
+ function show(id){
+  var s=document.getElementsByClassName("sec"),j;
+  for(j=0;j<s.length;j++)s[j].className="sec"+(s[j].id==="s-"+id?" on":"");
+  for(j=0;j<b.length;j++)b[j].className=b[j].getAttribute("data-s")===id?"on":"";
+ }
+ for(i=0;i<b.length;i++)b[i].onclick=function(){show(this.getAttribute("data-s"))};
+})();
+
+/* Saved ticks on the TV setup list (this browser only) */
+(function(){
+ var KEY="noda-tv-setup",st={},c=$("chk").getElementsByTagName("input"),i;
+ try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){st={}}
+ for(i=0;i<c.length;i++){c[i].checked=!!st[c[i].getAttribute("data-k")];c[i].onchange=function(){
+  if(this.checked)st[this.getAttribute("data-k")]=1;else delete st[this.getAttribute("data-k")];
+  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}}
+})();
+</script>
+</body></html>
