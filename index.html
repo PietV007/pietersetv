@@ -222,6 +222,15 @@ orrery:function(){
 }
 };
 
+/* People with today's status: leave covering today, or a whole-team day, turns the status to Out; otherwise the status set in Admin. */
+function LP(){
+ var day=iso(new Date()),i,k,l,h=D.holidays||[],off=false,out={},a=[];
+ for(k=0;k<h.length;k++)if(h[k].date===day)off=true;
+ for(k=0;k<D.leave.length;k++){l=D.leave[k];if(l.name&&day>=l.from&&day<=l.to)out["n:"+l.name]=1}
+ for(i=0;i<D.people.length;i++)a.push({name:D.people[i].name,status:(off||out["n:"+D.people[i].name])?"Out":D.people[i].status});
+ return a;
+}
+function ovToday(layout){var real=D.people,h;D.people=LP();try{h=OV[layout]()}finally{D.people=real}return h}
 /* Who is out today: a whole-team day, leave covering today, or Admin status Away/Out. Remote counts as working. */
 function outToday(date){
  var day=iso(date),a=[],seen={},k,l,p,h=D.holidays||[];
@@ -239,7 +248,7 @@ function stageHTML(layout){
  var now=new Date(),nav="",i,w;
  for(i=0;i<order.length;i++)if(tabShown(order[i]))nav+='<span class="'+(i===0?"on":"")+'">'+TABNAMES[["today","calendar","powerbi","mendix","deployments","sprint","quote","markets"].indexOf(order[i])]+"</span>";
  w='<span style="color:'+T.acc+'">OUT OF OFFICE:</span>'+outHTML(now);
- return '<div id="top"><div id="brand">&gt; Noda Tech_</div><div id="nav">'+nav+'</div><div id="clock">'+DAYS[now.getDay()]+" "+now.getDate()+" "+MON[now.getMonth()]+" "+two(now.getHours())+":"+two(now.getMinutes())+'</div></div><div id="body">'+OV[layout]()+'</div><div id="who">'+w+"</div>";
+ return '<div id="top"><div id="brand">&gt; Noda Tech_</div><div id="nav">'+nav+'</div><div id="clock">'+DAYS[now.getDay()]+" "+now.getDate()+" "+MON[now.getMonth()]+" "+two(now.getHours())+":"+two(now.getMinutes())+'</div></div><div id="body">'+ovToday(layout)+'</div><div id="who">'+w+"</div>";
 }
 
 var TVSTATIC="\n#stage{position:absolute;left:0;top:0;width:1280px;height:720px;-webkit-transform-origin:0 0;transform-origin:0 0;overflow:hidden}\n#top{height:60px;position:relative}\n#brand{position:absolute;left:26px;top:13px;font-size:29px;font-weight:bold}\n#clock{position:absolute;right:26px;top:15px;font-size:26px}\n#nav{position:absolute;left:250px;right:330px;top:15px;text-align:center;font-size:16px;white-space:nowrap}\n#nav span{display:inline-block;padding:4px 8px;margin:0 2px}\n#body{position:absolute;left:26px;right:26px;top:70px;bottom:46px;overflow:hidden}\n#who{position:absolute;left:0;right:0;bottom:0;height:40px;line-height:38px;font-size:20px;padding:0 26px;overflow:hidden;white-space:nowrap}\n#who span{margin-right:26px;display:inline-block}\nh3{margin:0 0 14px;font-size:34px;text-transform:uppercase;letter-spacing:3px}\ntable{border-collapse:collapse;width:100%;table-layout:fixed}\ntd,th{padding:11px 14px;text-align:left;vertical-align:top;overflow:hidden;white-space:nowrap;font-size:26px}\nth{font-weight:normal}\n.cal td,.cal th{padding:0;text-align:center;line-height:1.2;vertical-align:middle}.cal+p{font-size:22px;margin:10px 0 0}\n.cal .n{width:170px;text-align:left;padding-left:10px}\n.tight td,.tight th{padding:0 14px;font-size:21px;line-height:30px}\n.card{padding:20px 26px;margin-bottom:16px;font-size:28px}\n.right{float:right}\n.big{font-size:104px;line-height:1.1;font-weight:bold}\n.q{font-size:60px;line-height:1.25}\n#bar{height:44px;margin-bottom:16px;white-space:nowrap;font-size:0}#bar i{display:inline-block;height:44px}\niframe{width:100%;height:500px;border:0;background:#fff}\n.ov{position:absolute;left:0;top:0;width:1228px;height:604px}\n.ov .t{position:absolute;overflow:hidden;box-sizing:border-box}\n.ov small{display:block;font-size:17px;letter-spacing:2px;text-transform:uppercase}\n.dot{display:inline-block;width:14px;height:14px;border-radius:7px;margin-right:10px}\n.pill{display:inline-block;border-radius:20px;padding:5px 14px;margin:0 6px 7px 0;font-size:22px}\n";
@@ -277,7 +286,7 @@ function nextMeeting(now){
 var QL=(location.search.match(/layout=(\w+)/)||[])[1],LOOK=lookFor(D,new Date()),LAYOUT=THEMES[QL]?QL:LOOK.layout;setTheme(LAYOUT,LOOK.palette);
 function applyTheme(){var c=themeCSS();$("theme").innerHTML=c;$("theme").styleSheet&&($("theme").styleSheet.cssText=c)}
 var VIEWS={
-today:["Overview",function(){return OV[LAYOUT]()}],
+today:["Overview",function(){return ovToday(LAYOUT)}],
 calendar:["Calendar",function(){
  var now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)),days=[],i,j,k,d,c,l,t;
  for(i=0;i<28;i++){d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);if(d.getDay()%6)days.push(d)}
