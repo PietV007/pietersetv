@@ -12,7 +12,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 #clock{position:absolute;right:26px;top:15px;font-size:26px}
 #nav{position:absolute;left:250px;right:330px;top:15px;text-align:center;font-size:16px;white-space:nowrap}
 #nav span{display:inline-block;padding:4px 8px;margin:0 2px}
-#body{position:absolute;left:26px;right:26px;top:70px;bottom:46px;overflow:hidden}
+#body,#mkHold{position:absolute;left:26px;right:26px;top:70px;bottom:46px;overflow:hidden}
 #who{position:absolute;left:0;right:0;bottom:0;height:40px;line-height:38px;font-size:20px;padding:0 26px;overflow:hidden;white-space:nowrap}
 #who span{margin-right:26px;display:inline-block}
 h3{margin:0 0 14px;font-size:34px;text-transform:uppercase;letter-spacing:3px}
@@ -42,11 +42,8 @@ iframe{width:100%;height:540px;border:0;background:#fff}
 #whoRun.move{-webkit-animation:tick 20s linear infinite;animation:tick 20s linear infinite}
 @-webkit-keyframes tick{from{-webkit-transform:translateX(0)}to{-webkit-transform:translateX(-50%)}}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.mk{position:relative;width:1228px;height:540px}
-.mkL,.mkR{position:absolute;top:0;width:600px;height:540px;overflow:hidden}.mkL{left:0}.mkR{left:628px}
-#mkW{width:500px;height:450px;-webkit-transform-origin:0 0;transform-origin:0 0;-webkit-transform:scale(1.2);transform:scale(1.2)}
-.mkL iframe{height:100%;background:transparent}
-.mkR iframe{width:800px;height:720px;-webkit-transform-origin:0 0;transform-origin:0 0;-webkit-transform:scale(.75);transform:scale(.75)}
+.mk{position:relative;width:1228px;height:552px}
+.mkG{position:absolute;width:400px;height:262px;overflow:hidden;box-sizing:border-box}
 </style>
 <style id="theme"></style>
 </head>
@@ -54,6 +51,7 @@ iframe{width:100%;height:540px;border:0;background:#fff}
 <div id="stage">
  <div id="top"><div id="brand">&gt; Noda Tech_</div><div id="nav"></div><div id="clock"></div></div>
  <div id="body"></div>
+ <div id="mkHold" style="display:none"></div>
  <div id="who"></div>
 </div>
 <div id="blank"></div>
@@ -317,37 +315,45 @@ sprint:["Sprint",function(){
 }],
 quote:["Quote",function(){return title("Quote of the week")+card('<div class="q">&ldquo;'+esc(D.quote.text)+"&rdquo;</div><p>Supplied by "+esc(D.quote.by)+"</p>")}],
 markets:["Markets",function(){
- var m=D.markets||MARKETS_DEFAULT,right;
- if(m.diamondPrice)right=card('Diamonds<div class="big">'+esc(m.diamondPrice)+"</div>"+(m.diamondDate?"As at "+esc(m.diamondDate):""));
- else if(/^https:\/\//.test(m.diamondUrl||""))right='<iframe src="'+esc(m.diamondUrl)+'" scrolling="no"></iframe>';
- else right=card("Diamonds: no source set in Admin.");
- return title("Markets")+'<div class="mk"><div class="mkL"><div id="mkW" class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div><div class="mkR">'+right+"</div></div>";
+ /* One 30-day chart per market (up to 6), laid out 3 across. A typed diamond price fills a free slot. */
+ var m=D.markets||MARKETS_DEFAULT,h="",i,n=0,items=m.items||[];
+ for(i=0;i<items.length&&n<6;i++)if(items[i].symbol){h+='<div class="mkG" style="'+mkPos(n)+'"><div id="mkC'+n+'" class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>';n++}
+ if(m.diamondPrice&&n<6)h+='<div class="mkG card" style="'+mkPos(n)+';margin:0">Diamonds<div class="big" style="font-size:64px">'+esc(m.diamondPrice)+"</div>"+(m.diamondDate?"As at "+esc(m.diamondDate):"")+"</div>";
+ return title("Markets: last 30 days")+'<div class="mk">'+(h||card("No markets set in Admin."))+"</div>";
 }]
 };
 /* TradingView's free quotes widget. Scripts added through innerHTML do not run, so it is added here. */
-function mountMarkets(){
- var m=D.markets||MARKETS_DEFAULT,list=[],i,x,box=$("mkW"),sc;
+function tvWidget(box,file,cfg){
  if(!box)return;
- for(i=0;i<(m.items||[]).length;i++){x=m.items[i];if(x.symbol)list.push({name:x.symbol,displayName:x.label+(x.group?" ("+x.group+")":"")})}
- sc=document.createElement("script");
- sc.src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js";sc.async=true;
- sc.text=JSON.stringify({width:500,height:450,symbolsGroups:[{name:"Prices",symbols:list}],showSymbolLogo:true,colorTheme:parseInt(T.bg.substr(1,2),16)>128?"light":"dark",isTransparent:false,locale:"en"});
+ var sc=document.createElement("script");
+ sc.src="https://s3.tradingview.com/external-embedding/"+file;sc.async=true;sc.text=JSON.stringify(cfg);
  box.appendChild(sc);
+}
+function mkPos(n){return "left:"+(n%3)*414+"px;top:"+Math.floor(n/3)*276+"px"}
+function mountMarkets(){
+ var m=D.markets||MARKETS_DEFAULT,i,n=0,x,items=m.items||[],theme=parseInt(T.bg.substr(1,2),16)>128?"light":"dark";
+ for(i=0;i<items.length&&n<6;i++){x=items[i];if(!x.symbol)continue;
+  tvWidget($("mkC"+n),"embed-widget-mini-symbol-overview.js",{symbol:x.symbol,width:400,height:262,locale:"en",dateRange:"1M",colorTheme:theme,isTransparent:false,autosize:false,largeChartUrl:"",noTimeScale:false,chartOnly:false});n++}
 }
 function frame(t,url){return title(t)+(/^https?:\/\//.test(url)?'<iframe src="'+esc(url)+'"></iframe>':card("Not connected yet. Add the dashboard link in data.js."))}
 
 order=activeTabs(D,VIEWS);
 /* page#tabname shows that tab only, even while it is switched off in Admin */
 var HV=location.hash.slice(1);if(VIEWS.hasOwnProperty(HV)&&order.indexOf(HV)<0)order.push(HV);
-var at=0,pinned=order.indexOf(HV),onScreen="";
+var at=0,pinned=order.indexOf(HV),onScreen="",mkReady=false;
 function show(){
  var h="",i;
  for(i=0;i<order.length;i++)h+='<span class="'+(i===at?"on":"")+'">'+VIEWS[order[i]][0]+"</span>";
  $("nav").innerHTML=h;
- /* leave the price widgets alone while they stay on screen, so they do not reload every minute */
- if(order[at]==="markets"&&onScreen==="markets")return;
+ /* The price widgets load once into their own box and keep updating live, so the Markets tab
+    is ready instantly each time it comes round instead of loading for 10 seconds. */
+ if(order[at]==="markets"){
+  if(!mkReady){$("mkHold").innerHTML=VIEWS.markets[1]();mountMarkets();mkReady=true}
+  $("body").style.display="none";$("mkHold").style.display="block";onScreen="markets";return;
+ }
+ $("mkHold").style.display="none";$("body").style.display="block";
  $("body").innerHTML=order.length?VIEWS[order[at]][1]():card("All tabs are hidden.");
- onScreen=order[at];if(onScreen==="markets")mountMarkets();
+ onScreen=order[at];
 }
 var shown="",manual=-1,manualUntil=0;
 /* Remote: left and right arrows change tab; rotation resumes after 30 seconds */
