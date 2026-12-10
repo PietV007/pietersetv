@@ -108,6 +108,8 @@ footer{padding:16px;color:#7fa18b;border-top:1px solid #1d3a2b;text-align:center
   <tr><td>Sprint</td><td>Sprint progress: done, in progress, not started, with numbers and a meter</td><td>ClickUp sprint page, read by the hourly update</td></tr>
   <tr><td>Quote</td><td>Quote of the week, with a check against reused quotes</td><td>Admin page</td></tr>
   <tr><td>Markets</td><td>A 30-day chart per market (Bitcoin, gold, NVIDIA, Build-A-Bear, silver), up to 6</td><td>Markets job on GitHub, every 30 minutes on weekdays (Yahoo Finance, Stooq as backup). Markets list set in Admin</td></tr>
+  <tr><td>Events</td><td>Running, triathlon and cycling races: near Citrusdal (within about 300 km) and big ones across South Africa, with a countdown</td><td>Admin page, “Races and events”. Past races drop off by themselves</td></tr>
+  <tr><td>Cricket</td><td>International (ICC) matches: live scores, recent results, coming up. South Africa in green</td><td>Cricket job on GitHub, every 30 minutes (CricketData.org). Off until the free key is added</td></tr>
   <tr><td>Releases</td><td>Live this week and scheduled releases</td><td>Typed in Admin. Switched off until a source exists</td></tr>
   <tr><td>Bottom banner</td><td>Who is out today. Scrolls only when the names do not fit</td><td>Leave, status and whole-team days</td></tr>
  </table>
@@ -132,6 +134,13 @@ footer{padding:16px;color:#7fa18b;border-top:1px solid #1d3a2b;text-align:center
   <tr><td>Change the sprint numbers by hand</td><td>Under <b>Sprint totals</b>. Normally the hourly update fills these from ClickUp</td></tr>
  </table>
 
+ <h3>Switch on the Cricket tab (one time, about 5 minutes)</h3>
+ <ol>
+  <li>Sign up free at <a href="https://cricketdata.org" target="_blank" rel="noopener">cricketdata.org</a> and copy your API key from its member area. The free plan allows 100 calls a day; the TV uses about 50.</li>
+  <li>On GitHub open the repository PietV007/pietersetv, then Settings, Secrets and variables, Actions, New repository secret.</li>
+  <li>Name: <code>CRICKETDATA_KEY</code>. Secret: paste the key. Press Add secret. Never paste the key anywhere else.</li>
+  <li>Go to Actions, Cricket matches, Run workflow. When it shows a green tick, tick <b>Cricket</b> under Tabs on the Admin page.</li>
+ </ol>
  <h3>When do changes reach the TV?</h3>
  <p>An hourly task copies the Admin page to GitHub, weekdays at 12 minutes past each hour from 07:12 to 17:12. The TV page checks for new data every 2 minutes and reloads itself when it changed. So a change normally shows within an hour and a few minutes.</p>
 
