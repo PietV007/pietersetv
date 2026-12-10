@@ -107,7 +107,7 @@ footer{padding:16px;color:#7fa18b;border-top:1px solid #1d3a2b;text-align:center
   <tr><td>Power BI</td><td>The Power BI error monitor</td><td>pbi-monitor.nodatech.co.za/tv (opens with no login)</td></tr>
   <tr><td>Sprint</td><td>Sprint progress: done, in progress, not started, with numbers and a meter</td><td>ClickUp sprint page, read by the hourly update</td></tr>
   <tr><td>Quote</td><td>Quote of the week, with a check against reused quotes</td><td>Admin page</td></tr>
-  <tr><td>Markets</td><td>A 30-day chart per market (Bitcoin, gold, NVIDIA, Build-A-Bear, silver), up to 6. Prices move live</td><td>TradingView public charts, straight from TradingView (no update needed). Markets list set in Admin</td></tr>
+  <tr><td>Markets</td><td>A 30-day chart per market (Bitcoin, gold, NVIDIA, Build-A-Bear, silver), up to 6</td><td>Markets job on GitHub, every 30 minutes on weekdays (Yahoo Finance, Stooq as backup). Markets list set in Admin</td></tr>
   <tr><td>Releases</td><td>Live this week and scheduled releases</td><td>Typed in Admin. Switched off until a source exists</td></tr>
   <tr><td>Bottom banner</td><td>Who is out today. Scrolls only when the names do not fit</td><td>Leave, status and whole-team days</td></tr>
  </table>
@@ -162,7 +162,7 @@ footer{padding:16px;color:#7fa18b;border-top:1px solid #1d3a2b;text-align:center
 
  <h3>Tabs that are switched off</h3>
  <p>Releases is built but off. To see an off tab on your own screen, add <code>?preview#deployments</code> to the TV page address. Tick the tab under Tabs on the Admin page to put it on the TV.</p>
- <div class="note">Markets charts come from TradingView and load once, then keep moving live. Rapaport (diamonds) refuses to be shown inside other pages and has no free price feed, so diamonds show only if a price is typed in Admin. Markets is an addition to the original scope, so Pieter should agree to it.</div>
+ <div class="note">Markets charts are drawn by the TV page from markets.js, which a job in the GitHub repo refreshes every 30 minutes on weekdays (GitHub: Actions > Markets prices; Run workflow refreshes it now). A new market added in Admin appears after the next hourly update plus the next markets run. Diamonds have no free price feed, so they show only if a price is typed in Admin. Markets is an addition to the original scope, so Pieter should agree to it.</div>
 
  <h3>Not in this version</h3>
  <ul>
@@ -204,7 +204,7 @@ footer{padding:16px;color:#7fa18b;border-top:1px solid #1d3a2b;text-align:center
   <tr><td>Everyone shows as out</td><td>Today is a whole-team day in Public holidays. Untick or remove it if wrong</td></tr>
   <tr><td>Someone shows as out but is in</td><td>Check Leave on the Admin page, and the Sprint capacity table in ClickUp, which feeds it</td></tr>
   <tr><td>Names are cut off on the crew list (Mission Control)</td><td>Known: that layout shows only about the first 9 of 18 names. Use another layout under Look</td></tr>
-  <tr><td>Markets charts are white or empty</td><td>They take about 10 to 20 seconds to load the first time after the page opens. If they stay empty on the TV, check the TradingView code in Admin, or untick Markets</td></tr>
+  <tr><td>Markets shows “Prices are not loaded yet” or old prices</td><td>Check GitHub > Actions > Markets prices for a failed run, and press Run workflow. A market with an unknown code is left out: use codes like NASDAQ:NVDA, NYSE:BBW, BITSTAMP:BTCUSD, OANDA:XAUUSD</td></tr>
   <tr><td>The layout and colours change every day</td><td>Auto is on. Press Keep my choice under Look</td></tr>
   <tr><td>Control panel says the data is not loaded</td><td>Your app may block outside scripts. Open the TV page directly. The panel still opens the Admin page</td></tr>
  </table>
