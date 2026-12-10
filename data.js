@@ -295,6 +295,11 @@ var DATA = {
     "label": "Silver",
     "group": "Material",
     "symbol": "OANDA:XAGUSD"
+   },
+   {
+    "label": "Satrix 40",
+    "group": "",
+    "symbol": "JSE:STX40"
    }
   ],
   "diamondUrl": "https://rapaport.com/diamond-price-index/",

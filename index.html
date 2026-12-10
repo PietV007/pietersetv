@@ -320,7 +320,7 @@ markets:["Markets",function(){
  if(!M||!M.items||!M.items.length)return title("Markets")+card("Prices are not loaded yet. The markets job on GitHub fills them in every 30 minutes on weekdays.");
  for(i=0;i<M.items.length&&n<6;i++){it=M.items[i];if(it.points&&it.points.length>1){h+='<div class="mkG" style="'+mkPos(n)+'">'+mkChart(it)+"</div>";n++}}
  if(m.diamondPrice&&n<6)h+='<div class="mkG card" style="'+mkPos(n)+';margin:0">Diamonds<div class="big" style="font-size:64px">'+esc(m.diamondPrice)+"</div>"+(m.diamondDate?"As at "+esc(m.diamondDate):"")+"</div>";
- return title("Markets: last 30 days")+'<div class="mk">'+h+'<div class="mkU">Prices updated '+esc(M.updated||"")+" &middot; US dollars &middot; daily closes</div></div>";
+ return title("Markets: last 30 days")+'<div class="mk">'+h+'<div class="mkU">Prices updated '+esc(M.updated||"")+" &middot; US dollars unless marked R &middot; daily closes</div></div>";
 }]
 };
 /* TradingView's free quotes widget. Scripts added through innerHTML do not run, so it is added here. */
@@ -334,7 +334,7 @@ function mkChart(it){
  function dm(s){var q=s.split("-");return +q[2]+" "+MON[+q[1]-1]}
  return '<div class="card" style="margin:0;height:258px;box-sizing:border-box;padding:12px 16px;overflow:hidden">'+
   '<div style="font-size:22px;white-space:nowrap;overflow:hidden">'+esc(it.label)+"</div>"+
-  '<div style="font-size:34px;font-weight:bold;line-height:1.15">'+mkNum(last)+' <span style="font-size:22px;color:'+col+'">'+(up?"&#9650; +":"&#9660; ")+ch.toFixed(1)+"%</span></div>"+
+  '<div style="font-size:34px;font-weight:bold;line-height:1.15">'+(it.currency==="ZAR"?"R ":"")+mkNum(last)+' <span style="font-size:22px;color:'+col+'">'+(up?"&#9650; +":"&#9660; ")+ch.toFixed(1)+"%</span></div>"+
   '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+" "+H+'" style="display:block"><polyline points="0,'+H+" "+pts+W+","+H+'" fill="'+col+'" fill-opacity="0.15" stroke="none"/><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="3"/></svg>'+
   '<div style="font-size:15px;color:'+T.dim+';white-space:nowrap">'+dm(P[0][0])+'<span class="right">high '+mkNum(hi)+" &middot; low "+mkNum(lo)+" &middot; "+dm(P[P.length-1][0])+"</span></div></div>";
 }

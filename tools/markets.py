@@ -34,14 +34,19 @@ def yahoo(sym):
     for ts, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]):
         if c is not None:
             pts.append([datetime.fromtimestamp(ts, SAST).strftime("%Y-%m-%d"), round(float(c), 4)])
-    live = r.get("meta", {}).get("regularMarketPrice")
+    meta = r.get("meta", {})
+    live = meta.get("regularMarketPrice")
     if live and pts: pts[-1][1] = round(float(live), 4)
-    return pts
+    cur = meta.get("currency") or "USD"
+    if cur in ("ZAc", "GBp", "GBX"):  # JSE and London quote in cents/pence
+        pts = [[d, round(v / 100, 4)] for d, v in pts]
+        cur = {"ZAc": "ZAR"}.get(cur, "GBP")
+    return pts, cur
 
 def stooq(sym):
     rows = list(csv.DictReader(io.StringIO(get("https://stooq.com/q/d/l/?s=%s&i=d" % sym))))
     cut = (datetime.now(SAST) - timedelta(days=31)).strftime("%Y-%m-%d")
-    return [[r["Date"], round(float(r["Close"]), 4)] for r in rows if r.get("Close") and r["Date"] >= cut]
+    return [[r["Date"], round(float(r["Close"]), 4)] for r in rows if r.get("Close") and r["Date"] >= cut], "USD"
 
 def load_items(path):
     s = open(path, encoding="utf-8").read()
@@ -53,18 +58,18 @@ def main(data_path="data.js", out_path="markets.js"):
     items, out, fails = load_items(data_path), [], []
     for x in items:
         y, s = codes(x["symbol"])
-        pts = []
+        pts, cur = [], "USD"
         for name, fn, sym in (("yahoo", yahoo, y), ("stooq", stooq, s)):
             if not sym: continue
             try:
-                pts = fn(sym)
+                pts, cur = fn(sym)
                 if len(pts) >= 2: break
             except Exception as e:
                 fails.append("%s %s: %s" % (name, sym, e))
             time.sleep(1)
         cut = (datetime.now(SAST) - timedelta(days=30)).strftime("%Y-%m-%d")
         pts = [p for p in pts if p[0] >= cut]
-        out.append({"label": x.get("label", ""), "group": x.get("group", ""), "symbol": x["symbol"], "points": pts})
+        out.append({"label": x.get("label", ""), "group": x.get("group", ""), "symbol": x["symbol"], "currency": cur, "points": pts})
     ok = [o for o in out if len(o["points"]) >= 2]
     print("got %d of %d markets" % (len(ok), len(out)))
     for f in fails: print("  ", f)
