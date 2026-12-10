@@ -107,7 +107,7 @@ footer{padding:16px;color:#7fa18b;border-top:1px solid #1d3a2b;text-align:center
   <tr><td>Power BI</td><td>The Power BI error monitor</td><td>pbi-monitor.nodatech.co.za/tv (opens with no login)</td></tr>
   <tr><td>Sprint</td><td>Sprint progress: done, in progress, not started, with numbers and a meter</td><td>ClickUp sprint page, read by the hourly update</td></tr>
   <tr><td>Quote</td><td>Quote of the week, with a check against reused quotes</td><td>Admin page</td></tr>
-  <tr><td>Markets</td><td>Bitcoin, gold, a tech stock, an “ironic” stock, silver, plus a diamond price</td><td>TradingView and Rapaport public pages. Switched off until agreed</td></tr>
+  <tr><td>Markets</td><td>A 30-day chart per market (Bitcoin, gold, NVIDIA, Build-A-Bear, silver), up to 6. Prices move live</td><td>TradingView public charts, straight from TradingView (no update needed). Markets list set in Admin</td></tr>
   <tr><td>Releases</td><td>Live this week and scheduled releases</td><td>Typed in Admin. Switched off until a source exists</td></tr>
   <tr><td>Bottom banner</td><td>Who is out today. Scrolls only when the names do not fit</td><td>Leave, status and whole-team days</td></tr>
  </table>
@@ -127,7 +127,7 @@ footer{padding:16px;color:#7fa18b;border-top:1px solid #1d3a2b;text-align:center
   <tr><td>Add a visitor or presenter</td><td>Type one line under <b>Notices</b></td></tr>
   <tr><td>Set the quote</td><td>Type quote and supplier, press <b>Check and use quote</b>. A reused quote is refused unless you press Override</td></tr>
   <tr><td>Change the Power BI page</td><td>Paste the new address in the Power BI link field</td></tr>
-  <tr><td>Change the markets list</td><td>Under <b>Market prices</b>: names, TradingView codes (EXCHANGE:TICKER), diamond page link, optional typed diamond price. Tick <b>Markets</b> under Tabs to show it</td></tr>
+  <tr><td>Change the markets list</td><td>Under <b>Market prices</b>: names and TradingView codes (EXCHANGE:TICKER), up to 6. A typed diamond price shows in a free slot. Untick <b>Markets</b> under Tabs to hide it</td></tr>
   <tr><td>Change office hours</td><td>Set start and end under the black-screen setting. Outside those hours the TV page goes black</td></tr>
   <tr><td>Change the sprint numbers by hand</td><td>Under <b>Sprint totals</b>. Normally the hourly update fills these from ClickUp</td></tr>
  </table>
@@ -159,8 +159,8 @@ footer{padding:16px;color:#7fa18b;border-top:1px solid #1d3a2b;text-align:center
  <p>If the look changes every day and you do not want that, press Keep my choice.</p>
 
  <h3>Tabs that are switched off</h3>
- <p>Markets and Releases are built but off. To see an off tab on your own screen, add <code>?preview#markets</code> (or <code>#deployments</code>) to the TV page address. Tick the tab under Tabs on the Admin page to put it on the TV.</p>
- <div class="note">Markets uses public embeds from TradingView and Rapaport. Before switching it on, check that both load on the TV, and that Pieter agrees to the page, since it is an addition to the original scope.</div>
+ <p>Releases is built but off. To see an off tab on your own screen, add <code>?preview#deployments</code> to the TV page address. Tick the tab under Tabs on the Admin page to put it on the TV.</p>
+ <div class="note">Markets charts come from TradingView and load once, then keep moving live. Rapaport (diamonds) refuses to be shown inside other pages and has no free price feed, so diamonds show only if a price is typed in Admin. Markets is an addition to the original scope, so Pieter should agree to it.</div>
 
  <h3>Not in this version</h3>
  <ul>
@@ -202,7 +202,7 @@ footer{padding:16px;color:#7fa18b;border-top:1px solid #1d3a2b;text-align:center
   <tr><td>Everyone shows as out</td><td>Today is a whole-team day in Public holidays. Untick or remove it if wrong</td></tr>
   <tr><td>Someone shows as out but is in</td><td>Check Leave on the Admin page, and the Sprint capacity table in ClickUp, which feeds it</td></tr>
   <tr><td>Names are cut off on the crew list (Mission Control)</td><td>Known: that layout shows only about the first 9 of 18 names. Use another layout under Look</td></tr>
-  <tr><td>Markets are empty</td><td>The TradingView or Rapaport page may not load inside the page or on the TV. Untick Markets. Not yet tested on the TV</td></tr>
+  <tr><td>Markets charts are white or empty</td><td>They take about 10 to 20 seconds to load the first time after the page opens. If they stay empty on the TV, check the TradingView code in Admin, or untick Markets</td></tr>
   <tr><td>The layout and colours change every day</td><td>Auto is on. Press Keep my choice under Look</td></tr>
   <tr><td>Control panel says the data is not loaded</td><td>Your app may block outside scripts. Open the TV page directly. The panel still opens the Admin page</td></tr>
  </table>
