@@ -1,0 +1,13 @@
+{
+ "_note": "Extra trails for the weekend trail pick, added by hand because OpenStreetMap has no route for them. 10-50 km, within 200 km of Citrusdal. km = hiking distance; lat/lon = trailhead (approximate, used for the weather). Add more here: each needs a unique id.",
+ "trails": [
+  {"id": "x-wolfberg-arch", "name": "Wolfberg Cracks and Arch", "km": 12, "lat": -32.478, "lon": 19.258, "kind": "hike", "link": "capenature.co.za (Cederberg, permit at Sanddrif)"},
+  {"id": "x-krakadouw-heuningvlei", "name": "Krakadouw Pass to Heuningvlei (Cederberg 100, day 3)", "km": 12, "lat": -32.15, "lon": 19.05, "kind": "hike", "link": "sa-venues.com Cederberg 100 Trail"},
+  {"id": "x-pakhuis-boskloof", "name": "Pakhuis Pass to Boskloof via Amon se Poort", "km": 16, "lat": -32.13, "lon": 19.03, "kind": "hike", "link": "sa-venues.com Cederberg 100 Trail"},
+  {"id": "x-gabriels-pass", "name": "Langkloof over Gabriel's Pass to Driehoek", "km": 16, "lat": -32.40, "lon": 19.18, "kind": "hike", "link": "sa-venues.com Cederberg 100 Trail"},
+  {"id": "x-matroosberg", "name": "Matroosberg Hiking Trail", "km": 13, "lat": -33.37, "lon": 19.66, "kind": "hike", "link": "Matroosberg Private Nature Reserve, Ceres"},
+  {"id": "x-limietberg-day1", "name": "Limietberg Trail (day 1, Tweede Tol)", "km": 13, "lat": -33.60, "lon": 19.13, "kind": "hike", "link": "capenature.co.za (Limietberg)"},
+  {"id": "x-happy-valley", "name": "Happy Valley Trail, Bainskloof", "km": 10, "lat": -33.62, "lon": 19.10, "kind": "hike", "link": "capenature.co.za (Limietberg)"},
+  {"id": "x-dutoitskop", "name": "Dutoitskop Hiking Trail", "km": 12, "lat": -33.915, "lon": 19.13, "kind": "hike", "link": "capenature.co.za (Mont Rochelle)"}
+ ]
+}

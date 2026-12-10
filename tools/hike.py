@@ -138,7 +138,7 @@ def score(w):
     return round(s, 1)
 
 
-def main(out="hike.js", trails_path="trails.json", hist_path="hike-history.json"):
+def main(out="hike.js", trails_path="trails.json", hist_path="hike-history.json", extra_path="trails-extra.json"):
     now = datetime.now(SAST)
     today = now.date()
     cache = load(trails_path, {})
@@ -151,7 +151,12 @@ def main(out="hike.js", trails_path="trails.json", hist_path="hike-history.json"
             print("trail list refresh failed:", e)
             if not cache.get("trails"):
                 return 1
-    trails = cache["trails"]
+    trails = [t for t in cache["trails"] if "urban" not in t["name"].lower()]
+    for t in load(extra_path, {}).get("trails", []):
+        if t.get("id") and t.get("name") and MIN_KM <= float(t.get("km", 0)) <= MAX_KM:
+            far = round(km(HOME, (t["lat"], t["lon"])))
+            if far <= RADIUS_KM:
+                trails.append(dict(t, from_km=far))
     print("trails in range:", len(trails))
     if not trails:
         print("no trails found"); return 1
@@ -184,7 +189,7 @@ def main(out="hike.js", trails_path="trails.json", hist_path="hike-history.json"
     hist.sort(key=lambda h: h["weekend"])
     json.dump(hist, open(hist_path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     doc = {"updated": now.strftime("%Y-%m-%d %H:%M"), "weekend": wk, "pool": len(trails), "eligible": len(eligible),
-           "pick": dict(t, date=d.isoformat(), weather=w, link="hiking.waymarkedtrails.org/#route?id=%d" % t["id"]),
+           "pick": dict(t, date=d.isoformat(), weather=w, link=t.get("link") or "GPX: hiking.waymarkedtrails.org/#route?id=%s" % t["id"]),
            "days": [{"date": x.isoformat(), "weather": (wx.get(t["id"]) or {}).get(x.isoformat())} for x in days]}
     open(out, "w", encoding="utf-8").write("/* Written by the weekend trail job (.github/workflows/hike.yml). Map data (c) OpenStreetMap contributors */\nvar HIKE = "
                                            + json.dumps(doc, ensure_ascii=False) + ";\n")
