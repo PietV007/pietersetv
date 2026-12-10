@@ -12,7 +12,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 #clock{position:absolute;right:26px;top:15px;font-size:26px}
 #nav{position:absolute;left:250px;right:330px;top:15px;text-align:center;font-size:16px;white-space:nowrap}
 #nav span{display:inline-block;padding:4px 8px;margin:0 2px}
-#body,#mkHold{position:absolute;left:26px;right:26px;top:70px;bottom:46px;overflow:hidden}
+#body{position:absolute;left:26px;right:26px;top:70px;bottom:46px;overflow:hidden}
 #who{position:absolute;left:0;right:0;bottom:0;height:40px;line-height:38px;font-size:20px;padding:0 26px;overflow:hidden;white-space:nowrap}
 #who span{margin-right:26px;display:inline-block}
 h3{margin:0 0 14px;font-size:34px;text-transform:uppercase;letter-spacing:3px}
@@ -43,7 +43,8 @@ iframe{width:100%;height:540px;border:0;background:#fff}
 @-webkit-keyframes tick{from{-webkit-transform:translateX(0)}to{-webkit-transform:translateX(-50%)}}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .mk{position:relative;width:1228px;height:552px}
-.mkG{position:absolute;width:400px;height:262px;overflow:hidden;box-sizing:border-box}
+.mkG{position:absolute;width:400px;height:258px;overflow:hidden;box-sizing:border-box}
+.mkU{position:absolute;right:0;top:-44px;font-size:17px;opacity:.75}
 </style>
 <style id="theme"></style>
 </head>
@@ -51,11 +52,10 @@ iframe{width:100%;height:540px;border:0;background:#fff}
 <div id="stage">
  <div id="top"><div id="brand">&gt; Noda Tech_</div><div id="nav"></div><div id="clock"></div></div>
  <div id="body"></div>
- <div id="mkHold" style="display:none"></div>
  <div id="who"></div>
 </div>
 <div id="blank"></div>
-<script>document.write('<script src="data.js?v='+new Date().getTime()+'"><\/script>')</script>
+<script>document.write('<script src="data.js?v='+new Date().getTime()+'"><\/script><script src="markets.js?v='+new Date().getTime()+'"><\/script>')</script>
 <script>var D=DATA;</script>
 <script>
 /* Shared by the TV page and the Admin previews. Needs a global D (the data). */
@@ -315,43 +315,39 @@ sprint:["Sprint",function(){
 }],
 quote:["Quote",function(){return title("Quote of the week")+card('<div class="q">&ldquo;'+esc(D.quote.text)+"&rdquo;</div><p>Supplied by "+esc(D.quote.by)+"</p>")}],
 markets:["Markets",function(){
- /* One 30-day chart per market (up to 6), laid out 3 across. A typed diamond price fills a free slot. */
- var m=D.markets||MARKETS_DEFAULT,h="",i,n=0,items=m.items||[];
- for(i=0;i<items.length&&n<6;i++)if(items[i].symbol){h+='<div class="mkG" style="'+mkPos(n)+'"><div id="mkC'+n+'" class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>';n++}
+ /* 30-day line charts drawn here from markets.js (written every 30 minutes by the GitHub markets job). Plain SVG so the TV's browser can draw it. */
+ var M=window.MARKETS,h="",i,n=0,it,m=D.markets||MARKETS_DEFAULT;
+ if(!M||!M.items||!M.items.length)return title("Markets")+card("Prices are not loaded yet. The markets job on GitHub fills them in every 30 minutes on weekdays.");
+ for(i=0;i<M.items.length&&n<6;i++){it=M.items[i];if(it.points&&it.points.length>1){h+='<div class="mkG" style="'+mkPos(n)+'">'+mkChart(it)+"</div>";n++}}
  if(m.diamondPrice&&n<6)h+='<div class="mkG card" style="'+mkPos(n)+';margin:0">Diamonds<div class="big" style="font-size:64px">'+esc(m.diamondPrice)+"</div>"+(m.diamondDate?"As at "+esc(m.diamondDate):"")+"</div>";
- return title("Markets: last 30 days")+'<div class="mk">'+(h||card("No markets set in Admin."))+"</div>";
+ return title("Markets: last 30 days")+'<div class="mk">'+h+'<div class="mkU">Prices updated '+esc(M.updated||"")+" &middot; US dollars &middot; daily closes</div></div>";
 }]
 };
 /* TradingView's free quotes widget. Scripts added through innerHTML do not run, so it is added here. */
-function tvWidget(box,file,cfg){
- if(!box)return;
- var sc=document.createElement("script");
- sc.src="https://s3.tradingview.com/external-embedding/"+file;sc.async=true;sc.text=JSON.stringify(cfg);
- box.appendChild(sc);
-}
-function mkPos(n){return "left:"+(n%3)*414+"px;top:"+Math.floor(n/3)*276+"px"}
-function mountMarkets(){
- var m=D.markets||MARKETS_DEFAULT,i,n=0,x,items=m.items||[],theme=parseInt(T.bg.substr(1,2),16)>128?"light":"dark";
- for(i=0;i<items.length&&n<6;i++){x=items[i];if(!x.symbol)continue;
-  tvWidget($("mkC"+n),"embed-widget-mini-symbol-overview.js",{symbol:x.symbol,width:400,height:262,locale:"en",dateRange:"1M",colorTheme:theme,isTransparent:false,autosize:false,largeChartUrl:"",noTimeScale:false,chartOnly:false});n++}
+function mkPos(n){return "left:"+(n%3)*414+"px;top:"+Math.floor(n/3)*270+"px"}
+function mkNum(v){var a=Math.abs(v),d=a>=1000?0:a>=100?1:2,p=v.toFixed(d).split("."),x=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");return x+(p[1]?"."+p[1]:"")}
+function mkChart(it){
+ var P=it.points,W=368,H=150,i,lo=1e18,hi=-1e18,v,pts="",x,y,first=P[0][1],last=P[P.length-1][1],ch=(last-first)/first*100,up=ch>=0,col=up?T.good:T.bad;
+ for(i=0;i<P.length;i++){v=P[i][1];if(v<lo)lo=v;if(v>hi)hi=v}
+ if(hi===lo)hi=lo+1;
+ for(i=0;i<P.length;i++){x=(i*W/(P.length-1)).toFixed(1);y=(6+(H-12)*(1-(P[i][1]-lo)/(hi-lo))).toFixed(1);pts+=x+","+y+" "}
+ function dm(s){var q=s.split("-");return +q[2]+" "+MON[+q[1]-1]}
+ return '<div class="card" style="margin:0;height:258px;box-sizing:border-box;padding:12px 16px;overflow:hidden">'+
+  '<div style="font-size:22px;white-space:nowrap;overflow:hidden">'+esc(it.label)+(it.group?' <span style="color:'+T.dim+';font-size:18px">'+esc(it.group)+"</span>":"")+"</div>"+
+  '<div style="font-size:34px;font-weight:bold;line-height:1.15">'+mkNum(last)+' <span style="font-size:22px;color:'+col+'">'+(up?"&#9650; +":"&#9660; ")+ch.toFixed(1)+"%</span></div>"+
+  '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+" "+H+'" style="display:block"><polyline points="0,'+H+" "+pts+W+","+H+'" fill="'+col+'" fill-opacity="0.15" stroke="none"/><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="3"/></svg>'+
+  '<div style="font-size:15px;color:'+T.dim+';white-space:nowrap">'+dm(P[0][0])+'<span class="right">high '+mkNum(hi)+" &middot; low "+mkNum(lo)+" &middot; "+dm(P[P.length-1][0])+"</span></div></div>";
 }
 function frame(t,url){return title(t)+(/^https?:\/\//.test(url)?'<iframe src="'+esc(url)+'"></iframe>':card("Not connected yet. Add the dashboard link in data.js."))}
 
 order=activeTabs(D,VIEWS);
 /* page#tabname shows that tab only, even while it is switched off in Admin */
 var HV=location.hash.slice(1);if(VIEWS.hasOwnProperty(HV)&&order.indexOf(HV)<0)order.push(HV);
-var at=0,pinned=order.indexOf(HV),onScreen="",mkReady=false;
+var at=0,pinned=order.indexOf(HV),onScreen="";
 function show(){
  var h="",i;
  for(i=0;i<order.length;i++)h+='<span class="'+(i===at?"on":"")+'">'+VIEWS[order[i]][0]+"</span>";
  $("nav").innerHTML=h;
- /* The price widgets load once into their own box and keep updating live, so the Markets tab
-    is ready instantly each time it comes round instead of loading for 10 seconds. */
- if(order[at]==="markets"){
-  if(!mkReady){$("mkHold").innerHTML=VIEWS.markets[1]();mountMarkets();mkReady=true}
-  $("body").style.display="none";$("mkHold").style.display="block";onScreen="markets";return;
- }
- $("mkHold").style.display="none";$("body").style.display="block";
  $("body").innerHTML=order.length?VIEWS[order[at]][1]():card("All tabs are hidden.");
  onScreen=order[at];
 }
