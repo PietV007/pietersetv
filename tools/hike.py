@@ -36,8 +36,8 @@ def km(a, b):
 
 def fetch_trails():
     q = """[out:json][timeout:170];
-relation["type"="route"]["route"~"^(hiking|foot)$"]["name"](around:%d,%f,%f);
-out tags geom;""" % (RADIUS_KM * 1000, HOME[0], HOME[1])
+relation["type"="route"]["route"~"^(hiking|foot)$"]["name"](%f,%f,%f,%f);
+out tags geom;""" % (HOME[0] - 1.85, HOME[1] - 2.2, HOME[0] + 1.85, HOME[1] + 2.2)
     last = None
     for url in OVERPASS:
         try:
@@ -48,8 +48,10 @@ out tags geom;""" % (RADIUS_KM * 1000, HOME[0], HOME[1])
             print("overpass failed at", url, e)
     else:
         raise last
-    out = []
-    for el in j.get("elements", []):
+    els = j.get("elements", [])
+    print("overpass returned %d routes%s" % (len(els), (", remark: " + j["remark"]) if j.get("remark") else ""))
+    out, skipped = [], []
+    for el in els:
         t = el.get("tags", {})
         length, start = 0.0, None
         for m in el.get("members", []):
@@ -69,11 +71,14 @@ out tags geom;""" % (RADIUS_KM * 1000, HOME[0], HOME[1])
         except ValueError:
             pass
         far = km(HOME, start)
+        if not (MIN_KM <= length <= MAX_KM and far <= RADIUS_KM):
+            skipped.append("%s %.1fkm %dkm-away" % (t.get("name"), length, far))
         if MIN_KM <= length <= MAX_KM and far <= RADIUS_KM:
             out.append({"id": el["id"], "name": t.get("name"), "km": round(length, 1), "from_km": round(far),
                         "lat": round(start[0], 4), "lon": round(start[1], 4),
                         "kind": "trail run or hike" if t.get("route") == "foot" else "hike"})
     out.sort(key=lambda x: x["name"])
+    print("kept %d; examples skipped: %s" % (len(out), "; ".join(skipped[:15])))
     return out
 
 
