@@ -47,7 +47,7 @@ iframe{width:100%;height:540px;border:0;background:#fff}
 .mkU{position:absolute;right:0;top:-44px;font-size:17px;opacity:.75}
 .evc{position:absolute;top:62px}.evh{font-size:20px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
 .ev{overflow:hidden;margin-bottom:9px;height:58px}.evd{float:left;width:74px;height:54px;border-left:5px solid;padding-left:10px;line-height:1.05}
-.evt{margin-left:92px}.evn{font-size:24px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.evs{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evt{margin-left:92px}.evi{margin-right:8px}.evn{font-size:24px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.evs{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .crc{padding:10px 16px;margin-bottom:10px;font-size:20px}.crn{font-size:24px;font-weight:bold}.crs{font-size:21px}.crt{font-size:19px;margin-top:3px}
 .crl{font-size:20px;line-height:1.35;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
@@ -320,6 +320,16 @@ sprint:["Sprint",function(){
 }],
 quote:["Quote",function(){return title("Quote of the week")+card('<div class="q">&ldquo;'+esc(D.quote.text)+"&rdquo;</div><p>Supplied by "+esc(D.quote.by)+"</p>")}],
 events:["Events",function(){
+ /* Emoji picked from the race type, so races added in Admin get one too. */
+ function evIcon(t){t=String(t||"").toLowerCase();var i=
+  /triathlon|duathlon|ironman|xterra/.test(t)?"&#x1F3CA;&#x1F6B4;&#x1F3C3;":
+  /mtb|mountain bike/.test(t)?"&#x1F6B5;":
+  /cycl|gravel|road bike|bike/.test(t)?"&#x1F6B4;":
+  /hik|walk/.test(t)?"&#x1F97E;":
+  /trail/.test(t)?"&#x26F0;&#xFE0F;&#x1F3C3;":
+  /swim/.test(t)?"&#x1F3CA;":
+  /run|marathon|ultra/.test(t)?"&#x1F3C3;":"&#x1F3C5;";
+  return '<span class="evi">'+i+"</span>"}
  /* Races from Admin (data.events). near = within about 300 km of Citrusdal. Past events drop off by themselves. */
  var E=D.events||[],today=iso(new Date()),mon=today.slice(0,7),near=[],sa=[],i,e,end;
  for(i=0;i<E.length;i++){e=E[i];if(!e||!e.name||!e.date)continue;end=e.end||e.date;if(end.length===7?end<mon:end<today)continue;(e.area==="sa"?sa:near).push(e)}
@@ -328,7 +338,7 @@ events:["Events",function(){
   var t='<b style="font-size:30px;line-height:1">'+(+p[2])+'</b><br><span style="font-size:17px">'+m+"</span>";
   if(e.end&&e.end!==e.date){var q=e.end.split("-");t='<b style="font-size:22px;line-height:1.1">'+(+p[2])+"&ndash;"+(+q[2])+'</b><br><span style="font-size:17px">'+(q[1]!==p[1]?m+"&ndash;"+MON[+q[1]-1]:m)+"</span>"}return t}
  function until(e){if(e.date.length<10)return "";var p=e.date.split("-"),d=Math.round((new Date(+p[0],+p[1]-1,+p[2])-new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()))/864e5);return d<=0?'<span style="color:'+T.good+'">on now</span>':d===1?"tomorrow":"in "+d+" days"}
- function rows(L,n,km){var h="",k;for(k=0;k<L.length&&k<n;k++){e=L[k];h+='<div class="ev"><div class="evd" style="border-color:'+T.acc+'">'+dd(e)+'</div><div class="evt"><div class="evn">'+esc(e.name)+'</div><div class="evs" style="color:'+T.dim+'">'+'<span class="right" style="padding-left:10px">'+until(e)+"</span>"+esc(e.type||"")+(e.place?" &middot; "+esc(e.place):"")+(km&&e.km?" &middot; ~"+esc(e.km)+" km":"")+"</div></div></div>"}return h||card("Nothing coming up. Add races on the Admin page.")}
+ function rows(L,n,km){var h="",k;for(k=0;k<L.length&&k<n;k++){e=L[k];h+='<div class="ev"><div class="evd" style="border-color:'+T.acc+'">'+dd(e)+'</div><div class="evt"><div class="evn">'+evIcon(e.type)+esc(e.name)+'</div><div class="evs" style="color:'+T.dim+'">'+'<span class="right" style="padding-left:10px">'+until(e)+"</span>"+esc(e.type||"")+(e.place?" &middot; "+esc(e.place):"")+(km&&e.km?" &middot; ~"+esc(e.km)+" km":"")+"</div></div></div>"}return h||card("Nothing coming up. Add races on the Admin page.")}
  return title("Races and events")+'<div class="evc" style="left:0;width:700px"><div class="evh" style="color:'+T.good+'">Near Citrusdal &middot; within about 300 km</div>'+rows(near,7,true)+'</div><div class="evc" style="left:730px;width:498px"><div class="evh" style="color:'+T.good+'">Across South Africa</div>'+rows(sa,7,false)+"</div>";
 }],
 cricket:["Cricket",function(){
