@@ -136,7 +136,7 @@ function setTheme(layout,P){T=makeTheme(layout,P);return T}
 function themeCSS(){
  return "#stage{background:"+T.bg+";color:"+T.fg+";font:24px/1.3 "+T.font+"}#top{background:"+T.panel+";border-bottom:"+T.bord+" solid "+T.line+"}#brand{color:"+T.acc+"}#clock{color:"+T.good+"}"+
  "#nav span{border:1px solid "+T.line+";color:"+T.dim+";border-radius:"+(T.rad==="0"?"0":"14px")+"}#nav span.on{border-color:"+T.acc+";color:"+T.acc+"}#who{background:"+T.panel+";border-top:"+T.bord+" solid "+T.line+"}"+
- "h3{color:"+T.good+"}h3 b{color:"+T.acc+"}td,th{border:1px solid "+T.line+"}th{color:"+T.good+"}.today{background:"+T.today+"}.L{background:#1d5a86;color:#fff}.O{background:#8a560c;color:#fff}.B{background:#8c2f62;color:#fff}.H{background:#4d5b57;color:#fff}"+
+ "h3{color:"+T.good+"}h3 b{color:"+T.acc+"}td,th{border:1px solid "+T.line+"}th{color:"+T.good+"}.today{background:"+T.today+"}.L{background:#1f6fd1;color:#fff}.O{background:#c27a00;color:#fff}.B{background:#d81b78;color:#fff}.H{background:#5b6b66;color:#fff}"+
  ".card{background:"+T.panel+";border:1px solid "+T.line+";border-left:6px solid "+T.acc+";border-radius:"+T.rad+"}.big{color:"+T.acc+"}.ov .t{background:"+T.panel+";border:"+T.bord+" solid "+T.line+";border-radius:"+T.rad+"}.ov small{color:"+T.dim+"}"+
  ".ov .a{color:"+T.acc+"}.ov .g{color:"+T.good+"}.ov .r{color:"+T.bad+"}.ov .d{color:"+T.dim+"}";
 }
@@ -154,8 +154,11 @@ function cdText(e,secs){return (e.d?e.d+"d ":"")+e.h+"h "+two(e.m)+"m"+(secs?" "
 function stCol(s){return s==="In office"?T.good:s==="Remote"?T.fg:s==="Away"?T.acc:T.dim}
 function stShort(s){return s==="In office"?"IN":s.toUpperCase()}
 function monthDays(n){var now=new Date(),a=[],i;for(i=0;i<n;i++)a.push(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i));return a}
-function evShort(d){var e=dayEvents(d);return e.length>1?e[0][1]+" +"+(e.length-1):e.length?e[0][1]:""}
-function evLabel(d){var e=dayEvents(d),a=[],i;for(i=0;i<e.length;i++)a.push(e[i][1]);return a.join(", ")}
+/* 🎂 birthday, 🌴 leave, 🏠 out of office, 📅 public holiday */
+var EVI={B:"\uD83C\uDF82",L:"\uD83C\uDF34",O:"\uD83C\uDFE0",H:"\uD83D\uDCC5"};
+function evTag(x){return (EVI[x[0]]||"")+" "+x[1]}
+function evShort(d){var e=dayEvents(d);return e.length>1?evTag(e[0])+" +"+(e.length-1):e.length?evTag(e[0]):""}
+function evLabel(d){var e=dayEvents(d),a=[],i;for(i=0;i<e.length;i++)a.push(evTag(e[i]));return a.join(", ")}
 function peoplePills(){var h="",i,p;for(i=0;i<D.people.length;i++){p=D.people[i];h+='<span class="pill" style="background:'+stCol(p.status)+'22;color:'+stCol(p.status)+'">'+esc(p.name)+"</span>"}return h}
 function faultRows(l){var h="",i;for(i=0;i<l.length;i++){var bad=l[i][1]&&!/^(ok|nominal)$/i.test(l[i][1]);h+='<div style="font-size:20px;line-height:30px;white-space:nowrap;overflow:hidden"><span class="dot" style="background:'+(bad?T.bad:T.good)+'"></span>'+esc(l[i][0])+'<span class="right '+(bad?"r":"g")+'">'+esc(l[i][1]||"OK")+"</span></div>"}return h||'<span class="d">Nothing to report</span>'}
 function pos(x,y,w,h,inner,extra){return '<div class="t" style="left:'+x+"px;top:"+y+"px;width:"+w+"px;height:"+h+"px;"+(extra||"")+'">'+inner+"</div>"}
@@ -300,14 +303,14 @@ calendar:["Calendar",function(){
   h+='<tr style="height:'+rh+'px"><td class="n" style="font-size:'+fs+'px">'+esc(D.people[j].name)+"</td>";
   for(i=0;i<days.length;i++){
    c=iso(days[i])===iso(now)?"today":"";t="";
-   for(k=0;k<D.leave.length;k++){l=D.leave[k];if(l.name===D.people[j].name&&iso(days[i])>=l.from&&iso(days[i])<=l.to){c=l.type==="Leave"?"L":"O";t=l.type.charAt(0)}}
-   for(k=0;k<D.birthdays.length;k++)if(D.birthdays[k].name===D.people[j].name&&D.birthdays[k].date===md(days[i])){c="B";t="B"}
-   for(k=0;k<(D.holidays||[]).length;k++)if(D.holidays[k].date===iso(days[i])){c="H";t="H"}
+   for(k=0;k<D.leave.length;k++){l=D.leave[k];if(l.name===D.people[j].name&&iso(days[i])>=l.from&&iso(days[i])<=l.to){c=l.type==="Leave"?"L":"O";t=EVI[c]}}
+   for(k=0;k<D.birthdays.length;k++)if(D.birthdays[k].name===D.people[j].name&&D.birthdays[k].date===md(days[i])){c="B";t=EVI.B}
+   for(k=0;k<(D.holidays||[]).length;k++)if(D.holidays[k].date===iso(days[i])){c="H";t=EVI.H}
    h+='<td class="'+c+'">'+t+"</td>";
   }
   h+="</tr>";
  }
- return h+'</table><p><span class="L">&nbsp;L&nbsp;</span> Leave &nbsp; <span class="O">&nbsp;O&nbsp;</span> Out of office &nbsp; <span class="B">&nbsp;B&nbsp;</span> Birthday &nbsp; <span class="H">&nbsp;H&nbsp;</span> Public holiday</p>';
+ return h+'</table><p><span class="B">&nbsp;&#x1F382;&nbsp;</span> Birthday &nbsp;&nbsp; <span class="L">&nbsp;&#x1F334;&nbsp;</span> Leave &nbsp;&nbsp; <span class="O">&nbsp;&#x1F3E0;&nbsp;</span> Out of office &nbsp;&nbsp; <span class="H">&nbsp;&#x1F4C5;&nbsp;</span> Public holiday</p>';
 }],
 powerbi:["Power BI",function(){return frame("Power BI errors",D.powerbiUrl)}],
 mendix:["Mendix",function(){return frame("Mendix errors",D.mendixUrl)}],
