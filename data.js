@@ -2,7 +2,7 @@
 var DATA = {
  "testData": false,
  "themeMode": "auto",
- "updated": "2026-12-10 09:12",
+ "updated": "2026-12-10 10:13",
  "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
@@ -59,7 +59,7 @@ var DATA = {
   },
   {
    "name": "Johan de Wet",
-   "status": "Remote"
+   "status": "In office"
   },
   {
    "name": "Ilze Williams",
@@ -238,8 +238,8 @@ var DATA = {
   }
  },
  "quote": {
-  "text": "May the force be with you.",
-  "by": "Franco"
+  "text": "to confuse the enemy, first confuse yourself.\n- sun tzu",
+  "by": "de wet"
  },
  "quoteHistory": [],
  "layout": "mission",
