@@ -37,7 +37,7 @@ def km(a, b):
 def fetch_trails():
     q = """[out:json][timeout:170];
 relation["type"="route"]["route"~"^(hiking|foot)$"]["name"](%f,%f,%f,%f);
-out tags geom;""" % (HOME[0] - 1.85, HOME[1] - 2.2, HOME[0] + 1.85, HOME[1] + 2.2)
+out geom;""" % (HOME[0] - 1.85, HOME[1] - 2.2, HOME[0] + 1.85, HOME[1] + 2.2)
     last = None
     for url in OVERPASS:
         try:
