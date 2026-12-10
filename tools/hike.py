@@ -14,13 +14,18 @@ HOME = (-32.589, 18.977)  # Citrusdal
 RADIUS_KM, MIN_KM, MAX_KM = 200, 10, 50
 SAST = timezone(timedelta(hours=2))
 UA = {"User-Agent": "NodaOfficeTV/1.0 (github.com/PietV007/pietersetv)"}
-OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
+            "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 
 
 def http(url, data=None, timeout=180):
     req = urllib.request.Request(url, data=data, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8"))
+        body = r.read().decode("utf-8", "replace")
+    try:
+        return json.loads(body)
+    except ValueError:
+        raise RuntimeError("not JSON: " + " ".join(body[:200].split()))
 
 
 def km(a, b):
