@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: "7,37 4-15 * * 1-5"
   workflow_dispatch:
+  # also run straight away when the markets list may have changed in Admin
+  push:
+    branches: [main]
+    paths: [data.js]
 permissions:
   contents: write
 concurrency:
