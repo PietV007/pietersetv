@@ -244,7 +244,7 @@ function pill(i,t,c){var e=$(i);e.className="pill "+(c||"");e.innerHTML=t}
 function two(n){return(n<10?"0":"")+n}
 
 /* Tab names/order are the same as the TV page */
-var NAMES={today:"Overview",calendar:"Calendar",powerbi:"Power BI",mendix:"Mendix",deployments:"Releases",sprint:"Sprint",quote:"Quote",markets:"Markets"};
+var NAMES={today:"Overview",calendar:"Calendar",powerbi:"Power BI",mendix:"Mendix",deployments:"Releases",sprint:"Sprint",quote:"Quote",markets:"Markets",events:"Events",cricket:"Cricket"};
 var LAYOUTS=["Mission Control","Observatory","Orrery","Blueprint"];
 
 function tabSecs(D,id){var i;for(i=0;i<D.tabs.length;i++)if(D.tabs[i].id===id&&+D.tabs[i].secs>=5)return+D.tabs[i].secs;return+D.secondsPerTab>=5?+D.secondsPerTab:30}

@@ -45,6 +45,11 @@ iframe{width:100%;height:540px;border:0;background:#fff}
 .mk{position:relative;width:1228px;height:552px}
 .mkG{position:absolute;width:400px;height:258px;overflow:hidden;box-sizing:border-box}
 .mkU{position:absolute;right:0;top:-44px;font-size:17px;opacity:.75}
+.evc{position:absolute;top:62px}.evh{font-size:20px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.ev{overflow:hidden;margin-bottom:9px;height:58px}.evd{float:left;width:74px;height:54px;border-left:5px solid;padding-left:10px;line-height:1.05}
+.evt{margin-left:92px}.evn{font-size:24px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.evs{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crc{padding:10px 16px;margin-bottom:10px;font-size:20px}.crn{font-size:24px;font-weight:bold}.crs{font-size:21px}.crt{font-size:19px;margin-top:3px}
+.crl{font-size:20px;line-height:1.35;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 <style id="theme"></style>
 </head>
@@ -55,7 +60,7 @@ iframe{width:100%;height:540px;border:0;background:#fff}
  <div id="who"></div>
 </div>
 <div id="blank"></div>
-<script>document.write('<script src="data.js?v='+new Date().getTime()+'"><\/script><script src="markets.js?v='+new Date().getTime()+'"><\/script>')</script>
+<script>document.write('<script src="data.js?v='+new Date().getTime()+'"><\/script><script src="markets.js?v='+new Date().getTime()+'"><\/script><script src="cricket.js?v='+new Date().getTime()+'"><\/script>')</script>
 <script>var D=DATA;</script>
 <script>
 /* Shared by the TV page and the Admin previews. Needs a global D (the data). */
@@ -81,7 +86,7 @@ var THEMES={
  blueprint:{bg:"#05080d",panel:"#08111c",line:"#3d8bd9",fg:"#e6f0ff",dim:"#8fb4e0",acc:"#ffc247",good:"#7fd1ff",bad:"#ff8d7a",font:'Consolas,"Courier New",monospace',rad:"0",bord:"1px"},
  orrery:{bg:"#070b17",panel:"#101830",line:"#8a6c3a",fg:"#efe4c8",dim:"#c9a35b",acc:"#ffd27a",good:"#9be3c4",bad:"#ff8d7a",font:'Georgia,"Times New Roman",serif',rad:"6px",bord:"1px"}
 };
-var T=null,order=["today","calendar","powerbi","mendix","deployments","sprint","quote","markets"],TABNAMES=["Overview","Calendar","Power BI","Mendix","Releases","Sprint","Quote","Markets"];
+var T=null,order=["today","calendar","powerbi","mendix","deployments","sprint","quote","markets","events","cricket"],TABNAMES=["Overview","Calendar","Power BI","Mendix","Releases","Sprint","Quote","Markets","Events","Cricket"];
 /* Used until Admin saves its own list. symbol = TradingView code, EXCHANGE:TICKER */
 var MARKETS_DEFAULT={items:[{label:"Bitcoin",group:"Crypto",symbol:"BITSTAMP:BTCUSD"},{label:"Gold",group:"Metal",symbol:"OANDA:XAUUSD"},{label:"NVIDIA",group:"Tech",symbol:"NASDAQ:NVDA"},{label:"Build-A-Bear",group:"Ironic",symbol:"NYSE:BBW"},{label:"Silver",group:"Material",symbol:"OANDA:XAGUSD"}],diamondUrl:"https://rapaport.com/diamond-price-index/",diamondPrice:"",diamondDate:""};
 function mix(a,b,f){var x=[1,3,5],o="#",i,p,q,v;for(i=0;i<3;i++){p=parseInt(a.substr(x[i],2),16);q=parseInt(b.substr(x[i],2),16);v=Math.round(p*f+q*(1-f));o+=(v<16?"0":"")+v.toString(16)}return o}
@@ -244,7 +249,7 @@ function outHTML(date){
 }
 function stageHTML(layout){
  var now=new Date(),nav="",i,w;
- for(i=0;i<order.length;i++)if(tabShown(order[i]))nav+='<span class="'+(i===0?"on":"")+'">'+TABNAMES[["today","calendar","powerbi","mendix","deployments","sprint","quote","markets"].indexOf(order[i])]+"</span>";
+ for(i=0;i<order.length;i++)if(tabShown(order[i]))nav+='<span class="'+(i===0?"on":"")+'">'+TABNAMES[["today","calendar","powerbi","mendix","deployments","sprint","quote","markets","events","cricket"].indexOf(order[i])]+"</span>";
  w='<span style="color:'+T.acc+'">OUT OF OFFICE:</span>'+outHTML(now);
  return '<div id="top"><div id="brand">&gt; Noda Tech_</div><div id="nav">'+nav+'</div><div id="clock">'+DAYS[now.getDay()]+" "+now.getDate()+" "+MON[now.getMonth()]+" "+two(now.getHours())+":"+two(now.getMinutes())+'</div></div><div id="body">'+ovToday(layout)+'</div><div id="who">'+w+"</div>";
 }
@@ -314,6 +319,35 @@ sprint:["Sprint",function(){
  table(["Person","Done","In progress","Not started"],rows.concat([["TEAM",t[0],t[1],t[2]]]));
 }],
 quote:["Quote",function(){return title("Quote of the week")+card('<div class="q">&ldquo;'+esc(D.quote.text)+"&rdquo;</div><p>Supplied by "+esc(D.quote.by)+"</p>")}],
+events:["Events",function(){
+ /* Races from Admin (data.events). near = within about 300 km of Citrusdal. Past events drop off by themselves. */
+ var E=D.events||[],today=iso(new Date()),mon=today.slice(0,7),near=[],sa=[],i,e,end;
+ for(i=0;i<E.length;i++){e=E[i];if(!e||!e.name||!e.date)continue;end=e.end||e.date;if(end.length===7?end<mon:end<today)continue;(e.area==="sa"?sa:near).push(e)}
+ function by(a,b){return a.date<b.date?-1:a.date>b.date?1:0}near.sort(by);sa.sort(by);
+ function dd(e){var p=e.date.split("-"),m=MON[+p[1]-1];if(p.length<3)return '<b style="font-size:22px">'+m+'</b><br><span style="font-size:15px">TBC</span>';
+  var t='<b style="font-size:30px;line-height:1">'+(+p[2])+'</b><br><span style="font-size:17px">'+m+"</span>";
+  if(e.end&&e.end!==e.date){var q=e.end.split("-");t='<b style="font-size:22px;line-height:1.1">'+(+p[2])+"&ndash;"+(+q[2])+'</b><br><span style="font-size:17px">'+(q[1]!==p[1]?m+"&ndash;"+MON[+q[1]-1]:m)+"</span>"}return t}
+ function until(e){if(e.date.length<10)return "";var p=e.date.split("-"),d=Math.round((new Date(+p[0],+p[1]-1,+p[2])-new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()))/864e5);return d<=0?'<span style="color:'+T.good+'">on now</span>':d===1?"tomorrow":"in "+d+" days"}
+ function rows(L,n,km){var h="",k;for(k=0;k<L.length&&k<n;k++){e=L[k];h+='<div class="ev"><div class="evd" style="border-color:'+T.acc+'">'+dd(e)+'</div><div class="evt"><div class="evn">'+esc(e.name)+'</div><div class="evs" style="color:'+T.dim+'">'+'<span class="right" style="padding-left:10px">'+until(e)+"</span>"+esc(e.type||"")+(e.place?" &middot; "+esc(e.place):"")+(km&&e.km?" &middot; ~"+esc(e.km)+" km":"")+"</div></div></div>"}return h||card("Nothing coming up. Add races on the Admin page.")}
+ return title("Races and events")+'<div class="evc" style="left:0;width:700px"><div class="evh" style="color:'+T.good+'">Near Citrusdal &middot; within about 300 km</div>'+rows(near,7,true)+'</div><div class="evc" style="left:730px;width:498px"><div class="evh" style="color:'+T.good+'">Across South Africa</div>'+rows(sa,7,false)+"</div>";
+}],
+cricket:["Cricket",function(){
+ /* International (ICC) matches from cricket.js, written every 30 minutes by the GitHub cricket job. */
+ var C=window.CRICKET;
+ if(!C)return title("Cricket")+card("Cricket scores appear here once the CricketData key is added to GitHub (see the guide, Cricket).");
+ function sc(m){var h="",k,s;for(k=0;k<m.score.length;k++){s=m.score[k];h+='<div class="crs">'+esc(String(s.inning||"").replace(/ Inning (\d)/," inn $1"))+'<span class="right"><b>'+esc(s.r)+"/"+esc(s.w)+"</b> ("+esc(s.o)+" ov)</span></div>"}return h}
+ function box(m,big){var st=m.sa?"border-left-color:"+T.good:"";return '<div class="card crc" style="'+st+'"><div class="crn">'+esc(m.teams.join(" v "))+' <span style="color:'+T.dim+';font-size:17px">'+esc(m.type)+"</span></div>"+(big?sc(m):"")+'<div class="crt" style="color:'+(big?T.acc:T.dim)+'">'+esc(m.status||"")+"</div></div>"}
+ function line(m){var p=m.start.split(" "),d=p[0].split("-");return '<div class="crl">'+(+d[2])+" "+MON[+d[1]-1]+" "+esc(p[1]||"")+' &middot; <b style="color:'+(m.sa?T.good:T.fg)+'">'+esc(m.teams.join(" v "))+'</b> <span style="color:'+T.dim+'">'+esc(m.type)+(m.venue?" &middot; "+esc(m.venue.split(",")[0]):"")+"</span></div>"}
+ var L=C.live||[],R=C.recent||[],U=C.upcoming||[],h="",i;
+ for(i=0;i<L.length&&i<2;i++)h+=box(L[i],true);
+ var left=(L.length?'<div class="evh" style="color:'+T.bad+'">&#9679; Live now</div>'+h:"")+'<div class="evh" style="color:'+T.good+'">Results</div>';
+ for(i=0;i<R.length&&i<(L.length?2:4);i++)left+=box(R[i],false);
+ if(!L.length&&!R.length)left+=card("No international results in the last few days.");
+ var right='<div class="evh" style="color:'+T.good+'">Coming up</div>';
+ for(i=0;i<U.length&&i<8;i++)right+=line(U[i]);
+ if(!U.length)right+=card("No international matches in the next two weeks.");
+ return title("International cricket")+'<div class="mkU" style="top:12px">Updated '+esc(C.updated||"")+' &middot; South Africa in green</div><div class="evc" style="left:0;width:640px">'+left+'</div><div class="evc" style="left:670px;width:558px">'+right+"</div>";
+}],
 markets:["Markets",function(){
  /* 30-day line charts drawn here from markets.js (written every 30 minutes by the GitHub markets job). Plain SVG so the TV's browser can draw it. */
  var M=window.MARKETS,h="",i,n=0,it,m=D.markets||MARKETS_DEFAULT;

@@ -1,0 +1,32 @@
+name: Cricket matches
+# International (ICC) cricket for the Cricket tab: live, recent results and coming up. Writes cricket.js.
+# Every 30 minutes, 06:00-17:30 South African time, every day. About 2 calls per run (free plan: 100 a day).
+# Needs the repository secret CRICKETDATA_KEY (Settings > Secrets and variables > Actions). Without it, it does nothing.
+on:
+  schedule:
+    - cron: "17,47 4-15 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cricket
+  cancel-in-progress: false
+jobs:
+  matches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/cricket.py cricket.js
+        env:
+          CRICKETDATA_KEY: ${{ secrets.CRICKETDATA_KEY }}
+      - name: Commit if matches changed
+        run: |
+          [ -f cricket.js ] || { echo "No cricket.js yet"; exit 0; }
+          if git diff --quiet -- cricket.js && git ls-files --error-unmatch cricket.js >/dev/null 2>&1; then echo "No change"; exit 0; fi
+          git config user.name "cricket job"
+          git config user.email "actions@users.noreply.github.com"
+          git add cricket.js
+          git commit -m "Cricket matches"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
