@@ -419,12 +419,25 @@ function show(){
  onScreen=order[at];
 }
 var shown="",manual=-1,manualUntil=0;
-/* Remote: left and right arrows change tab; rotation resumes after 30 seconds */
+/* Remote: left and right arrows change tab; rotation resumes after 30 seconds.
+   OK pauses on the tab on screen. OK again resumes: the next tab starts with its full time, then the normal rotation carries on. */
+var PAUSED=false,reloadDue=false;
+function secsFor(id){var t=D.tabs||[],k;for(k=0;k<t.length;k++)if(t[k].id===id&&+t[k].secs>=5)return +t[k].secs;return +D.secondsPerTab>=5?+D.secondsPerTab:30}
+function pauseBadge(on){var b=$("pz");if(!b){b=document.createElement("div");b.id="pz";$("stage").appendChild(b)}
+ b.innerHTML="&#10074;&#10074; PAUSED &middot; press OK to continue";b.style.cssText="position:absolute;right:26px;top:66px;z-index:5;padding:6px 14px;font-size:20px;font-weight:bold;border-radius:8px;background:"+T.acc+";color:"+T.bg+";display:"+(on?"block":"none")}
 document.onkeydown=function(e){
  e=e||window.event;var k=e.keyCode,step=k===39?1:k===37?-1:0;
- if(!step||!order.length)return;
+ if(!order.length)return;
+ if(k===13||k===195){            /* OK / Enter on the remote */
+  if(!PAUSED){PAUSED=true;manual=at;manualUntil=Infinity}
+  else{PAUSED=false;manual=(at+1)%order.length;manualUntil=Date.now()+secsFor(order[manual])*1000;
+   if(reloadDue){reloadDue=false;setTimeout(freshReload,secsFor(order[manual])*1000)}}
+  pauseBadge(PAUSED);shown="";rotate();
+  if(e.preventDefault)e.preventDefault();return false;
+ }
+ if(!step)return;
  manual=((manualUntil>Date.now()?manual:at)+step+order.length)%order.length;
- manualUntil=Date.now()+30000;shown="";rotate();
+ manualUntil=PAUSED?Infinity:Date.now()+30000;shown="";rotate();
  if(e.preventDefault)e.preventDefault();return false;
 };
 function rotate(){
@@ -458,7 +471,7 @@ function banner(){
 applyTheme();banner();fit();window.onresize=fit;tick();rotate();
 setInterval(function(){tick();rotate()},1000);
 /* Reload with a fresh address so the TV browser cannot reuse an old saved copy of the page. */
-function freshReload(){var u=location.href.split("#")[0].replace(/([?&])_r=\d+(&|$)/,"$1").replace(/[?&]$/,"");location.replace(u+(u.indexOf("?")<0?"?":"&")+"_r="+new Date().getTime()+location.hash)}
+function freshReload(){if(PAUSED){reloadDue=true;return}var u=location.href.split("#")[0].replace(/([?&])_r=\d+(&|$)/,"$1").replace(/[?&]$/,"");location.replace(u+(u.indexOf("?")<0?"?":"&")+"_r="+new Date().getTime()+location.hash)}
 setTimeout(freshReload,15*60*1000);
 /* Every 2 minutes: reload when the data, the market prices or this page itself has changed on GitHub. */
 (function(){var seen={};function chk(f){try{var x=new XMLHttpRequest();x.open("GET",f+"?v="+new Date().getTime(),true);x.onreadystatechange=function(){if(x.readyState!==4)return;if(x.status===200&&x.responseText){if(seen[f]===undefined)seen[f]=x.responseText;else if(x.responseText!==seen[f])freshReload()}};x.send(null)}catch(e){}}
