@@ -2,7 +2,7 @@
 var DATA = {
  "testData": false,
  "themeMode": "auto",
- "updated": "2026-12-10 10:13",
+ "updated": "2026-12-10 11:13",
  "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
@@ -35,7 +35,7 @@ var DATA = {
   },
   {
    "id": "markets",
-   "on": true
+   "on": false
   }
  ],
  "powerbiUrl": "https://pbi-monitor.nodatech.co.za/tv",
@@ -233,8 +233,8 @@ var DATA = {
   "people": [],
   "total": {
    "done": 4,
-   "prog": 11,
-   "todo": 14
+   "prog": 12,
+   "todo": 13
   }
  },
  "quote": {
