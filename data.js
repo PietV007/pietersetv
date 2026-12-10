@@ -1,8 +1,8 @@
 /* Written by the hourly update */
 var DATA = {
  "testData": false,
- "themeMode": "auto",
- "updated": "2026-12-10 11:51",
+ "themeMode": "keep",
+ "updated": "2026-12-10 16:13",
  "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
@@ -250,7 +250,7 @@ var DATA = {
   "by": "de wet"
  },
  "quoteHistory": [],
- "layout": "mission",
+ "layout": "observatory",
  "holidays": [
   {
    "date": "2026-12-09",
@@ -268,14 +268,14 @@ var DATA = {
  "powerbiErrors": [],
  "mendixErrors": [],
  "palette": {
-  "bg": "#1a0a0b",
-  "panel": "#2c1113",
-  "line": "#602429",
-  "fg": "#f3e7e8",
-  "dim": "#c28e93",
-  "acc": "#e44451",
-  "good": "#eb8e96",
-  "bad": "#ffe3df"
+  "bg": "#17120c",
+  "panel": "#281f15",
+  "line": "#56422e",
+  "fg": "#f3ede8",
+  "dim": "#c2a88e",
+  "acc": "#b49474",
+  "good": "#d1bda9",
+  "bad": "#ff6f60"
  },
  "markets": {
   "items": [
@@ -314,133 +314,5 @@ var DATA = {
   "diamondPrice": "",
   "diamondDate": ""
  },
- "events": [
-  {
-   "date": "2026-12-11",
-   "end": "2026-12-12",
-   "name": "Cederberg Backyard Ultra",
-   "type": "Trail running",
-   "place": "Jamaka, Cederberg",
-   "km": 60,
-   "area": "near"
-  },
-  {
-   "date": "2027-01-31",
-   "name": "Winelands Cycle Race",
-   "type": "Road cycling",
-   "place": "Cape Winelands",
-   "km": 190,
-   "area": "near"
-  },
-  {
-   "date": "2027-02-13",
-   "name": "Blue Lagoon Triathlon",
-   "type": "Triathlon",
-   "place": "Langebaan",
-   "km": 150,
-   "area": "near"
-  },
-  {
-   "date": "2027-02-13",
-   "name": "The Ceder (UCI Cederberg Gravel)",
-   "type": "Gravel cycling",
-   "place": "Nuwerust, Cederberg",
-   "km": 45,
-   "area": "near"
-  },
-  {
-   "date": "2027-02-27",
-   "name": "XTERRA South Africa",
-   "type": "Off-road triathlon",
-   "place": "Grabouw",
-   "km": 230,
-   "area": "near"
-  },
-  {
-   "date": "2027-03-14",
-   "name": "Cape Town Cycle Tour",
-   "type": "Road cycling",
-   "place": "Cape Town",
-   "km": 170,
-   "area": "near"
-  },
-  {
-   "date": "2027-03-21",
-   "end": "2027-03-28",
-   "name": "Absa Cape Epic",
-   "type": "MTB stage race",
-   "place": "Somerset West to Wellington",
-   "km": 130,
-   "area": "near"
-  },
-  {
-   "date": "2027-04-03",
-   "end": "2027-04-04",
-   "name": "Two Oceans Marathon",
-   "type": "Running",
-   "place": "Cape Town",
-   "km": 170,
-   "area": "near"
-  },
-  {
-   "date": "2027-05",
-   "name": "Cederberg Traverse",
-   "type": "Trail running",
-   "place": "Sanddrif, Cederberg",
-   "km": 80,
-   "area": "near"
-  },
-  {
-   "date": "2027-05-23",
-   "name": "Cape Town Marathon",
-   "type": "Running (World Major)",
-   "place": "Cape Town",
-   "km": 170,
-   "area": "near"
-  },
-  {
-   "date": "2027-07",
-   "name": "Rooibos MTB",
-   "type": "MTB and gravel",
-   "place": "Piekenierskloof, Citrusdal",
-   "km": 10,
-   "area": "near"
-  },
-  {
-   "date": "2027-11",
-   "name": "FNB Wines2Whales",
-   "type": "MTB stage race",
-   "place": "Somerset West to Hermanus",
-   "km": 230,
-   "area": "near"
-  },
-  {
-   "date": "2027-01-31",
-   "name": "IRONMAN 70.3 Nelson Mandela Bay",
-   "type": "Triathlon",
-   "place": "Gqeberha",
-   "area": "sa"
-  },
-  {
-   "date": "2027-04-18",
-   "name": "IRONMAN South Africa",
-   "type": "Triathlon (full)",
-   "place": "Mossel Bay",
-   "area": "sa"
-  },
-  {
-   "date": "2027-06-06",
-   "name": "IRONMAN 70.3 Durban",
-   "type": "Triathlon",
-   "place": "Durban",
-   "area": "sa"
-  },
-  {
-   "date": "2027-06-13",
-   "name": "Comrades Marathon (100th)",
-   "type": "Ultra running",
-   "place": "Pietermaritzburg to Durban",
-   "area": "sa"
-  }
- ]
+ "events": []
 };
