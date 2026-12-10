@@ -1,0 +1,28 @@
+name: Markets prices
+# Fetches 30 days of prices for the Markets tab and writes markets.js.
+# Every 30 minutes on weekdays, 06:00-17:30 South African time (04:00-15:30 UTC). Also runs by hand (Actions > Markets prices > Run workflow).
+on:
+  schedule:
+    - cron: "7,37 4-15 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: markets
+  cancel-in-progress: false
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/markets.py data.js markets.js
+      - name: Commit if prices changed
+        run: |
+          if git diff --quiet -- markets.js && git ls-files --error-unmatch markets.js >/dev/null 2>&1; then echo "No change"; exit 0; fi
+          git config user.name "markets job"
+          git config user.email "actions@users.noreply.github.com"
+          git add markets.js
+          git commit -m "Markets prices"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
