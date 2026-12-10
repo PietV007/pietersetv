@@ -333,7 +333,7 @@ function mkChart(it){
  for(i=0;i<P.length;i++){x=(i*W/(P.length-1)).toFixed(1);y=(6+(H-12)*(1-(P[i][1]-lo)/(hi-lo))).toFixed(1);pts+=x+","+y+" "}
  function dm(s){var q=s.split("-");return +q[2]+" "+MON[+q[1]-1]}
  return '<div class="card" style="margin:0;height:258px;box-sizing:border-box;padding:12px 16px;overflow:hidden">'+
-  '<div style="font-size:22px;white-space:nowrap;overflow:hidden">'+esc(it.label)+(it.group?' <span style="color:'+T.dim+';font-size:18px">'+esc(it.group)+"</span>":"")+"</div>"+
+  '<div style="font-size:22px;white-space:nowrap;overflow:hidden">'+esc(it.label)+"</div>"+
   '<div style="font-size:34px;font-weight:bold;line-height:1.15">'+mkNum(last)+' <span style="font-size:22px;color:'+col+'">'+(up?"&#9650; +":"&#9660; ")+ch.toFixed(1)+"%</span></div>"+
   '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+" "+H+'" style="display:block"><polyline points="0,'+H+" "+pts+W+","+H+'" fill="'+col+'" fill-opacity="0.15" stroke="none"/><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="3"/></svg>'+
   '<div style="font-size:15px;color:'+T.dim+';white-space:nowrap">'+dm(P[0][0])+'<span class="right">high '+mkNum(hi)+" &middot; low "+mkNum(lo)+" &middot; "+dm(P[P.length-1][0])+"</span></div></div>";
