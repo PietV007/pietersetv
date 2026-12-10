@@ -1,0 +1,158 @@
+{
+"fetched": "2026-12-10",
+"trails": [
+{
+"id": 14139322,
+"name": "Arangieskop Trail",
+"km": 19.5,
+"from_km": 151,
+"lat": -33.7175,
+"lon": 19.8766,
+"kind": "hike"
+},
+{
+"id": 18730506,
+"name": "Blackburn Ravine (Atlas Pool) - Noordhoek Peak Loop",
+"km": 10.9,
+"from_km": 175,
+"lat": -34.0773,
+"lon": 18.3645,
+"kind": "hike"
+},
+{
+"id": 19952419,
+"name": "Boesmanskloof Trail",
+"km": 13.8,
+"from_km": 173,
+"lat": -34.0311,
+"lon": 19.6614,
+"kind": "hike"
+},
+{
+"id": 19457630,
+"name": "Constantia Nek - Skeleton Gorge - Woodhead, Victoria and Alexandra Reservoir Trail",
+"km": 14.3,
+"from_km": 167,
+"lat": -34.0097,
+"lon": 18.4062,
+"kind": "hike"
+},
+{
+"id": 2934370,
+"name": "Contour Path",
+"km": 16.7,
+"from_km": 167,
+"lat": -34.0097,
+"lon": 18.4062,
+"kind": "trail run or hike"
+},
+{
+"id": 12243337,
+"name": "Dikkop Trail",
+"km": 22.3,
+"from_km": 127,
+"lat": -33.6248,
+"lon": 18.4061,
+"kind": "hike"
+},
+{
+"id": 10600067,
+"name": "Genadendal Hiking Trail",
+"km": 25.3,
+"from_km": 169,
+"lat": -34.0317,
+"lon": 19.5616,
+"kind": "hike"
+},
+{
+"id": 19573357,
+"name": "Kloof Corner to Devils Peak Trail",
+"km": 12.2,
+"from_km": 160,
+"lat": -33.9453,
+"lon": 18.3974,
+"kind": "hike"
+},
+{
+"id": 17769143,
+"name": "Liesbeek River Urban Walk",
+"km": 10.5,
+"from_km": 157,
+"lat": -33.9414,
+"lon": 18.4774,
+"kind": "trail run or hike"
+},
+{
+"id": 7144288,
+"name": "Panorama Trail",
+"km": 17.1,
+"from_km": 156,
+"lat": -33.9934,
+"lon": 18.9745,
+"kind": "hike"
+},
+{
+"id": 12262868,
+"name": "Parking Area to De Tronk via Jeep Track",
+"km": 14.0,
+"from_km": 46,
+"lat": -32.9978,
+"lon": 19.0591,
+"kind": "hike"
+},
+{
+"id": 12264831,
+"name": "Parking Area to De Tronk via River",
+"km": 13.0,
+"from_km": 46,
+"lat": -32.9978,
+"lon": 19.0591,
+"kind": "hike"
+},
+{
+"id": 12271552,
+"name": "Perdevlei to De Tronk",
+"km": 12.0,
+"from_km": 55,
+"lat": -33.058,
+"lon": 19.1537,
+"kind": "hike"
+},
+{
+"id": 21444267,
+"name": "Steenbok Day Trail",
+"km": 15.0,
+"from_km": 110,
+"lat": -33.1445,
+"lon": 18.0038,
+"kind": "hike"
+},
+{
+"id": 21444265,
+"name": "Strandveld Trail Two-Day Hike (Day 1)",
+"km": 13.8,
+"from_km": 105,
+"lat": -33.2045,
+"lon": 18.1294,
+"kind": "hike"
+},
+{
+"id": 21444266,
+"name": "Strandveld Trail Two-Day Hike (Day 2)",
+"km": 17.7,
+"from_km": 103,
+"lat": -33.1951,
+"lon": 18.1385,
+"kind": "hike"
+},
+{
+"id": 19772198,
+"name": "Suikerbossie to Grootkop via Judas Peak",
+"km": 10.5,
+"from_km": 169,
+"lat": -34.012,
+"lon": 18.3514,
+"kind": "hike"
+}
+]
+}
