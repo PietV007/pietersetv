@@ -496,9 +496,9 @@ setInterval(function(){tick();rotate()},1000);
 /* Reload with a fresh address so the TV browser cannot reuse an old saved copy of the page. */
 function freshReload(){if(PAUSED){reloadDue=true;return}var u=location.href.split("#")[0].replace(/([?&])_r=\d+(&|$)/,"$1").replace(/[?&]$/,"");location.replace(u+(u.indexOf("?")<0?"?":"&")+"_r="+new Date().getTime()+location.hash)}
 setTimeout(freshReload,15*60*1000);
-/* Every 2 minutes: reload when the data, the market prices or this page itself has changed on GitHub. */
+/* Every 30 seconds: reload when the data, the market prices or this page itself has changed on GitHub. */
 (function(){var seen={};function chk(f){try{var x=new XMLHttpRequest();x.open("GET",f+"?v="+new Date().getTime(),true);x.onreadystatechange=function(){if(x.readyState!==4)return;if(x.status===200&&x.responseText){if(seen[f]===undefined)seen[f]=x.responseText;else if(x.responseText!==seen[f])freshReload()}};x.send(null)}catch(e){}}
-function all(){chk("data.js");chk("markets.js");chk("index.html");chk("common.js")}all();setInterval(all,2*60*1000)})();
+function all(){chk("data.js");chk("markets.js");chk("index.html");chk("common.js")}all();setInterval(all,30*1000)})();
 })();
 </script>
 </body>
