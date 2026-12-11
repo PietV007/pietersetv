@@ -2,7 +2,7 @@
 var DATA = {
  "testData": false,
  "themeMode": "keep",
- "updated": "2026-12-11 10:13",
+ "updated": "2026-12-11 14:13",
  "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
@@ -250,7 +250,7 @@ var DATA = {
   "by": "Jacques"
  },
  "quoteHistory": [],
- "layout": "observatory",
+ "layout": "blueprint",
  "holidays": [
   {
    "date": "2026-12-09",
