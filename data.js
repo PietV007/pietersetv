@@ -2,7 +2,7 @@
 var DATA = {
  "testData": false,
  "themeMode": "keep",
- "updated": "2026-12-11 07:13",
+ "updated": "2026-12-11 08:12",
  "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
@@ -246,8 +246,8 @@ var DATA = {
   }
  },
  "quote": {
-  "text": "to confuse the enemy, first confuse yourself.\n- sun tzu",
-  "by": "de wet"
+  "text": "born to jest, forced to joust",
+  "by": "Jacques"
  },
  "quoteHistory": [],
  "layout": "observatory",
