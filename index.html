@@ -405,7 +405,7 @@ function mkChart(it){
   '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+" "+H+'" style="display:block"><polyline points="0,'+H+" "+pts+W+","+H+'" fill="'+col+'" fill-opacity="0.15" stroke="none"/><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="3"/></svg>'+
   '<div style="font-size:15px;color:'+T.dim+';white-space:nowrap">'+dm(P[0][0])+'<span class="right">high '+mkNum(hi)+" &middot; low "+mkNum(lo)+" &middot; "+dm(P[P.length-1][0])+"</span></div></div>";
 }
-function frame(t,url){return title(t)+(/^https?:\/\//.test(url)?'<iframe src="'+esc(url)+'"></iframe>':card("Not connected yet. Add the dashboard link in data.js."))}
+function frame(t,url){return title(t)+(/^https?:\/\//.test(url)?'<div style="position:relative"><iframe src="'+esc(url)+'" tabindex="-1"></iframe><div style="position:absolute;left:0;top:0;right:0;bottom:0"></div></div>':card("Not connected yet. Add the dashboard link in data.js."))}
 
 order=activeTabs(D,VIEWS);
 /* page#tabname shows that tab only, even while it is switched off in Admin */
@@ -425,21 +425,44 @@ var PAUSED=false,reloadDue=false;
 function secsFor(id){var t=D.tabs||[],k;for(k=0;k<t.length;k++)if(t[k].id===id&&+t[k].secs>=5)return +t[k].secs;return +D.secondsPerTab>=5?+D.secondsPerTab:30}
 function pauseBadge(on){var b=$("pz");if(!b){b=document.createElement("div");b.id="pz";$("stage").appendChild(b)}
  b.innerHTML="&#10074;&#10074; PAUSED &middot; press OK to continue";b.style.cssText="position:absolute;right:26px;top:66px;z-index:5;padding:6px 14px;font-size:20px;font-weight:bold;border-radius:8px;background:"+T.acc+";color:"+T.bg+";display:"+(on?"block":"none")}
-document.onkeydown=function(e){
- e=e||window.event;var k=e.keyCode,step=k===39?1:k===37?-1:0;
- if(!order.length)return;
- if(k===13||k===195){            /* OK / Enter on the remote */
-  if(!PAUSED){PAUSED=true;manual=at;manualUntil=Infinity}
-  else{PAUSED=false;manual=(at+1)%order.length;manualUntil=Date.now()+secsFor(order[manual])*1000;
-   if(reloadDue){reloadDue=false;setTimeout(freshReload,secsFor(order[manual])*1000)}}
-  pauseBadge(PAUSED);shown="";rotate();
-  if(e.preventDefault)e.preventDefault();return false;
- }
- if(!step)return;
+/* The VIDAA browser does not always send OK the same way: it can be a different key code, arrive only on
+   keyup or keypress, or come as a mouse click when the remote is in pointer mode. All of these are caught,
+   and one press only ever toggles once. Add ?keys to the page address to see the code of each key pressed. */
+var lastToggle=0,okDown=false,SHOWKEYS=/[?&]keys\b/.test(location.search);
+function keyOf(e){return e.which||e.keyCode||0}
+function isOK(e){var k=keyOf(e),n=e.key||"";
+ return k===13||k===195||k===23||k===66||k===10252||k===65376||k===29443||n==="Enter"||n==="Accept"||n==="Select"||n==="OK"}
+function stopEv(e){if(e.preventDefault)e.preventDefault();if(e.stopPropagation)e.stopPropagation();e.returnValue=false;return false}
+function keyToast(e,type){if(!SHOWKEYS)return;var b=$("kz");if(!b){b=document.createElement("div");b.id="kz";$("stage").appendChild(b)}
+ b.style.cssText="position:absolute;left:26px;top:66px;z-index:6;padding:6px 14px;font-size:20px;border-radius:8px;background:#000;color:#ff0";
+ b.innerHTML=type+" code "+keyOf(e)+(e.key?" key "+esc(e.key):"")}
+function togglePause(){
+ var now=Date.now();if(now-lastToggle<600||!order.length)return;lastToggle=now;
+ if(!PAUSED){PAUSED=true;manual=at;manualUntil=Infinity}
+ else{PAUSED=false;manual=(at+1)%order.length;manualUntil=Date.now()+secsFor(order[manual])*1000;
+  if(reloadDue){reloadDue=false;setTimeout(freshReload,secsFor(order[manual])*1000)}}
+ pauseBadge(PAUSED);shown="";rotate();
+}
+function onDown(e){
+ e=e||window.event;keyToast(e,"down");if(!order.length)return;
+ if(isOK(e)){if(!okDown){okDown=true;togglePause()}return stopEv(e)}
+ var k=keyOf(e),step=k===39?1:k===37?-1:0;if(!step)return;
  manual=((manualUntil>Date.now()?manual:at)+step+order.length)%order.length;
  manualUntil=PAUSED?Infinity:Date.now()+30000;shown="";rotate();
- if(e.preventDefault)e.preventDefault();return false;
-};
+ return stopEv(e);
+}
+function onUp(e){e=e||window.event;keyToast(e,"up");if(!isOK(e))return;
+ if(okDown)okDown=false;else togglePause();   /* OK that only sends keyup */
+ return stopEv(e)}
+function onPress(e){e=e||window.event;if(!isOK(e))return;togglePause();return stopEv(e)}   /* the 600 ms guard stops a double toggle */
+function onClick(e){togglePause()}   /* pointer mode: OK arrives as a click */
+if(window.addEventListener){
+ window.addEventListener("keydown",onDown,true);window.addEventListener("keyup",onUp,true);
+ window.addEventListener("keypress",onPress,true);document.addEventListener("click",onClick,true);
+}else{document.onkeydown=onDown;document.onkeyup=onUp;document.onkeypress=onPress;document.onclick=onClick}
+/* Keep the keys on this page: never let a framed dashboard (Power BI) hold the focus. */
+setInterval(function(){try{var a=document.activeElement;if(a&&a.tagName==="IFRAME"){a.blur();window.focus()}}catch(x){}},1000);
+window.onblur=function(){setTimeout(function(){try{window.focus()}catch(x){}},100)};
 function rotate(){
  var i=manualUntil>Date.now()?manual:pinned>=0?pinned:currentTab(D,order,new Date()),key=i+"/"+new Date().getMinutes();
  if(key!==shown){shown=key;at=i;show()}
