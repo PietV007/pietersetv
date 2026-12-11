@@ -2,8 +2,8 @@
 var DATA = {
  "testData": false,
  "themeMode": "keep",
- "updated": "2026-12-11 15:10",
- "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
+ "updated": "2026-12-11 16:14",
+ "adminUrl": "https://claude.ai/artifact/9B3oWY3QWyMzsysrth98Ls",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
  "officeStart": "07:30",
