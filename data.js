@@ -2,7 +2,7 @@
 var DATA = {
  "testData": false,
  "themeMode": "keep",
- "updated": "2026-12-14 16:12",
+ "updated": "2026-12-14 17:12",
  "adminUrl": "https://claude.ai/artifact/9B3oWY3QWyMzsysrth98Ls",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
@@ -218,6 +218,12 @@ var DATA = {
    "type": "Leave"
   },
   {
+   "name": "Morné Bester",
+   "from": "2026-12-16",
+   "to": "2026-12-16",
+   "type": "Leave"
+  },
+  {
    "name": "Julian Schubel",
    "from": "2026-12-15",
    "to": "2026-12-18",
@@ -260,12 +266,6 @@ var DATA = {
    "type": "Leave"
   },
   {
-   "name": "Monique Honey",
-   "from": "2026-12-18",
-   "to": "2026-12-18",
-   "type": "Leave"
-  },
-  {
    "name": "Johan Bothma",
    "from": "2026-12-18",
    "to": "2026-12-18",
@@ -275,6 +275,24 @@ var DATA = {
    "name": "Handri vd Merwe",
    "from": "2026-12-18",
    "to": "2026-12-18",
+   "type": "Leave"
+  },
+  {
+   "name": "Handri vd Merwe",
+   "from": "2026-12-21",
+   "to": "2026-12-24",
+   "type": "Leave"
+  },
+  {
+   "name": "Jandré Marais",
+   "from": "2026-12-16",
+   "to": "2026-12-16",
+   "type": "Leave"
+  },
+  {
+   "name": "Wikus",
+   "from": "2026-12-16",
+   "to": "2026-12-16",
    "type": "Leave"
   }
  ],
@@ -302,7 +320,7 @@ var DATA = {
   "total": {
    "done": 4,
    "prog": 12,
-   "todo": 12
+   "todo": 14
   }
  },
  "quote": {
