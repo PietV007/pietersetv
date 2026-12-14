@@ -2,7 +2,7 @@
 var DATA = {
  "testData": false,
  "themeMode": "keep",
- "updated": "2026-12-11 16:28",
+ "updated": "2026-12-14 07:12",
  "adminUrl": "https://claude.ai/artifact/9B3oWY3QWyMzsysrth98Ls",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
@@ -216,6 +216,54 @@ var DATA = {
    "from": "2026-12-11",
    "to": "2026-12-11",
    "type": "Leave"
+  },
+  {
+   "name": "Julian Schubel",
+   "from": "2026-12-15",
+   "to": "2026-12-18",
+   "type": "Leave"
+  },
+  {
+   "name": "Pieter Viljoen",
+   "from": "2026-12-18",
+   "to": "2026-12-18",
+   "type": "Leave"
+  },
+  {
+   "name": "Johan de Wet",
+   "from": "2026-12-18",
+   "to": "2026-12-18",
+   "type": "Leave"
+  },
+  {
+   "name": "Ilze Williams",
+   "from": "2026-12-24",
+   "to": "2026-12-25",
+   "type": "Leave"
+  },
+  {
+   "name": "Ignus Potgieter",
+   "from": "2026-12-16",
+   "to": "2026-12-18",
+   "type": "Leave"
+  },
+  {
+   "name": "Francois Theron",
+   "from": "2026-12-14",
+   "to": "2026-12-16",
+   "type": "Leave"
+  },
+  {
+   "name": "Franco du Plessis",
+   "from": "2026-12-17",
+   "to": "2026-12-18",
+   "type": "Leave"
+  },
+  {
+   "name": "Handri vd Merwe",
+   "from": "2026-12-21",
+   "to": "2026-12-25",
+   "type": "Leave"
   }
  ],
  "live": [
@@ -240,9 +288,9 @@ var DATA = {
  "sprint": {
   "people": [],
   "total": {
-   "done": 4,
-   "prog": 13,
-   "todo": 11
+   "done": 0,
+   "prog": 9,
+   "todo": 19
   }
  },
  "quote": {
