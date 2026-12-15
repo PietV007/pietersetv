@@ -218,12 +218,6 @@ var DATA = {
    "type": "Leave"
   },
   {
-   "name": "Morné Bester",
-   "from": "2026-12-16",
-   "to": "2026-12-16",
-   "type": "Leave"
-  },
-  {
    "name": "Julian Schubel",
    "from": "2026-12-15",
    "to": "2026-12-18",
@@ -281,6 +275,18 @@ var DATA = {
    "name": "Handri vd Merwe",
    "from": "2026-12-18",
    "to": "2026-12-18",
+   "type": "Leave"
+  },
+  {
+   "name": "Handri vd Merwe",
+   "from": "2026-12-21",
+   "to": "2026-12-25",
+   "type": "Leave"
+  },
+  {
+   "name": "Morné Bester",
+   "from": "2026-12-16",
+   "to": "2026-12-16",
    "type": "Leave"
   },
   {
