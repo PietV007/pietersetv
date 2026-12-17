@@ -2,7 +2,7 @@
 var DATA = {
  "testData": false,
  "themeMode": "keep",
- "updated": "2026-12-17 09:13",
+ "updated": "2026-12-17 10:12",
  "adminUrl": "https://claude.ai/artifact/9B3oWY3QWyMzsysrth98Ls",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
@@ -218,6 +218,12 @@ var DATA = {
    "type": "Leave"
   },
   {
+   "name": "Julian Schubel",
+   "from": "2026-12-17",
+   "to": "2026-12-18",
+   "type": "Leave"
+  },
+  {
    "name": "Pieter Viljoen",
    "from": "2026-12-18",
    "to": "2026-12-18",
@@ -236,39 +242,9 @@ var DATA = {
    "type": "Leave"
   },
   {
-   "name": "Francois Theron",
-   "from": "2026-12-25",
-   "to": "2026-12-25",
-   "type": "Leave"
-  },
-  {
    "name": "Franco du Plessis",
    "from": "2026-12-17",
    "to": "2026-12-18",
-   "type": "Leave"
-  },
-  {
-   "name": "Handri vd Merwe",
-   "from": "2026-12-18",
-   "to": "2026-12-18",
-   "type": "Leave"
-  },
-  {
-   "name": "Handri vd Merwe",
-   "from": "2026-12-21",
-   "to": "2026-12-25",
-   "type": "Leave"
-  },
-  {
-   "name": "Julian Schubel",
-   "from": "2026-12-17",
-   "to": "2026-12-18",
-   "type": "Leave"
-  },
-  {
-   "name": "Ilze Williams",
-   "from": "2026-12-24",
-   "to": "2026-12-25",
    "type": "Leave"
   },
   {
@@ -281,6 +257,24 @@ var DATA = {
    "name": "Johan Bothma",
    "from": "2026-12-18",
    "to": "2026-12-18",
+   "type": "Leave"
+  },
+  {
+   "name": "Handri vd Merwe",
+   "from": "2026-12-18",
+   "to": "2026-12-18",
+   "type": "Leave"
+  },
+  {
+   "name": "Ilze Williams",
+   "from": "2026-12-24",
+   "to": "2026-12-24",
+   "type": "Leave"
+  },
+  {
+   "name": "Handri vd Merwe",
+   "from": "2026-12-21",
+   "to": "2026-12-25",
    "type": "Leave"
   }
  ],
@@ -308,7 +302,7 @@ var DATA = {
   "total": {
    "done": 5,
    "prog": 11,
-   "todo": 12
+   "todo": 14
   }
  },
  "quote": {
