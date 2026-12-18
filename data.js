@@ -3,7 +3,7 @@ var DATA = {
  "testData": false,
  "themeMode": "keep",
  "updated": "2026-12-18 10:13",
- "adminUrl": "https://claude.ai/artifact/9B3oWY3QWyMzsysrth98Ls",
+ "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
  "officeStart": "07:30",
@@ -23,7 +23,7 @@ var DATA = {
   },
   {
    "id": "deployments",
-   "on": false
+   "on": true
   },
   {
    "id": "sprint",
@@ -43,7 +43,7 @@ var DATA = {
   },
   {
    "id": "cricket",
-   "on": false
+   "on": true
   }
  ],
  "powerbiUrl": "https://pbi-monitor.nodatech.co.za/tv",
@@ -218,6 +218,12 @@ var DATA = {
    "type": "Leave"
   },
   {
+   "name": "Julian Schubel",
+   "from": "2026-12-18",
+   "to": "2026-12-18",
+   "type": "Leave"
+  },
+  {
    "name": "Pieter Viljoen",
    "from": "2026-12-18",
    "to": "2026-12-18",
@@ -230,13 +236,43 @@ var DATA = {
    "type": "Leave"
   },
   {
+   "name": "Ilze Williams",
+   "from": "2026-12-24",
+   "to": "2026-12-25",
+   "type": "Leave"
+  },
+  {
    "name": "Ignus Potgieter",
    "from": "2026-12-18",
    "to": "2026-12-18",
    "type": "Leave"
   },
   {
+   "name": "Francois Theron",
+   "from": "2026-12-25",
+   "to": "2026-12-25",
+   "type": "Leave"
+  },
+  {
    "name": "Franco du Plessis",
+   "from": "2026-12-18",
+   "to": "2026-12-18",
+   "type": "Leave"
+  },
+  {
+   "name": "Monique Honey",
+   "from": "2026-12-18",
+   "to": "2026-12-18",
+   "type": "Leave"
+  },
+  {
+   "name": "Monique Honey",
+   "from": "2026-12-25",
+   "to": "2026-12-25",
+   "type": "Leave"
+  },
+  {
+   "name": "Johan Bothma",
    "from": "2026-12-18",
    "to": "2026-12-18",
    "type": "Leave"
@@ -250,42 +286,6 @@ var DATA = {
   {
    "name": "Handri vd Merwe",
    "from": "2026-12-21",
-   "to": "2026-12-25",
-   "type": "Leave"
-  },
-  {
-   "name": "Francois Theron",
-   "from": "2026-12-25",
-   "to": "2026-12-25",
-   "type": "Leave"
-  },
-  {
-   "name": "Julian Schubel",
-   "from": "2026-12-18",
-   "to": "2026-12-18",
-   "type": "Leave"
-  },
-  {
-   "name": "Johan Bothma",
-   "from": "2026-12-18",
-   "to": "2026-12-18",
-   "type": "Leave"
-  },
-  {
-   "name": "Ilze Williams",
-   "from": "2026-12-24",
-   "to": "2026-12-25",
-   "type": "Leave"
-  },
-  {
-   "name": "Monique Honey",
-   "from": "2026-12-18",
-   "to": "2026-12-18",
-   "type": "Leave"
-  },
-  {
-   "name": "Monique Honey",
-   "from": "2026-12-25",
    "to": "2026-12-25",
    "type": "Leave"
   }
@@ -313,8 +313,8 @@ var DATA = {
   "people": [],
   "total": {
    "done": 7,
-   "prog": 9,
-   "todo": 14
+   "prog": 6,
+   "todo": 17
   }
  },
  "quote": {
