@@ -2,8 +2,8 @@
 var DATA = {
  "testData": false,
  "themeMode": "keep",
- "updated": "2026-12-18 07:12",
- "adminUrl": "https://claude.ai/artifact/9B3oWY3QWyMzsysrth98Ls",
+ "updated": "2026-12-18 09:12",
+ "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
  "officeStart": "07:30",
@@ -23,7 +23,7 @@ var DATA = {
   },
   {
    "id": "deployments",
-   "on": false
+   "on": true
   },
   {
    "id": "sprint",
@@ -43,7 +43,7 @@ var DATA = {
   },
   {
    "id": "cricket",
-   "on": false
+   "on": true
   }
  ],
  "powerbiUrl": "https://pbi-monitor.nodatech.co.za/tv",
@@ -218,12 +218,6 @@ var DATA = {
    "type": "Leave"
   },
   {
-   "name": "Julian Schubel",
-   "from": "2026-12-18",
-   "to": "2026-12-18",
-   "type": "Leave"
-  },
-  {
    "name": "Pieter Viljoen",
    "from": "2026-12-18",
    "to": "2026-12-18",
@@ -243,6 +237,12 @@ var DATA = {
   },
   {
    "name": "Franco du Plessis",
+   "from": "2026-12-18",
+   "to": "2026-12-18",
+   "type": "Leave"
+  },
+  {
+   "name": "Julian Schubel",
    "from": "2026-12-18",
    "to": "2026-12-18",
    "type": "Leave"
