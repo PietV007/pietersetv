@@ -254,7 +254,7 @@ var DATA = {
   "total": {
    "done": 7,
    "prog": 9,
-   "todo": 11
+   "todo": 14
   }
  },
  "quote": {
