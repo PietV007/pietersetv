@@ -2,8 +2,8 @@
 var DATA = {
  "testData": false,
  "themeMode": "keep",
- "updated": "2026-12-21 11:13",
- "adminUrl": "https://claude.ai/artifact/9B3oWY3QWyMzsysrth98Ls",
+ "updated": "2026-12-21 14:13",
+ "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
  "officeStart": "07:30",
@@ -23,7 +23,7 @@ var DATA = {
   },
   {
    "id": "deployments",
-   "on": false
+   "on": true
   },
   {
    "id": "sprint",
@@ -43,7 +43,7 @@ var DATA = {
   },
   {
    "id": "cricket",
-   "on": false
+   "on": true
   }
  ],
  "powerbiUrl": "https://pbi-monitor.nodatech.co.za/tv",
@@ -220,12 +220,6 @@ var DATA = {
   {
    "name": "Ilze Williams",
    "from": "2026-12-24",
-   "to": "2026-12-25",
-   "type": "Leave"
-  },
-  {
-   "name": "Handri vd Merwe",
-   "from": "2026-12-21",
    "to": "2026-12-25",
    "type": "Leave"
   }
