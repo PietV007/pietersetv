@@ -2,7 +2,7 @@
 var DATA = {
  "testData": false,
  "themeMode": "keep",
- "updated": "2026-12-23 11:12",
+ "updated": "2026-12-23 12:12",
  "adminUrl": "https://claude.ai/artifact/9B3oWY3QWyMzsysrth98Ls",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
@@ -215,24 +215,6 @@ var DATA = {
    "name": "Monique Honey",
    "from": "2026-12-11",
    "to": "2026-12-11",
-   "type": "Leave"
-  },
-  {
-   "name": "Ilze Williams",
-   "from": "2026-12-24",
-   "to": "2026-12-25",
-   "type": "Leave"
-  },
-  {
-   "name": "Francois Theron",
-   "from": "2026-12-25",
-   "to": "2026-12-25",
-   "type": "Leave"
-  },
-  {
-   "name": "Monique Honey",
-   "from": "2026-12-25",
-   "to": "2026-12-25",
    "type": "Leave"
   },
   {
