@@ -247,8 +247,8 @@ var DATA = {
   "people": [],
   "total": {
    "done": 7,
-   "prog": 9,
-   "todo": 14
+   "prog": 6,
+   "todo": 17
   }
  },
  "quote": {
