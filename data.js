@@ -2,7 +2,7 @@
 var DATA = {
  "testData": false,
  "themeMode": "keep",
- "updated": "2026-12-25 16:12",
+ "updated": "2026-12-25 16:13",
  "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
@@ -266,7 +266,7 @@ var DATA = {
   "total": {
    "done": 7,
    "prog": 9,
-   "todo": 14
+   "todo": 11
   }
  },
  "quote": {
