@@ -2,8 +2,8 @@
 var DATA = {
  "testData": false,
  "themeMode": "keep",
- "updated": "2026-12-30 12:12",
- "adminUrl": "https://claude.ai/artifact/9B3oWY3QWyMzsysrth98Ls",
+ "updated": "2026-12-30 13:12",
+ "adminUrl": "https://claude.ai/artifact/CZZEQBZMr2q68vfJAdiWKj",
  "secondsPerTab": 30,
  "blankOutsideHours": true,
  "officeStart": "07:30",
@@ -23,7 +23,7 @@ var DATA = {
   },
   {
    "id": "deployments",
-   "on": false
+   "on": true
   },
   {
    "id": "sprint",
@@ -43,7 +43,7 @@ var DATA = {
   },
   {
    "id": "cricket",
-   "on": false
+   "on": true
   }
  ],
  "powerbiUrl": "https://pbi-monitor.nodatech.co.za/tv",
@@ -241,8 +241,8 @@ var DATA = {
   "people": [],
   "total": {
    "done": 7,
-   "prog": 10,
-   "todo": 10
+   "prog": 7,
+   "todo": 16
   }
  },
  "quote": {
